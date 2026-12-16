@@ -1,0 +1,11 @@
+# PEA-026 independent local memory-limit reproduction
+Original trained student checkpoint SHA256 b1d49f507c9e85b189e4ba2d425ca6e12c64cabec324b10bda5776d100a3f1ce from verified artifact 16957049530. Linux 6.18.64 x86_64 glibc2.41 AMD EPYC 9V74. Runtime source Git blob 0b5072371db7714a89b6530c4c3d0829de7accf4. Command: /usr/bin/time -f 'wall=%e peak_rss_kib=%M' python runtime.py student_32.npz --out cap_<cap>.json --cap <cap> --reps 5. Cap set after NumPy import; RLIMIT_AS covers virtual address space, not physical system memory. No tokenizer, reference teacher, or actual language-capability test. NumPy import in separate probe VmSize 211936 KiB, RSS 95236 KiB. Each cap separate process.
+cap bytes | outcome | process peak RSS KiB | median cached t/s | median full prefix t/s
+64000000 | fail at NPZ array load | 96788 | NA | NA
+128000000 | fail at NPZ array load | 96716 | NA | NA
+256000000 | fail at NPZ array load | 96784 | NA | NA
+512000000 | pass | 128388 | 2948.9437389105324 | 602.8299058753013
+1000000000 | pass | 128472 | 3377.099130950528 | 514.1734399283769
+2000000000 | pass | 128388 | 3500.9554326470616 | 573.4452657870322
+Failure message (all 3): numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.95 MiB for an array with shape (1024000,) and data type float16. Exit code 1; wall seconds .70/.84/.80 respectively.
+All successful runs: 48/48 argmax matches against standalone full prefix, max probability TV 5.235348758303372e-07, max logit abs 7.152557373046875e-06; same greedy sequence. 8-token prefill, 32 generated tokens, random token IDs, 5 repetitions, context48. Do not infer causality of memory cap on speed from noisy short timings. Not cgroup or actual Kimi proof.
