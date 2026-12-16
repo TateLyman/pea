@@ -1,0 +1,26 @@
+name: PEA-046 audit previous compact model scores
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-046.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          set -euo pipefail
+          mkdir -p output
+          python experiments/v46/audit.py | tee output/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact-format-audit
+          path: output/
