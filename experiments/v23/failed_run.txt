@@ -1,0 +1,9 @@
+Original run 49704290768 / job 153108961932. Artifact 16956631956 SHA256 97b7528ba4c4845f15441450bfff38f463f42dfc2dcc2285eb3491d5c9ddc3a1. No quality outputs. Relevant verbatim log lines:
+2026-12-16T02:46:26.4516506Z factorization fixtures passed [576, 576, 512]
+2026-12-16T02:46:27.6203739Z factorization fixtures passed [576, 576, 512]
+2026-12-16T02:46:37.5135056Z Traceback (most recent call last):
+2026-12-16T02:46:37.5145518Z   File "/home/runner/work/pea/pea/experiments/v23/activation_factor.py", line 180, in <module>
+2026-12-16T02:46:37.5147146Z   File "/home/runner/work/pea/pea/experiments/v23/activation_factor.py", line 114, in main
+2026-12-16T02:46:37.5148767Z   File "/home/runner/work/pea/pea/experiments/v23/activation_factor.py", line 111, in collect
+2026-12-16T02:46:37.5149273Z     assert len(rows)==n
+2026-12-16T02:46:37.5149934Z AssertionError
