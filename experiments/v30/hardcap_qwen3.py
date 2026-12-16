@@ -80,8 +80,11 @@ def main():
         keys=["memory.max","memory.swap.max","memory.current","memory.peak","memory.swap.current","memory.stat","memory.events"]
         return {k:(cg/k).read_text().strip() for k in keys}
     initial=memory()
-    if int(initial["memory.max"])!=a.cap or initial["memory.swap.max"]!="0":
-        raise RuntimeError("Required hard cgroup memory limit/no swap not enforced")
+    print("cgroup initial",json.dumps(initial),flush=True)
+    out.write_text(json.dumps(dict(prepared=prepared,initial_cgroup=initial,cgroup_path=cgpath,requested_cap=a.cap),indent=2))
+    effective=initial["memory.max"];page=os.sysconf("SC_PAGE_SIZE")
+    if effective=="max" or not a.cap-page<=int(effective)<=a.cap or initial["memory.swap.max"]!="0":
+        raise RuntimeError("Required hard cgroup memory limit/no swap not enforced: "+repr(initial))
     report=dict(**prepared,rows=[],initial_cgroup=initial,cgroup_path=cgpath,scope="CPU only, process tree cgroup v2 2e9 bytes no swap; no mmap; OS outside cgroup excluded, host page cache may be charged elsewhere. 12 shared PEA-029 heldout questions, Qwen3 raw ChatML no-think vs think, greedy, 512 tokens, context1024. No Kimi comparison.")
     def save():
         report["last_cgroup"]=memory()
