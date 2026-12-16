@@ -27,3 +27,6 @@ Sandbox has ~30 GB storage; Hugging Face downloads fail DNS, including a small p
 5. Only scale methods that pass preregistered quality gates. Keep failed methods and write each run to the ledger.
 
 Resume prompt for another chat: "Continue PEA from https://github.com/TateLyman/pea. Read HANDOFF.md, RESEARCH_PROTOCOL.md, research/RESULTS.md and the actual experiment files. Run the next unfinished experiment, preserve every configuration/result/failure, and update HANDOFF.md. Do not claim Kimi equivalence until verified."
+
+## Standing research mandate (user confirmed)
+Architecture is not sacred: we may redesign tokenization, attention, expert routing, weight representation, recurrent computation, inference kernels, training/distillation, memory and retrieval if evidence supports it. Explore multiple falsifiable approaches rather than restricting PEA to conventional quantization. Keep the original quality, local/no per-token fee and approximately 2 GB peak-RAM targets; disclose all extra storage, computation, hardware and training costs. Do not equate a narrow benchmark or reconstruction with general Kimi equivalence. No guarantee of feasibility; preserve negative findings and update this handoff after each research stage.
