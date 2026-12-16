@@ -1,0 +1,13 @@
+# PEA-039: reference acquisition and strict acceptance gap
+
+PEA-038 independently confirmed index total_size=1,561,217,377,280 bytes; 2GB full resident compression ratio 780.60868864x, reserving 500MB requires 1040.81158485x. This is a size ratio, not proof that compression of this specific function is impossible. 2.8T advertised parameters imply a theoretical average <0.005715 bits per parameter before runtime overhead if the representation is parameter-wise; alternative algorithms need not be parameter-wise.
+
+Official model card checked 2026-12-16: https://huggingface.co/moonshotai/Kimi-K3.1-Pro . 93 layers, 69 KDA + 24 Gated DSA, text and image, 1,048,576 context, 401M vision encoder; maximum effort default benchmark temperature 1, top-p .95. PEA-036 found no logical traffic reduction at these high-p settings; do not substitute greedy. Public API model kimi-k3.1-pro, explicit reasoning_effort=max. See https://huggingface.co/moonshotai/Kimi-K3.1-Pro#5-model-usage .
+
+The target needs two different reference datasets:
+1. Actual max-effort user-visible answers and service timings from authorized official API or plan, with model/settings verified; these do not expose hidden states and do not prove exact parity.
+2. Native open-weight execution on a suitable accelerator host, pinned revision, actual token IDs and per-layer hidden/router/index/KV state and per-token logits from a documented serving engine. No need to reveal private reasoning or send credentials to chat. Prefer benign tasks (coding, math, factual knowledge, image understanding, long-context retrieval), fixed hashes and isolated held-out tests.
+
+User-provided inputs needed to make this meaningful: target CPU/GPU/storage and maximum external storage permitted; reference max-plan access or exported benchmark results, or authorized access to a native Kimi runner that can capture the above tensors. No payment, API calls, or rented compute authorized by this document. API keys never committed. Separate training/dev/test seeds and keep final evaluation prompts out of student training. Exact local inference route requires all modalities and 1M context, no shortening. Highest plan latency must be directly measured on identical workloads, not inferred from small-model throughput. Native traces are not necessarily available through hosted APIs.
+
+Current direction: stop scaling generic lossless codecs if PEA-037 fails material reduction; prioritize capability compression and representative supervision instead of repeatedly optimizing isolated heads. A genuine 2GB max-capability model is an unachieved research target, not a promise.
