@@ -1,0 +1,31 @@
+name: PEA-018 actual Kimi microscale activation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-018.yml'
+permissions:
+  contents: read
+jobs:
+  actual-mx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 requests==2.32.5
+      - run: |
+          mkdir -p output
+          lscpu > output/cpu.txt
+          g++ --version > output/compiler.txt
+          grep -qw avx2 /proc/cpuinfo
+          g++ -O3 -std=c++17 -mavx2 experiments/v18/mx_exact.cpp -o /tmp/pea-mx18
+          /tmp/pea-mx18 synthetic 256 256 | tee output/selftest.jsonl
+          python experiments/v18/real_mx.py --out output/real_mx.json --binary /tmp/pea-mx18
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-microscale
+          path: output/
