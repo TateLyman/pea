@@ -39,3 +39,8 @@ I20: conditional residual computation with learned sparse nonlinear decoder, tra
 
 ## PEA-023 update
 I19: real small-model heldout affine projection rank32 relative L2 .466 IID/.599 shifted, rank256 .140/.198; substantial errors remain even with oracle test output access. I21: activation-conditioned output bases + joint gate/up factorization at matched maximum parameter budgets across all experts; test actual next-token CE/KL, FP16 storage and shifted domain. Source committed, results pending. I13: whole-expert persistent cache capacity bound <=7.68% savings for ordinary Kimi decode under 2GB; prioritize compressed/generated computation or cross-token reuse rather than ordinary caching. See RESULTS.md for assumptions.
+
+
+## PEA-024 update
+I21: original factorization run failed in dataset collection, not quality. Corrected split and rerun; results pending.
+I22: full-model student with depth-conditioned shared recurrent transformer, teacher lexical projection initialization, output-only distillation (top-k plus tail supervision), matched-width and matched-core-parameter controls, independent heldout evaluation. Test no teacher dependence at inference, full-vocab KL, complete serialized weights, and extra computation required by wider tied block. PEA-024 source committed; no quality results yet. A finite experiment cannot establish exact equivalence on all inputs. See RESULTS.md and HANDOFF.md.
