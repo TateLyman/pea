@@ -1,0 +1,38 @@
+name: Archive PEA-028 exact original artifacts
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-028-archive.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download, hash, test, and preserve both original ZIPs
+        env:
+          GH_${{ github.token }}: TOKEN
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v28
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/16958305601/zip" -o experiments/v28/qwen_original.zip
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/16956734625/zip" -o experiments/v28/smol_original.zip
+          echo '9f2d7865b63ad3ad1fad3bcf0ccdbb6be0a529eeee8cb3bccf47af46cb79546a  experiments/v28/qwen_original.zip' | sha256sum -c
+          echo 'bf78676c71dd7c5ba7784ec0c1173efd6d44c2129868b092972d2542078f548b  experiments/v28/smol_original.zip' | sha256sum -c
+          unzip -t experiments/v28/qwen_original.zip
+          unzip -t experiments/v28/smol_original.zip
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v28/qwen_original.zip experiments/v28/smol_original.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve SHA256-verified PEA-028 original archives'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
