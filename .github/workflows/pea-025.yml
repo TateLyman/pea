@@ -1,0 +1,58 @@
+name: PEA-025 shared lexical codes and mixed-domain distillation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-025.yml'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.51.3 numpy==2.2.6 datasets==3.6.0
+      - run: |
+          mkdir -p output
+          lscpu > output/cpu.txt
+          python experiments/v25/lexical_codes.py --self-test
+          set -o pipefail
+          python experiments/v25/lexical_codes.py --out output/v25.json 2>&1 | tee output/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lexical-codes
+          path: output/
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Archive verified experiments and failure artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v23 experiments/v24
+          fetch() { curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/$1/zip" -o "$2"; echo "$3  $2" | sha256sum -c; }
+          fetch 16955753794 experiments/v23/corrected_results.zip 059498673893c6caf33c2bfe2b52638c133b0effda1e27c8d984b1af74603f7a
+          fetch 16956631956 experiments/v23/failed_run.zip 97b7528ba4c4845f15441450bfff38f463f42dfc2dcc2285eb3491d5c9ddc3a1
+          fetch 16956539196 experiments/v24/recurrent_results.zip bf537c2238030f373f80834e0dc2d238613a0849108c71c101a00265ce6e392d
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v23/corrected_results.zip experiments/v23/failed_run.zip experiments/v24/recurrent_results.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive PEA-023 and PEA-024 verified results'
+            git push origin HEAD:main
+          fi
