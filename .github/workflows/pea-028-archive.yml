@@ -18,7 +18,7 @@ jobs:
           ref: main
       - name: Download, hash, test, and preserve both original ZIPs
         env:
-          GH_${{ github.token }}: TOKEN
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p experiments/v28
