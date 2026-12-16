@@ -100,8 +100,10 @@ def main():
     def forward(prefix,paths):
         ids,pos,mask,node=pack(prefix,paths)
         with torch.inference_mode():
-            o=m(ids,position_ids=pos,attention_mask=mask,use_cache=False,output_router_logits=True)
-        logits=o.logits[0].float().cpu().numpy()
+            o=m.model(ids,position_ids=pos,attention_mask=mask,use_cache=False,output_router_logits=True)
+            # Bypass auxiliary router-training loss: it assumes a 2D mask.
+            # Use the same final normalized hidden state and original LM head.
+            logits=m.lm_head(o.last_hidden_state)[0].float().cpu().numpy()
         arrays=route_arrays(o);assert all(len(ar)==len(ids[0]) for ar in arrays)
         by_path={path:{(l,int(e)) for l,ar in enumerate(arrays) for e in ar[node[path]]} for path in paths}
         full={(l,int(e)) for l,ar in enumerate(arrays) for e in ar.ravel()}
