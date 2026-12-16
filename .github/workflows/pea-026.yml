@@ -1,0 +1,56 @@
+name: PEA-026 standalone trained student inference
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-026.yml'
+permissions:
+  contents: read
+jobs:
+  train-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.51.3 numpy==2.2.6 datasets==3.6.0
+      - run: |
+          mkdir -p output
+          lscpu > output/cpu.txt
+          set -o pipefail
+          python experiments/v26/train_export.py --out output/training.json 2>&1 | tee output/training.log
+          python experiments/v26/verify_trained.py output/student_32.npz output/reference_32.npz --out output/standalone.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trained-student
+          path: output/
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Archive PEA-025
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v25
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/16956494945/zip" -o experiments/v25/lexical_results.zip
+          echo 'e5013913c11711c333e365a75507c39352f36929510b302cce54f07b20d5f37d  experiments/v25/lexical_results.zip' | sha256sum -c
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v25/lexical_results.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive verified PEA-025 lexical results'
+            git push origin HEAD:main
+          fi
