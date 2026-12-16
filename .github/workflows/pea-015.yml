@@ -1,0 +1,28 @@
+name: PEA-015 real executable reasoning
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-015.yml'
+      - 'experiments/v15/gsm8k_programs.py'
+permissions:
+  contents: read
+jobs:
+  gsm8k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1 datasets==3.6.0
+      - run: |
+          mkdir -p output
+          python experiments/v15/gsm8k_programs.py --self-test
+          python experiments/v15/gsm8k_programs.py --out output/gsm8k.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: executable-reasoning
+          path: output/
