@@ -29,7 +29,8 @@ jobs:
           python experiments/v30/hardcap_qwen3.py --self-test
           python experiments/v30/hardcap_qwen3.py --prepare --n 12 --model ${{ matrix.model }} --prepared "$PWD/output/prepared.json"
           set -o pipefail
-          sudo systemd-run --wait --pipe --uid="$(id -un)" --working-directory="$PWD" -p MemoryAccounting=yes -p MemoryMax=2000000000 -p MemorySwapMax=0 -E HF_HUB_OFFLINE=1 -E OPENBLAS_NUM_THREADS=1 -E OMP_NUM_THREADS=2 "$(command -v python)" "$PWD/experiments/v30/hardcap_qwen3.py" --prepared "$PWD/output/prepared.json" --out "$PWD/output/hardcap.json" 2>&1 | tee output/run.log
+          getconf PAGESIZE > output/page_size.txt
+          sudo systemd-run --wait --pipe --uid="$(id -un)" --working-directory="$PWD" -p MemoryAccounting=yes -p MemoryMax=1999998976 -p MemorySwapMax=0 -E HF_HUB_OFFLINE=1 -E OPENBLAS_NUM_THREADS=1 -E OMP_NUM_THREADS=2 "$(command -v python)" "$PWD/experiments/v30/hardcap_qwen3.py" --prepared "$PWD/output/prepared.json" --out "$PWD/output/hardcap.json" 2>&1 | tee output/run.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
