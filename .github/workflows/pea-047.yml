@@ -1,0 +1,30 @@
+name: PEA-047 offline reference capture verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-047.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          set -euo pipefail
+          mkdir -p output
+          python -m py_compile experiments/v47/capture.py
+          python experiments/v47/capture.py --self-test
+          python experiments/v39/reference_workload.py --seed 4707 --out output/smoke
+          python experiments/v47/capture.py --prompts output/smoke/prompts.json --model kimi-k3.1-pro | tee output/pro.log
+          python experiments/v47/capture.py --prompts output/smoke/prompts.json --model kimi-k3.1-pro-highspeed | tee output/highspeed.log
+          test ! -e reference_capture.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference-capture-offline-smoke
+          path: output/
