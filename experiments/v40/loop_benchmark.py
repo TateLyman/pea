@@ -27,14 +27,16 @@ def main():
         report["last_cgroup"]=memory();(out/"report.json").write_text(json.dumps(report,indent=2))
     save()
     assert initial["memory.max"]!="max" and 1_999_995_904<=int(initial["memory.max"])<=2_000_000_000 and initial["memory.swap.max"]=="0",initial
-    cmd=[a.server,"-m",a.model,"--host","127.0.0.1","--port","18040","--ctx-size","1024","--parallel","1","--threads","2","--threads-batch","2","--n-gpu-layers","0","--no-mmap","--override-kv",f"ouro.num_loops=int:{a.loops}"]
+    cmd=[a.server,"-m",a.model,"--host","127.0.0.1","--port","18040","--ctx-size","1024","--parallel","1","--threads","2","--threads-batch","2","--n-gpu-layers","0","--load-mode","none","--override-kv",f"ouro.num_loops=int:{a.loops}"]
     report["command"]=cmd;save()
     with (out/"server.log").open("wb") as f:
         st=time.perf_counter();srv=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT)
         try:
             base="http://127.0.0.1:18040"
             for _ in range(240):
-                if srv.poll() is not None:raise RuntimeError(f"server exited {srv.returncode}")
+                if srv.poll() is not None:
+                    print((out/"server.log").read_text(errors="replace")[-12000:],flush=True)
+                    raise RuntimeError(f"server exited {srv.returncode}")
                 try:
                     if req(base+"/health",timeout=2).get("status")=="ok":break
                 except (OSError,ValueError):pass
