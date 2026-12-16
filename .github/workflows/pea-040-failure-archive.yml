@@ -1,0 +1,35 @@
+name: Archive PEA-040 initial failure exact original artifacts
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-040-failure-archive.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download, hash, test, and preserve original ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v40
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17019044543/zip" -o experiments/v40/build_failure_original.zip
+          echo '99f5db1fec1e8f22777dbcbf2cf5f4526434ac3d636019c4d345c1d1558a1849  experiments/v40/build_failure_original.zip' | sha256sum -c
+          unzip -t experiments/v40/build_failure_original.zip
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v40/build_failure_original.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve SHA256-verified PEA-040 initial failure original archives'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
