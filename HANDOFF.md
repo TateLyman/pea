@@ -1,0 +1,25 @@
+# Read this first — 2026-12-15
+
+## Goal and status
+User wants Kimi K3.1 Pro-level intelligence, ~2 GB RAM, local unlimited usage without per-token fees. No frontier-equivalent artifact exists. Kimi's official checkpoint is MXFP4 and 2.8T parameters. Source: https://huggingface.co/moonshotai/Kimi-K3.1-Pro. Treat model-card dimensions as provisional until pinning the revision and verifying config.
+
+## Completed
+- v01: 276 synthetic expert trials, 69 trained digit MoE trials, 45 distillation evaluations (390 total). All source and rows in experiments/v01. Prior peak 274 MiB streaming test used synthetic expert weights only; not end-to-end Kimi.
+- v02: 39 evaluations across three independently trained tiny causal transformers, seeds 7,19,41, held-out modular sequence pairs. Source, raw results and stdout in experiments/v02. This is synthetic language, not a real language-model benchmark.
+- 429 recorded evaluation rows total, including baseline/repeated checkpoint evaluations, not 429 independent studies.
+- All ten experiment source/result/log blobs match locally computed Git blob hashes (normalized text line endings). No teacher checkpoint produced.
+
+## Most important result
+v01 learned low-rank distillation had promising toy classification accuracy; v02 shared block codebook did not meet the quality requirement. It is not a breakthrough. See RESEARCH_PROTOCOL.md and research/RESULTS.md.
+
+## Blocker
+Sandbox has ~30 GB storage; Hugging Face downloads fail DNS, including a small pretrained test model. Web access verifies metadata, not weight bytes. Do not rerun toy tests indefinitely or describe them as Kimi. Run the v03 harness on a network-enabled machine with actual pretrained weights. Then obtain a bounded subset of actual Kimi tensors, pin revision, verify MXFP4 layout, and measure spectra/entropy/reconstruction. Do not download the full 1.56 TB model without checking resources.
+
+## Next action (in order)
+1. Execute experiments/v03/pretrained.py on an 8M pretrained language model with a held-out corpus. This harness is newly authored and untested; preserve results and errors.
+2. Implement teacher-output-aware shared codes: alternate discrete code assignment, shared basis updates, activation/Hessian weighting, sparse residual allocation, and distillation, comparing at identical *serialized* byte budgets.
+3. Expand to small open MoE with actual expert tensors; assess router-conditioned outputs, rare experts, activation shifts and cross-layer sharing. Compare with strong baselines.
+4. Separately build exact disk-streaming engine with strict RAM limit, including KV cache and OS memory accounting. This can preserve quality but needs large SSD and may be prohibitively slow.
+5. Only scale methods that pass preregistered quality gates. Keep failed methods and write each run to the ledger.
+
+Resume prompt for another chat: "Continue PEA from https://github.com/TateLyman/pea. Read HANDOFF.md, RESEARCH_PROTOCOL.md, research/RESULTS.md and the actual experiment files. Run the next unfinished experiment, preserve every configuration/result/failure, and update HANDOFF.md. Do not claim Kimi equivalence until verified."
