@@ -1,0 +1,56 @@
+name: PEA-027 teacher-state supervision
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-027.yml'
+permissions:
+  contents: read
+jobs:
+  distill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.51.3 numpy==2.2.6 datasets==3.6.0
+      - run: |
+          mkdir -p output
+          lscpu > output/cpu.txt
+          python experiments/v27/state_distill.py --self-test
+          set -o pipefail
+          python experiments/v27/state_distill.py --out output/v27.json 2>&1 | tee output/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: teacher-state-supervision
+          path: output/
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Archive original trained student and reference data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v26
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/16957049530/zip" -o experiments/v26/trained_results.zip
+          echo 'e7f1469ffbe68773283c8008fea8a8d259a37cfce33e62119ac7f0bdedc9cef3  experiments/v26/trained_results.zip' | sha256sum -c
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v26/trained_results.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive trained student and verified standalone inference'
+            git push origin HEAD:main
+          fi
