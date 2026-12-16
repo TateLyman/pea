@@ -1,0 +1,36 @@
+name: PEA-028 compact pretrained baseline and arithmetic execution
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-028.yml'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen, smol]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 datasets==3.6.0 huggingface_hub==0.33.0
+      - run: CMAKE_BUILD_PARALLEL_LEVEL=2 pip install llama-cpp-python==0.3.16 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu --prefer-binary
+      - run: |
+          mkdir -p output
+          lscpu > output/cpu.txt
+          python -m pip freeze > output/packages.txt
+          python experiments/v28/compact_baselines.py --self-test
+          python experiments/v28/compact_baselines.py --prepare --model ${{ matrix.model }} --prepared /tmp/pea-prepared.json
+          set -o pipefail
+          HF_HUB_OFFLINE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 python experiments/v28/compact_baselines.py --prepared /tmp/pea-prepared.json --out output/baseline.json 2>&1 | tee output/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baseline-${{ matrix.model }}
+          path: output/
