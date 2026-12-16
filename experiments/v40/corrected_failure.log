@@ -1,0 +1,602 @@
+﻿2026-12-16T16:07:27.8700559Z Current runner version: '2.338.2'
+2026-12-16T16:07:27.8724663Z ##[group]Runner Image Provisioner
+2026-12-16T16:07:27.8725657Z Hosted Compute Agent
+2026-12-16T16:07:27.8726166Z Version: 20261111.635
+2026-12-16T16:07:27.8726784Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T16:07:27.8727458Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T16:07:27.8728073Z Worker ID: {16a864c1-c96e-4f37-8e1f-0df0d3b7e72f}
+2026-12-16T16:07:27.8728716Z Region: westus3
+2026-12-16T16:07:27.8729280Z Cloud: Azure
+2026-12-16T16:07:27.8729789Z ##[endgroup]
+2026-12-16T16:07:27.8731187Z ##[group]Operating System
+2026-12-16T16:07:27.8731730Z Ubuntu
+2026-12-16T16:07:27.8732286Z 26.04.1
+2026-12-16T16:07:27.8732740Z LTS
+2026-12-16T16:07:27.8733215Z ##[endgroup]
+2026-12-16T16:07:27.8733810Z ##[group]Runner Image
+2026-12-16T16:07:27.8734333Z Image: ubuntu-26.04
+2026-12-16T16:07:27.8735061Z Version: 20261129.15.1
+2026-12-16T16:07:27.8736189Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T16:07:27.8737611Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T16:07:27.8738441Z ##[endgroup]
+2026-12-16T16:07:27.8739462Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T16:07:27.8741424Z Contents: read
+2026-12-16T16:07:27.8742055Z Metadata: read
+2026-12-16T16:07:27.8742558Z ##[endgroup]
+2026-12-16T16:07:27.8745401Z Secret source: Actions
+2026-12-16T16:07:27.8746281Z Cache mode: write
+2026-12-16T16:07:27.8746943Z Prepare workflow directory
+2026-12-16T16:07:27.9118737Z Prepare all required actions
+2026-12-16T16:07:27.9167106Z Getting action download info
+2026-12-16T16:07:28.4033021Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-16T16:07:28.4814625Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-16T16:07:28.5304456Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-16T16:07:28.6834335Z Complete job name: evaluate
+2026-12-16T16:07:28.7714170Z ##[group]Run actions/checkout@v4
+2026-12-16T16:07:28.7715144Z with:
+2026-12-16T16:07:28.7715546Z   repository: TateLyman/pea
+2026-12-16T16:07:28.7719187Z   token: ***
+2026-12-16T16:07:28.7719575Z   ssh-strict: true
+2026-12-16T16:07:28.7719952Z   ssh-user: git
+2026-12-16T16:07:28.7720340Z   persist-credentials: true
+2026-12-16T16:07:28.7720758Z   clean: true
+2026-12-16T16:07:28.7721151Z   sparse-checkout-cone-mode: true
+2026-12-16T16:07:28.7721604Z   fetch-depth: 1
+2026-12-16T16:07:28.7721981Z   fetch-tags: false
+2026-12-16T16:07:28.7722371Z   show-progress: true
+2026-12-16T16:07:28.7722765Z   lfs: false
+2026-12-16T16:07:28.7723132Z   submodules: false
+2026-12-16T16:07:28.7723523Z   set-safe-directory: true
+2026-12-16T16:07:28.7723971Z   allow-unsafe-pr-checkout: false
+2026-12-16T16:07:28.7724655Z ##[endgroup]
+2026-12-16T16:07:29.0421935Z Syncing repository: TateLyman/pea
+2026-12-16T16:07:29.0425503Z ##[group]Getting Git version info
+2026-12-16T16:07:29.0426709Z Working directory is '/home/runner/work/pea/pea'
+2026-12-16T16:07:29.0428803Z [command]/usr/bin/git version
+2026-12-16T16:07:29.0430015Z git version 2.56.1
+2026-12-16T16:07:29.0451582Z ##[endgroup]
+2026-12-16T16:07:29.0462202Z Temporarily overriding HOME='/home/runner/work/_temp/0574267c-d478-4b70-87e8-0da954431ee1' before making global git config changes
+2026-12-16T16:07:29.0465453Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T16:07:29.0469577Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pea/pea
+2026-12-16T16:07:29.0545959Z Deleting the contents of '/home/runner/work/pea/pea'
+2026-12-16T16:07:29.0550328Z ##[group]Initializing the repository
+2026-12-16T16:07:29.0557724Z [command]/usr/bin/git init /home/runner/work/pea/pea
+2026-12-16T16:07:29.0663194Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T16:07:29.0665079Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T16:07:29.0667155Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T16:07:29.0668433Z hint: call:
+2026-12-16T16:07:29.0669103Z hint:
+2026-12-16T16:07:29.0669958Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T16:07:29.0671039Z hint:
+2026-12-16T16:07:29.0672054Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T16:07:29.0673682Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T16:07:29.0675006Z hint:
+2026-12-16T16:07:29.0675679Z hint: 	git branch -m <name>
+2026-12-16T16:07:29.0676518Z hint:
+2026-12-16T16:07:29.0677614Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T16:07:29.0679306Z Initialized empty Git repository in /home/runner/work/pea/pea/.git/
+2026-12-16T16:07:29.0688985Z [command]/usr/bin/git remote add origin https://github.com/TateLyman/pea
+2026-12-16T16:07:29.0756530Z ##[endgroup]
+2026-12-16T16:07:29.0758819Z ##[group]Disabling automatic garbage collection
+2026-12-16T16:07:29.0764785Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T16:07:29.0813425Z ##[endgroup]
+2026-12-16T16:07:29.0814571Z ##[group]Setting up auth
+2026-12-16T16:07:29.0821282Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T16:07:29.0850484Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T16:07:29.1317830Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T16:07:29.1366174Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T16:07:29.1616400Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T16:07:29.1647497Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T16:07:29.1861552Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T16:07:29.1898295Z ##[endgroup]
+2026-12-16T16:07:29.1899088Z ##[group]Fetching the repository
+2026-12-16T16:07:29.1907136Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +71a39c50cef4ff60d8cc7079fcce4d0d8b77bcbd:refs/remotes/origin/main
+2026-12-16T16:07:30.7348928Z From https://github.com/TateLyman/pea
+2026-12-16T16:07:30.7351465Z  * [new ref]         71a39c50cef4ff60d8cc7079fcce4d0d8b77bcbd -> origin/main
+2026-12-16T16:07:30.7359231Z ##[endgroup]
+2026-12-16T16:07:30.7361999Z ##[group]Determining the checkout info
+2026-12-16T16:07:30.7365273Z ##[endgroup]
+2026-12-16T16:07:30.7366719Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T16:07:30.7414621Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T16:07:30.7445182Z ##[group]Checking out the ref
+2026-12-16T16:07:30.7448518Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-16T16:07:30.7953034Z Switched to a new branch 'main'
+2026-12-16T16:07:30.7957500Z branch 'main' set up to track 'origin/main'.
+2026-12-16T16:07:30.7972535Z ##[endgroup]
+2026-12-16T16:07:30.8018660Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T16:07:30.8044063Z 71a39c50cef4ff60d8cc7079fcce4d0d8b77bcbd
+2026-12-16T16:07:30.8515623Z ##[group]Run actions/setup-python@v5
+2026-12-16T16:07:30.8516916Z with:
+2026-12-16T16:07:30.8518179Z   python-version: 3.11
+2026-12-16T16:07:30.8519201Z   check-latest: false
+2026-12-16T16:07:30.8530644Z   token: ***
+2026-12-16T16:07:30.8532413Z   update-environment: true
+2026-12-16T16:07:30.8533516Z   allow-prereleases: false
+2026-12-16T16:07:30.8535433Z   freethreaded: false
+2026-12-16T16:07:30.8536863Z ##[endgroup]
+2026-12-16T16:07:30.9871024Z ##[group]Installed versions
+2026-12-16T16:07:31.0019306Z (node:2338) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T16:07:31.0022545Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T16:07:31.0024516Z Successfully set up CPython (3.11.18)
+2026-12-16T16:07:31.0026953Z ##[endgroup]
+2026-12-16T16:07:31.0175318Z ##[group]Run set -euo pipefail
+2026-12-16T16:07:31.0176710Z [36;1mset -euo pipefail[0m
+2026-12-16T16:07:31.0177872Z [36;1mmkdir -p output /tmp/pea040[0m
+2026-12-16T16:07:31.0179064Z [36;1mlscpu > output/cpu.txt[0m
+2026-12-16T16:07:31.0180504Z [36;1mpython -m py_compile experiments/v40/loop_benchmark.py[0m
+2026-12-16T16:07:31.0182001Z [36;1mgit init /tmp/pea040/llama[0m
+2026-12-16T16:07:31.0183792Z [36;1mgit -C /tmp/pea040/llama remote add origin https://github.com/ggml-org/llama.cpp.git[0m
+2026-12-16T16:07:31.0186455Z [36;1mgit -C /tmp/pea040/llama fetch --depth 1 origin 23b0202a189c44a54625aadcb37a946dd1d6278d[0m
+2026-12-16T16:07:31.0188872Z [36;1mgit -C /tmp/pea040/llama checkout --detach 23b0202a189c44a54625aadcb37a946dd1d6278d[0m
+2026-12-16T16:07:31.0192820Z [36;1mcurl -fsSL --max-time 60 https://raw.githubusercontent.com/BrandeisPatrick/loop-transformer/599eed964df93580034ccf82217edd853428f895/llamacpp/0001-model-add-Ouro.patch -o /tmp/pea040/ouro.patch[0m
+2026-12-16T16:07:31.0196908Z [36;1mtest "$(git hash-object /tmp/pea040/ouro.patch)" = 43691d5b6c7b20fee7cb3808dc6710adcad935bc[0m
+2026-12-16T16:07:31.0199124Z [36;1mgit -C /tmp/pea040/llama apply --check /tmp/pea040/ouro.patch[0m
+2026-12-16T16:07:31.0200885Z [36;1mgit -C /tmp/pea040/llama apply /tmp/pea040/ouro.patch[0m
+2026-12-16T16:07:31.0202576Z [36;1msha256sum /tmp/pea040/ouro.patch > output/patch.sha256[0m
+2026-12-16T16:07:31.0206461Z [36;1mcmake -S /tmp/pea040/llama -B /tmp/pea040/build -DCMAKE_BUILD_TYPE=Release -DGGML_METAL=OFF -DGGML_CUDA=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF[0m
+2026-12-16T16:07:31.0210242Z [36;1mcmake --build /tmp/pea040/build -j 2 --target llama-server[0m
+2026-12-16T16:07:31.0212259Z [36;1m/tmp/pea040/build/bin/llama-server --version > output/server_version.txt 2>&1[0m
+2026-12-16T16:07:31.0251158Z shell: /usr/bin/bash -e {0}
+2026-12-16T16:07:31.0252232Z env:
+2026-12-16T16:07:31.0253329Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:07:31.0255295Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T16:07:31.0257031Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:07:31.0258624Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:07:31.0260204Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:07:31.0261821Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T16:07:31.0263196Z ##[endgroup]
+2026-12-16T16:07:31.1181602Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T16:07:31.1183737Z Initialized empty Git repository in /tmp/pea040/llama/.git/
+2026-12-16T16:07:31.1186724Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T16:07:31.1189257Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T16:07:31.1191284Z hint: call:
+2026-12-16T16:07:31.1192682Z hint:
+2026-12-16T16:07:31.1194290Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T16:07:31.1196299Z hint:
+2026-12-16T16:07:31.1198151Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T16:07:31.1200725Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T16:07:31.1202729Z hint:
+2026-12-16T16:07:31.1204164Z hint: 	git branch -m <name>
+2026-12-16T16:07:31.1205663Z hint:
+2026-12-16T16:07:31.1207007Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T16:07:33.6612351Z From https://github.com/ggml-org/llama.cpp
+2026-12-16T16:07:33.6614217Z  * branch            23b0202a189c44a54625aadcb37a946dd1d6278d -> FETCH_HEAD
+2026-12-16T16:07:34.2508277Z HEAD is now at 23b0202 server: leave a busy slot untouched when a request pins it (#30295)
+2026-12-16T16:07:35.0545270Z -- The C compiler identification is GNU 15.2.0
+2026-12-16T16:07:35.2050162Z -- The CXX compiler identification is GNU 15.2.0
+2026-12-16T16:07:35.2516133Z -- Detecting C compiler ABI info
+2026-12-16T16:07:35.3722397Z -- Detecting C compiler ABI info - done
+2026-12-16T16:07:35.3880981Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-16T16:07:35.3887598Z -- Detecting C compile features
+2026-12-16T16:07:35.3922508Z -- Detecting C compile features - done
+2026-12-16T16:07:35.4351846Z -- Detecting CXX compiler ABI info
+2026-12-16T16:07:35.4932927Z -- Detecting CXX compiler ABI info - done
+2026-12-16T16:07:35.5095877Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+2026-12-16T16:07:35.5099339Z -- Detecting CXX compile features
+2026-12-16T16:07:35.5105903Z -- Detecting CXX compile features - done
+2026-12-16T16:07:35.5226890Z CMAKE_BUILD_TYPE=Release
+2026-12-16T16:07:35.5227544Z -- llama.cpp version: 0.6.0-dev
+2026-12-16T16:07:35.5372686Z -- Found Git: /usr/bin/git (found version "2.56.1")
+2026-12-16T16:07:35.5574237Z -- The ASM compiler identification is GNU
+2026-12-16T16:07:35.5587317Z -- Found assembler: /usr/bin/cc
+2026-12-16T16:07:35.6088338Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+2026-12-16T16:07:35.6737776Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+2026-12-16T16:07:35.6747754Z -- Found Threads: TRUE
+2026-12-16T16:07:35.6843351Z -- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+2026-12-16T16:07:35.6995181Z -- CMAKE_SYSTEM_PROCESSOR: x86_64
+2026-12-16T16:07:35.7001884Z -- GGML_SYSTEM_ARCH: x86
+2026-12-16T16:07:35.9193109Z -- Found OpenMP_C: -fopenmp (found version "4.5")
+2026-12-16T16:07:35.9856965Z -- Found OpenMP_CXX: -fopenmp (found version "4.5")
+2026-12-16T16:07:35.9861479Z -- Found OpenMP: TRUE (found version "4.5")
+2026-12-16T16:07:35.9887605Z -- Including CPU backend
+2026-12-16T16:07:35.9901150Z -- x86 detected
+2026-12-16T16:07:35.9901836Z -- Adding CPU backend variant ggml-cpu: -march=native 
+2026-12-16T16:07:36.0057624Z -- ggml version: 0.26.0
+2026-12-16T16:07:36.0058136Z -- ggml commit:  23b0202
+2026-12-16T16:07:36.0454739Z -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.5.5")
+2026-12-16T16:07:36.0461259Z -- Performing Test OPENSSL_VERSION_SUPPORTED
+2026-12-16T16:07:36.0933382Z -- Performing Test OPENSSL_VERSION_SUPPORTED - Success
+2026-12-16T16:07:36.0933996Z -- OpenSSL found: 3.5.5
+2026-12-16T16:07:36.1088098Z -- Generating embedded license file for target: llama-app
+2026-12-16T16:07:36.1141651Z -- Configuring done (1.4s)
+2026-12-16T16:07:36.2192145Z -- Generating done (0.1s)
+2026-12-16T16:07:36.2197854Z -- Build files have been written to: /tmp/pea040/build
+2026-12-16T16:07:36.2570801Z [  0%] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/hash.cpp.o
+2026-12-16T16:07:36.2576565Z [  1%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+2026-12-16T16:07:36.4862703Z [  1%] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/xxhash/xxhash.c.o
+2026-12-16T16:07:37.6765251Z [  2%] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/sha1/sha1.c.o
+2026-12-16T16:07:37.8522293Z [  2%] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/sha256/sha256.c.o
+2026-12-16T16:07:38.0370576Z [  3%] Linking CXX static library libvendor-hash.a
+2026-12-16T16:07:38.3253281Z [  3%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+2026-12-16T16:07:38.6077253Z [  3%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+2026-12-16T16:07:38.7849346Z [  3%] Built target vendor-hash
+2026-12-16T16:07:38.7872595Z [  5%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+2026-12-16T16:07:39.0998490Z [  5%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+2026-12-16T16:07:40.2152443Z [  6%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+2026-12-16T16:07:41.2808883Z [  6%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+2026-12-16T16:07:41.3826409Z [  6%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+2026-12-16T16:07:43.1565179Z [  6%] Building CXX object vendor/cpp-httplib/CMakeFiles/cpp-httplib.dir/httplib.cpp.o
+2026-12-16T16:07:48.2608975Z [  7%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+2026-12-16T16:07:51.5675162Z [  7%] Linking CXX shared library ../../bin/libggml-base.so
+2026-12-16T16:07:51.6410182Z [  7%] Built target ggml-base
+2026-12-16T16:07:51.6476965Z [  7%] Building CXX object common/CMakeFiles/llama-common-base.dir/build-info.cpp.o
+2026-12-16T16:07:51.8580511Z [  8%] Linking CXX static library libllama-common-base.a
+2026-12-16T16:07:51.9440659Z [  8%] Built target llama-common-base
+2026-12-16T16:07:51.9536019Z [  8%] Provisioning UI assets
+2026-12-16T16:07:51.9577679Z CMake Warning at /tmp/pea040/llama/scripts/ui-assets.cmake:584 (message):
+2026-12-16T16:07:51.9578982Z   UI: no assets available - building without an embedded UI.  In a
+2026-12-16T16:07:51.9580125Z   disconnected environment, download the pre-built UI from a llama.cpp
+2026-12-16T16:07:51.9581222Z   release at https://github.com/ggml-org/llama.cpp/releases and extract to
+2026-12-16T16:07:51.9582253Z   tools/ui/dist.
+2026-12-16T16:07:51.9582619Z 
+2026-12-16T16:07:51.9582902Z 
+2026-12-16T16:07:51.9599790Z -- UI: embedded 0 assets
+2026-12-16T16:07:51.9621430Z [  8%] Built target llama-ui-assets
+2026-12-16T16:07:51.9720247Z [  8%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+2026-12-16T16:07:53.2330169Z [ 10%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+2026-12-16T16:07:54.2133551Z [ 10%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+2026-12-16T16:08:01.3422709Z [ 11%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+2026-12-16T16:08:01.3555502Z [ 11%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+2026-12-16T16:08:02.7078748Z [ 11%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+2026-12-16T16:08:03.3572253Z [ 12%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+2026-12-16T16:08:04.0667841Z [ 12%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+2026-12-16T16:08:04.7851905Z [ 12%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled.cpp.o
+2026-12-16T16:08:04.9949121Z [ 12%] Linking CXX static library libcpp-httplib.a
+2026-12-16T16:08:05.0806167Z [ 12%] Built target cpp-httplib
+2026-12-16T16:08:05.0867911Z [ 14%] Building CXX object tools/ui/CMakeFiles/llama-ui.dir/ui.cpp.o
+2026-12-16T16:08:05.2526343Z [ 14%] Linking CXX static library libllama-ui.a
+2026-12-16T16:08:05.3246066Z [ 14%] Built target llama-ui
+2026-12-16T16:08:05.3268058Z [ 15%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
+2026-12-16T16:08:06.8962669Z [ 15%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+2026-12-16T16:08:09.2200851Z [ 15%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+2026-12-16T16:08:09.3057624Z [ 16%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+2026-12-16T16:08:10.1392450Z [ 16%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+2026-12-16T16:08:12.1002226Z [ 17%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+2026-12-16T16:08:16.9982226Z [ 17%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.o
+2026-12-16T16:08:17.9690694Z [ 17%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack.cpp.o
+2026-12-16T16:08:21.8908911Z [ 19%] Linking CXX shared library ../../bin/libggml-cpu.so
+2026-12-16T16:08:21.9609918Z [ 19%] Built target ggml-cpu
+2026-12-16T16:08:21.9671351Z [ 20%] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o
+2026-12-16T16:08:21.9672932Z [ 20%] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+2026-12-16T16:08:23.3169710Z [ 20%] Linking CXX shared library ../../bin/libggml.so
+2026-12-16T16:08:23.3747750Z [ 20%] Built target ggml
+2026-12-16T16:08:23.3826354Z [ 20%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o
+2026-12-16T16:08:23.3827283Z [ 20%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o
+2026-12-16T16:08:25.7944688Z [ 21%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o
+2026-12-16T16:08:26.9589371Z [ 21%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o
+2026-12-16T16:08:28.0483668Z [ 23%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o
+2026-12-16T16:08:29.5625995Z [ 23%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o
+2026-12-16T16:08:30.9250839Z [ 23%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o
+2026-12-16T16:08:32.8444567Z [ 24%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o
+2026-12-16T16:08:35.1221548Z [ 24%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o
+2026-12-16T16:08:35.2925905Z [ 24%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o
+2026-12-16T16:08:38.4054629Z [ 25%] Building CXX object src/CMakeFiles/llama.dir/llama.cpp.o
+2026-12-16T16:08:39.5571514Z [ 25%] Building CXX object src/CMakeFiles/llama.dir/llama-adapter.cpp.o
+2026-12-16T16:08:39.7673777Z [ 25%] Building CXX object src/CMakeFiles/llama.dir/llama-arch.cpp.o
+2026-12-16T16:08:40.4053321Z [ 26%] Building CXX object src/CMakeFiles/llama.dir/llama-batch.cpp.o
+2026-12-16T16:08:41.3361266Z [ 26%] Building CXX object src/CMakeFiles/llama.dir/llama-chat.cpp.o
+2026-12-16T16:08:43.0079839Z [ 28%] Building CXX object src/CMakeFiles/llama.dir/llama-context.cpp.o
+2026-12-16T16:08:43.4196753Z [ 28%] Building CXX object src/CMakeFiles/llama.dir/llama-cparams.cpp.o
+2026-12-16T16:08:43.5378114Z [ 28%] Building CXX object src/CMakeFiles/llama.dir/llama-grammar.cpp.o
+2026-12-16T16:08:47.6141270Z [ 29%] Building CXX object src/CMakeFiles/llama.dir/llama-graph.cpp.o
+2026-12-16T16:08:49.5164820Z [ 29%] Building CXX object src/CMakeFiles/llama.dir/llama-hparams.cpp.o
+2026-12-16T16:08:49.9173631Z [ 29%] Building CXX object src/CMakeFiles/llama.dir/llama-impl.cpp.o
+2026-12-16T16:08:50.5781577Z [ 30%] Building CXX object src/CMakeFiles/llama.dir/llama-io.cpp.o
+2026-12-16T16:08:50.7827814Z [ 30%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o
+2026-12-16T16:08:51.8817311Z [ 32%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o
+2026-12-16T16:08:53.2694152Z [ 32%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o
+2026-12-16T16:08:54.5624377Z [ 32%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o
+2026-12-16T16:08:56.1308619Z [ 33%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o
+2026-12-16T16:08:56.9860139Z [ 33%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o
+2026-12-16T16:08:57.5415291Z [ 33%] Building CXX object src/CMakeFiles/llama.dir/llama-memory.cpp.o
+2026-12-16T16:08:58.0724184Z [ 34%] Building CXX object src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o
+2026-12-16T16:08:59.7799713Z [ 34%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
+2026-12-16T16:09:01.2078114Z [ 34%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o
+2026-12-16T16:09:01.6781065Z [ 35%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o
+2026-12-16T16:09:02.8190440Z [ 35%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
+2026-12-16T16:09:04.1316847Z [ 37%] Building CXX object src/CMakeFiles/llama.dir/llama-mmap.cpp.o
+2026-12-16T16:09:04.7476061Z [ 37%] Building CXX object src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
+2026-12-16T16:09:04.9668050Z [ 37%] Building CXX object src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
+2026-12-16T16:09:06.2489633Z [ 38%] Building CXX object src/CMakeFiles/llama.dir/llama-model.cpp.o
+2026-12-16T16:09:12.0848996Z [ 38%] Building CXX object src/CMakeFiles/llama.dir/llama-quant.cpp.o
+2026-12-16T16:09:15.8341173Z [ 38%] Building CXX object src/CMakeFiles/llama.dir/llama-sampler.cpp.o
+2026-12-16T16:09:17.9508093Z [ 39%] Building CXX object src/CMakeFiles/llama.dir/llama-vocab.cpp.o
+2026-12-16T16:09:22.5934585Z [ 39%] Building CXX object src/CMakeFiles/llama.dir/unicode-data.cpp.o
+2026-12-16T16:09:23.3189559Z [ 41%] Building CXX object src/CMakeFiles/llama.dir/unicode.cpp.o
+2026-12-16T16:09:31.4968095Z [ 41%] Linking CXX shared library ../bin/libllama.so
+2026-12-16T16:09:31.6435731Z [ 41%] Built target llama
+2026-12-16T16:09:31.6515467Z [ 41%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/parsers.cpp.o
+2026-12-16T16:09:31.6516884Z [ 42%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd.cpp.o
+2026-12-16T16:09:33.1755510Z [ 42%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/cohere2moe.cpp.o
+2026-12-16T16:09:35.7007110Z [ 43%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/deepseek.cpp.o
+2026-12-16T16:09:35.8856252Z [ 43%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-audio.cpp.o
+2026-12-16T16:09:38.4855829Z [ 44%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-image.cpp.o
+2026-12-16T16:09:39.1848909Z [ 44%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/functionary-v3-2.cpp.o
+2026-12-16T16:09:41.4746824Z [ 44%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gemma4.cpp.o
+2026-12-16T16:09:41.6285145Z [ 44%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper.cpp.o
+2026-12-16T16:09:44.4345128Z [ 46%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gigachat-v3.cpp.o
+2026-12-16T16:09:46.7064082Z [ 46%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gpt-oss.cpp.o
+2026-12-16T16:09:49.2165886Z [ 47%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/k2-horizon.cpp.o
+2026-12-16T16:09:52.3546204Z [ 47%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k2.cpp.o
+2026-12-16T16:09:54.8855636Z [ 47%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k3.cpp.o
+2026-12-16T16:09:57.5675260Z [ 48%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ling3.cpp.o
+2026-12-16T16:09:58.4146676Z [ 48%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-gen.cpp.o
+2026-12-16T16:10:00.4092010Z [ 48%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/lfm2.cpp.o
+2026-12-16T16:10:01.2154329Z [ 50%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/clip.cpp.o
+2026-12-16T16:10:02.7648329Z [ 50%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/llm-jp-harmony.cpp.o
+2026-12-16T16:10:05.2785259Z [ 51%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minicpm5.cpp.o
+2026-12-16T16:10:07.8609501Z [ 51%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minimax-m3.cpp.o
+2026-12-16T16:10:10.9347894Z [ 51%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ministral3.cpp.o
+2026-12-16T16:10:13.3787193Z [ 52%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/muse-glimmer.cpp.o
+2026-12-16T16:10:14.4166050Z [ 52%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/cogvlm.cpp.o
+2026-12-16T16:10:15.2008508Z [ 52%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/conformer.cpp.o
+2026-12-16T16:10:15.9790096Z [ 52%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/qwen3-coder.cpp.o
+2026-12-16T16:10:16.0225647Z [ 53%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/deepseek4v.cpp.o
+2026-12-16T16:10:16.8356032Z [ 53%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/dots3note.cpp.o
+2026-12-16T16:10:17.6337145Z [ 53%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/dotsocr.cpp.o
+2026-12-16T16:10:18.4386371Z [ 55%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/exaone4_5.cpp.o
+2026-12-16T16:10:18.7868325Z [ 56%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/translate-gemma.cpp.o
+2026-12-16T16:10:19.2695579Z [ 56%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/gemma4a.cpp.o
+2026-12-16T16:10:20.1782317Z [ 57%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/gemma4v.cpp.o
+2026-12-16T16:10:20.8420332Z [ 57%] Building CXX object common/CMakeFiles/llama-common.dir/arg.cpp.o
+2026-12-16T16:10:21.0140613Z [ 57%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/gemma4ua.cpp.o
+2026-12-16T16:10:21.7767657Z [ 57%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/gemma4uv.cpp.o
+2026-12-16T16:10:22.5507703Z [ 58%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/glm4v.cpp.o
+2026-12-16T16:10:23.3721910Z [ 58%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/granite-speech.cpp.o
+2026-12-16T16:10:24.2949874Z [ 58%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/granite4-vision.cpp.o
+2026-12-16T16:10:25.6466026Z [ 60%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/hunyuanvl.cpp.o
+2026-12-16T16:10:26.4392888Z [ 60%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/internvl.cpp.o
+2026-12-16T16:10:27.2636722Z [ 61%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/kimivl.cpp.o
+2026-12-16T16:10:28.0704051Z [ 61%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/kimik25.cpp.o
+2026-12-16T16:10:28.8881142Z [ 61%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/nemotron-v2-vl.cpp.o
+2026-12-16T16:10:29.6803261Z [ 62%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/muse-glimmer.cpp.o
+2026-12-16T16:10:30.5178422Z [ 62%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/llama4.cpp.o
+2026-12-16T16:10:31.3406318Z [ 62%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/llava.cpp.o
+2026-12-16T16:10:32.2819483Z [ 64%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/minicpmv.cpp.o
+2026-12-16T16:10:33.1453019Z [ 64%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/paddleocr.cpp.o
+2026-12-16T16:10:33.9474540Z [ 64%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/pixtral.cpp.o
+2026-12-16T16:10:34.7611731Z [ 65%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/qwen2vl.cpp.o
+2026-12-16T16:10:35.6007638Z [ 65%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/minimax-m3.cpp.o
+2026-12-16T16:10:36.3692545Z [ 65%] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-generator.cpp.o
+2026-12-16T16:10:36.4346295Z [ 66%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/qwen3vl.cpp.o
+2026-12-16T16:10:37.2536374Z [ 66%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/ling3vl.cpp.o
+2026-12-16T16:10:38.0733712Z [ 66%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/mimovl.cpp.o
+2026-12-16T16:10:38.9183663Z [ 67%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/qwen3a.cpp.o
+2026-12-16T16:10:39.5685007Z [ 69%] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-helpers.cpp.o
+2026-12-16T16:10:39.7318199Z [ 69%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/mimo-audio.cpp.o
+2026-12-16T16:10:40.6580609Z [ 69%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/qwen3tts-spkenc.cpp.o
+2026-12-16T16:10:41.5140986Z [ 70%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/qwen3tts-gen.cpp.o
+2026-12-16T16:10:41.6970797Z [ 70%] Building CXX object common/CMakeFiles/llama-common.dir/chat-diff-analyzer.cpp.o
+2026-12-16T16:10:43.2604210Z [ 70%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/pockettts-seanet.cpp.o
+2026-12-16T16:10:44.2204069Z [ 71%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/pockettts-spkenc.cpp.o
+2026-12-16T16:10:45.0635053Z [ 71%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/pockettts-gen.cpp.o
+2026-12-16T16:10:46.4048876Z [ 71%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/step3vl.cpp.o
+2026-12-16T16:10:47.2209359Z [ 73%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/siglip.cpp.o
+2026-12-16T16:10:47.7691548Z [ 73%] Building CXX object common/CMakeFiles/llama-common.dir/chat-peg-parser.cpp.o
+2026-12-16T16:10:48.0201562Z [ 73%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/whisper-enc.cpp.o
+2026-12-16T16:10:48.8291030Z [ 73%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/deepseekocr.cpp.o
+2026-12-16T16:10:49.7336929Z [ 74%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/deepseekocr2.cpp.o
+2026-12-16T16:10:50.5368197Z [ 74%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/mobilenetv5.cpp.o
+2026-12-16T16:10:51.4566557Z [ 74%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/youtuvl.cpp.o
+2026-12-16T16:10:52.0131495Z [ 75%] Building CXX object common/CMakeFiles/llama-common.dir/chat.cpp.o
+2026-12-16T16:10:52.2954099Z [ 76%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/yasa2.cpp.o
+2026-12-16T16:10:53.1146576Z [ 76%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/parakeet.cpp.o
+2026-12-16T16:10:54.0085493Z [ 78%] Linking CXX shared library ../../bin/libmtmd.so
+2026-12-16T16:10:54.1091307Z [ 78%] Built target mtmd
+2026-12-16T16:10:54.1112300Z [ 78%] Building CXX object common/CMakeFiles/llama-common.dir/common.cpp.o
+2026-12-16T16:10:58.3338040Z [ 79%] Building CXX object common/CMakeFiles/llama-common.dir/console.cpp.o
+2026-12-16T16:10:59.7583420Z [ 79%] Building CXX object common/CMakeFiles/llama-common.dir/debug.cpp.o
+2026-12-16T16:11:00.5857374Z [ 79%] Building CXX object common/CMakeFiles/llama-common.dir/download.cpp.o
+2026-12-16T16:11:03.7177859Z [ 80%] Building CXX object common/CMakeFiles/llama-common.dir/fit.cpp.o
+2026-12-16T16:11:06.5536023Z [ 80%] Building CXX object common/CMakeFiles/llama-common.dir/hf-cache.cpp.o
+2026-12-16T16:11:07.4475727Z [ 80%] Building CXX object common/CMakeFiles/llama-common.dir/imatrix-loader.cpp.o
+2026-12-16T16:11:08.6174269Z [ 82%] Building CXX object common/CMakeFiles/llama-common.dir/json-schema-to-grammar.cpp.o
+2026-12-16T16:11:10.0153401Z [ 82%] Building CXX object common/CMakeFiles/llama-common.dir/json-schema.cpp.o
+2026-12-16T16:11:12.1816477Z [ 82%] Building CXX object common/CMakeFiles/llama-common.dir/json.cpp.o
+2026-12-16T16:11:15.1963337Z [ 83%] Building CXX object common/CMakeFiles/llama-common.dir/llguidance.cpp.o
+2026-12-16T16:11:15.7328499Z [ 83%] Building CXX object common/CMakeFiles/llama-common.dir/log.cpp.o
+2026-12-16T16:11:16.7626728Z [ 84%] Building CXX object common/CMakeFiles/llama-common.dir/ngram-cache.cpp.o
+2026-12-16T16:11:17.9495101Z [ 84%] Building CXX object common/CMakeFiles/llama-common.dir/ngram-map.cpp.o
+2026-12-16T16:11:18.4762597Z [ 84%] Building CXX object common/CMakeFiles/llama-common.dir/ngram-mod.cpp.o
+2026-12-16T16:11:18.6494784Z [ 85%] Building CXX object common/CMakeFiles/llama-common.dir/peg-parser.cpp.o
+2026-12-16T16:11:18.9163373Z [ 85%] Building CXX object common/CMakeFiles/llama-common.dir/preset.cpp.o
+2026-12-16T16:11:25.2172822Z [ 85%] Building CXX object common/CMakeFiles/llama-common.dir/reasoning-budget.cpp.o
+2026-12-16T16:11:26.1901629Z [ 87%] Building CXX object common/CMakeFiles/llama-common.dir/sampling.cpp.o
+2026-12-16T16:11:26.8956756Z [ 87%] Building CXX object common/CMakeFiles/llama-common.dir/speculative.cpp.o
+2026-12-16T16:11:28.8884518Z [ 88%] Building CXX object common/CMakeFiles/llama-common.dir/subproc.cpp.o
+2026-12-16T16:11:29.2526745Z [ 88%] Building CXX object common/CMakeFiles/llama-common.dir/trie.cpp.o
+2026-12-16T16:11:29.8667914Z [ 88%] Building CXX object common/CMakeFiles/llama-common.dir/unicode.cpp.o
+2026-12-16T16:11:30.1313287Z [ 89%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/lexer.cpp.o
+2026-12-16T16:11:31.5538819Z [ 89%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/parser.cpp.o
+2026-12-16T16:11:32.3774777Z [ 89%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/runtime.cpp.o
+2026-12-16T16:11:34.6210143Z [ 91%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/value.cpp.o
+2026-12-16T16:11:36.7818125Z [ 91%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/string.cpp.o
+2026-12-16T16:11:37.7170223Z [ 91%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/caps.cpp.o
+2026-12-16T16:11:41.0449782Z [ 92%] Linking CXX shared library ../bin/libllama-common.so
+2026-12-16T16:11:41.2695809Z [ 92%] Built target llama-common
+2026-12-16T16:11:41.2774415Z [ 92%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-chat.cpp.o
+2026-12-16T16:11:41.2781613Z [ 92%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-task.cpp.o
+2026-12-16T16:11:45.3552554Z [ 93%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-queue.cpp.o
+2026-12-16T16:11:49.2280822Z [ 93%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-common.cpp.o
+2026-12-16T16:11:49.8144297Z [ 93%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-decision.cpp.o
+2026-12-16T16:11:55.5213534Z [ 94%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-context.cpp.o
+2026-12-16T16:11:58.8490083Z [ 94%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-stream.cpp.o
+2026-12-16T16:12:02.1638600Z [ 96%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-tools.cpp.o
+2026-12-16T16:12:08.9662420Z [ 96%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-mcp.cpp.o
+2026-12-16T16:12:12.6468173Z [ 96%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-schema.cpp.o
+2026-12-16T16:12:16.5848812Z [ 97%] Linking CXX static library libserver-context.a
+2026-12-16T16:12:16.6881446Z [ 97%] Built target server-context
+2026-12-16T16:12:16.6948422Z [ 98%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server.cpp.o
+2026-12-16T16:12:16.6949551Z [ 98%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-http.cpp.o
+2026-12-16T16:12:21.8807016Z [ 98%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models.cpp.o
+2026-12-16T16:12:32.1842088Z [100%] Linking CXX shared library ../../bin/libllama-server-impl.so
+2026-12-16T16:12:32.3672573Z [100%] Built target llama-server-impl
+2026-12-16T16:12:32.3741207Z [100%] Building CXX object tools/server/CMakeFiles/llama-server.dir/main.cpp.o
+2026-12-16T16:12:32.3926487Z [100%] Linking CXX executable ../../bin/llama-server
+2026-12-16T16:12:32.4988666Z [100%] Built target llama-server
+2026-12-16T16:12:32.5256080Z ##[group]Run set -euo pipefail
+2026-12-16T16:12:32.5256433Z [36;1mset -euo pipefail[0m
+2026-12-16T16:12:32.5256719Z [36;1mpython -m pip install huggingface_hub==0.33.0[0m
+2026-12-16T16:12:32.5257023Z [36;1mpython - <<'PY'[0m
+2026-12-16T16:12:32.5257252Z [36;1mimport json,hashlib[0m
+2026-12-16T16:12:32.5257538Z [36;1mfrom huggingface_hub import HfApi,hf_hub_download[0m
+2026-12-16T16:12:32.5257858Z [36;1mfrom pathlib import Path[0m
+2026-12-16T16:12:32.5258179Z [36;1mrepo="BrandeisPatrick/Ouro-1.4B-Thinking-GGUF"[0m
+2026-12-16T16:12:32.5258492Z [36;1mrev=HfApi().model_info(repo).sha[0m
+2026-12-16T16:12:32.5258885Z [36;1mp=Path(hf_hub_download(repo,"Ouro-1.4B-Thinking-Q4_K_M.gguf",revision=rev))[0m
+2026-12-16T16:12:32.5259275Z [36;1mh=hashlib.sha256()[0m
+2026-12-16T16:12:32.5259515Z [36;1mwith p.open("rb") as f:[0m
+2026-12-16T16:12:32.5259816Z [36;1m    for b in iter(lambda:f.read(8*1024*1024),b""):h.update(b)[0m
+2026-12-16T16:12:32.5260525Z [36;1mPath("output/model.json").write_text(json.dumps(dict(repo=repo,revision=rev,bytes=p.stat().st_size,sha256=h.hexdigest(),path=str(p)),indent=2))[0m
+2026-12-16T16:12:32.5261099Z [36;1mPY[0m
+2026-12-16T16:12:32.5261447Z [36;1mMODEL=$(python -c 'import json;print(json.load(open("output/model.json"))["path"])')[0m
+2026-12-16T16:12:32.5261849Z [36;1mrc=0[0m
+2026-12-16T16:12:32.5262049Z [36;1mfor loops in 1 2 4; do[0m
+2026-12-16T16:12:32.5263409Z [36;1m  sudo systemd-run --wait --pipe --uid="$(id -un)" --working-directory="$PWD" -p MemoryAccounting=yes -p MemoryMax=1999998976 -p MemorySwapMax=0 -E HF_HUB_OFFLINE=1 -E OMP_NUM_THREADS=2 "$(command -v python)" "$PWD/experiments/v40/loop_benchmark.py" --server /tmp/pea040/build/bin/llama-server --model "$MODEL" --loops "$loops" --out "$PWD/output/loops-$loops" 2>&1 | tee "output/loops-$loops.log" || rc=1[0m
+2026-12-16T16:12:32.5265326Z [36;1mdone[0m
+2026-12-16T16:12:32.5265538Z [36;1mexit "$rc"[0m
+2026-12-16T16:12:32.5287665Z shell: /usr/bin/bash -e {0}
+2026-12-16T16:12:32.5287931Z env:
+2026-12-16T16:12:32.5288206Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:12:32.5288624Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T16:12:32.5289026Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:12:32.5289416Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:12:32.5289787Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:12:32.5290160Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T16:12:32.5290473Z ##[endgroup]
+2026-12-16T16:12:33.2338616Z Collecting huggingface_hub==0.33.0
+2026-12-16T16:12:33.2664566Z   Downloading huggingface_hub-0.33.0-py3-none-any.whl.metadata (14 kB)
+2026-12-16T16:12:33.3178156Z Collecting filelock (from huggingface_hub==0.33.0)
+2026-12-16T16:12:33.3219750Z   Downloading filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+2026-12-16T16:12:33.3467959Z Collecting fsspec>=2023.5.0 (from huggingface_hub==0.33.0)
+2026-12-16T16:12:33.3511866Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-12-16T16:12:33.3825077Z Collecting packaging>=20.9 (from huggingface_hub==0.33.0)
+2026-12-16T16:12:33.3866086Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-16T16:12:33.4430830Z Collecting pyyaml>=5.1 (from huggingface_hub==0.33.0)
+2026-12-16T16:12:33.4473009Z   Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-16T16:12:33.4758678Z Collecting requests (from huggingface_hub==0.33.0)
+2026-12-16T16:12:33.4797402Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-16T16:12:33.5120248Z Collecting tqdm>=4.42.1 (from huggingface_hub==0.33.0)
+2026-12-16T16:12:33.5155513Z   Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+2026-12-16T16:12:33.5415917Z Collecting typing-extensions>=3.7.4.3 (from huggingface_hub==0.33.0)
+2026-12-16T16:12:33.5462740Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-16T16:12:33.5970511Z Collecting hf-xet<2.0.0,>=1.1.2 (from huggingface_hub==0.33.0)
+2026-12-16T16:12:33.6013004Z   Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+2026-12-16T16:12:33.7286689Z Collecting charset_normalizer<4,>=2 (from requests->huggingface_hub==0.33.0)
+2026-12-16T16:12:33.7322206Z   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-16T16:12:33.7552061Z Collecting idna<4,>=2.5 (from requests->huggingface_hub==0.33.0)
+2026-12-16T16:12:33.7586228Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-16T16:12:33.7832377Z Collecting urllib3<3,>=1.26 (from requests->huggingface_hub==0.33.0)
+2026-12-16T16:12:33.7866462Z   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+2026-12-16T16:12:33.8089963Z Collecting certifi>=2023.5.7 (from requests->huggingface_hub==0.33.0)
+2026-12-16T16:12:33.8122235Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-16T16:12:33.8204833Z Downloading huggingface_hub-0.33.0-py3-none-any.whl (514 kB)
+2026-12-16T16:12:33.8289110Z Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+2026-12-16T16:12:33.8446624Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 390.9 MB/s  0:00:00
+2026-12-16T16:12:33.8483245Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+2026-12-16T16:12:33.8538154Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-16T16:12:33.8595140Z Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+2026-12-16T16:12:33.8647283Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.8/828.8 kB 184.3 MB/s  0:00:00
+2026-12-16T16:12:33.8685828Z Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+2026-12-16T16:12:33.8744204Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-16T16:12:33.8803044Z Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+2026-12-16T16:12:33.8857214Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-16T16:12:33.8915739Z Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-16T16:12:33.8972192Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-16T16:12:33.9024487Z Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+2026-12-16T16:12:33.9084535Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-16T16:12:34.0142248Z Installing collected packages: urllib3, typing-extensions, tqdm, pyyaml, packaging, idna, hf-xet, fsspec, filelock, charset_normalizer, certifi, requests, huggingface_hub
+2026-12-16T16:12:34.8203917Z 
+2026-12-16T16:12:34.8215436Z Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 filelock-4.6.1 fsspec-2026.9.0 hf-xet-1.8.2 huggingface_hub-0.33.0 idna-3.22 packaging-26.4 pyyaml-6.0.5 requests-2.34.2 tqdm-4.70.2 typing-extensions-4.16.0 urllib3-2.8.1
+2026-12-16T16:12:34.8223204Z 
+2026-12-16T16:12:34.8223736Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-16T16:12:34.8226238Z [notice] To update, run: pip install --upgrade pip
+2026-12-16T16:12:41.7267131Z Running as unit: run-p4169-i5265.service; invocation ID: 56aaa5171bb143cc9b6793420ec8277e
+2026-12-16T16:12:42.2912652Z Traceback (most recent call last):
+2026-12-16T16:12:42.2922087Z   File "/home/runner/work/pea/pea/experiments/v40/loop_benchmark.py", line 63, in <module>
+2026-12-16T16:12:42.2922764Z     if __name__=="__main__":main()
+2026-12-16T16:12:42.2923078Z                             ^^^^^^
+2026-12-16T16:12:42.2923579Z   File "/home/runner/work/pea/pea/experiments/v40/loop_benchmark.py", line 37, in main
+2026-12-16T16:12:42.2924210Z     if srv.poll() is not None:raise RuntimeError(f"server exited {srv.returncode}")
+2026-12-16T16:12:42.2924699Z                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T16:12:42.2925341Z RuntimeError: server exited 1
+2026-12-16T16:12:42.3067321Z           Finished with result: exit-code
+2026-12-16T16:12:42.3067945Z Main processes terminated with: code=exited, status=1/FAILURE
+2026-12-16T16:12:42.3068605Z                Service runtime: 576ms
+2026-12-16T16:12:42.3069106Z              CPU time consumed: 78ms
+2026-12-16T16:12:42.3069650Z                    Memory peak: 14.2M (swap: 0B)
+2026-12-16T16:12:42.3211154Z Running as unit: run-p4183-i13326.service
+2026-12-16T16:12:42.8896347Z Traceback (most recent call last):
+2026-12-16T16:12:42.8897044Z   File "/home/runner/work/pea/pea/experiments/v40/loop_benchmark.py", line 63, in <module>
+2026-12-16T16:12:42.8916945Z     if __name__=="__main__":main()
+2026-12-16T16:12:42.8917408Z                             ^^^^^^
+2026-12-16T16:12:42.8918335Z   File "/home/runner/work/pea/pea/experiments/v40/loop_benchmark.py", line 37, in main
+2026-12-16T16:12:42.8919246Z     if srv.poll() is not None:raise RuntimeError(f"server exited {srv.returncode}")
+2026-12-16T16:12:42.8919988Z                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T16:12:42.9051626Z RuntimeError: server exited 1
+2026-12-16T16:12:42.9052283Z           Finished with result: exit-code
+2026-12-16T16:12:42.9053364Z Main processes terminated with: code=exited, status=1/FAILURE
+2026-12-16T16:12:42.9053979Z                Service runtime: 578ms
+2026-12-16T16:12:42.9054402Z              CPU time consumed: 81ms
+2026-12-16T16:12:42.9054847Z                    Memory peak: 13.6M (swap: 0B)
+2026-12-16T16:12:42.9213926Z Running as unit: run-p4198-i13332.service
+2026-12-16T16:12:43.4837453Z Traceback (most recent call last):
+2026-12-16T16:12:43.4838581Z   File "/home/runner/work/pea/pea/experiments/v40/loop_benchmark.py", line 63, in <module>
+2026-12-16T16:12:43.4846301Z     if __name__=="__main__":main()
+2026-12-16T16:12:43.4846807Z                             ^^^^^^
+2026-12-16T16:12:43.4847507Z   File "/home/runner/work/pea/pea/experiments/v40/loop_benchmark.py", line 37, in main
+2026-12-16T16:12:43.4848345Z     if srv.poll() is not None:raise RuntimeError(f"server exited {srv.returncode}")
+2026-12-16T16:12:43.4848948Z                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T16:12:43.4849396Z RuntimeError: server exited 1
+2026-12-16T16:12:43.4976122Z           Finished with result: exit-code
+2026-12-16T16:12:43.4976798Z Main processes terminated with: code=exited, status=1/FAILURE
+2026-12-16T16:12:43.4977321Z                Service runtime: 571ms
+2026-12-16T16:12:43.4977620Z              CPU time consumed: 75ms
+2026-12-16T16:12:43.4977893Z                    Memory peak: 14.1M (swap: 0B)
+2026-12-16T16:12:43.5002473Z ##[error]Process completed with exit code 1.
+2026-12-16T16:12:43.5094581Z ##[group]Run actions/upload-artifact@v4
+2026-12-16T16:12:43.5095064Z with:
+2026-12-16T16:12:43.5095346Z   name: ouro-hardcap-loop-depth
+2026-12-16T16:12:43.5096132Z   path: output/
+2026-12-16T16:12:43.5096370Z   if-no-files-found: warn
+2026-12-16T16:12:43.5096609Z   compression-level: 6
+2026-12-16T16:12:43.5096831Z   overwrite: false
+2026-12-16T16:12:43.5097047Z   include-hidden-files: false
+2026-12-16T16:12:43.5097272Z env:
+2026-12-16T16:12:43.5097514Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:12:43.5097922Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T16:12:43.5098321Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:12:43.5099553Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:12:43.5099952Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:12:43.5100859Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T16:12:43.5101257Z ##[endgroup]
+2026-12-16T16:12:43.6823586Z (node:4207) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T16:12:43.6824380Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T16:12:43.6926561Z With the provided path, there will be 13 files uploaded
+2026-12-16T16:12:43.6933876Z Artifact name is valid!
+2026-12-16T16:12:43.6934642Z Root directory input is valid!
+2026-12-16T16:12:44.0832189Z Beginning upload of artifact content to blob storage
+2026-12-16T16:12:44.1228447Z (node:4207) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-16T16:12:44.3502911Z Uploaded bytes 6992
+2026-12-16T16:12:44.4174787Z Finished uploading artifact content to blob storage!
+2026-12-16T16:12:44.4176101Z SHA256 digest of uploaded artifact zip is 449f994f4028f147e6cf6e4234ca7ff6f53ffb0844ff658d143c8f36c7a31dae
+2026-12-16T16:12:44.4178842Z Finalizing artifact upload
+2026-12-16T16:12:44.7743468Z Artifact ouro-hardcap-loop-depth.zip successfully finalized. Artifact ID 17019588731
+2026-12-16T16:12:44.7745223Z Artifact ouro-hardcap-loop-depth has been successfully uploaded! Final size is 6992 bytes. Artifact ID is 17019588731
+2026-12-16T16:12:44.7756101Z Artifact download URL: https://github.com/TateLyman/pea/actions/runs/49841727692/artifacts/17019588731
+2026-12-16T16:12:44.7955655Z Post job cleanup.
+2026-12-16T16:12:44.8836058Z [command]/usr/bin/git version
+2026-12-16T16:12:44.8880244Z git version 2.56.1
+2026-12-16T16:12:44.8917064Z Temporarily overriding HOME='/home/runner/work/_temp/ec04d33a-6dbc-430c-bfcc-4a696b25f83a' before making global git config changes
+2026-12-16T16:12:44.8918984Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T16:12:44.8922034Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pea/pea
+2026-12-16T16:12:44.8964042Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T16:12:44.9001083Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T16:12:44.9288533Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T16:12:44.9325957Z http.https://github.com/.extraheader
+2026-12-16T16:12:44.9338837Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T16:12:44.9399207Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T16:12:44.9686313Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T16:12:44.9723158Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T16:12:45.0145339Z Cleaning up orphan processes
+2026-12-16T16:12:45.0463321Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
