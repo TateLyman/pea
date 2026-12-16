@@ -1,0 +1,29 @@
+name: PEA-013 packed MoE branch verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-013.yml'
+permissions:
+  contents: read
+jobs:
+  branch-real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.51.3 numpy==2.2.6 datasets==3.6.0
+      - run: |
+          mkdir -p output
+          python experiments/v13/branch.py --out output/synthetic.json
+          python experiments/v13/branch_real.py --self-test
+          python experiments/v13/branch_real.py --out output/v13_real.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: branch-real
+          path: output/
