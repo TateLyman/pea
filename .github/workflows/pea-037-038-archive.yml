@@ -1,0 +1,40 @@
+name: Archive PEA-037 and PEA-038 exact originals
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-037-038-archive.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and commit exact original archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v37 experiments/v38
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17018172255/zip" -o experiments/v37/redundancy_original.zip
+          echo '29b1c436952dd107846f0724faab50cad7327dc8a32306ce142ebe2778baf591  experiments/v37/redundancy_original.zip' | sha256sum -c
+          unzip -t experiments/v37/redundancy_original.zip
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17018379504/zip" -o experiments/v38/budget_original.zip
+          echo 'a1cb059fd1dc0697052dabbdfb06677df36eb7e9c7ea50c830cd95d188fdf43a  experiments/v38/budget_original.zip' | sha256sum -c
+          unzip -t experiments/v38/budget_original.zip
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17019635210/zip" -o experiments/v38/budget_failure_original.zip
+          echo '119a2f6d585df60e2769fef21d72bacc55ac5973b4774fa25ccf29b7865f5784  experiments/v38/budget_failure_original.zip' | sha256sum -c
+          unzip -t experiments/v38/budget_failure_original.zip
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v37/*_original.zip experiments/v38/*_original.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive SHA256-verified PEA-037 and PEA-038 originals including failure'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
