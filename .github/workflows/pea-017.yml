@@ -1,0 +1,31 @@
+name: PEA-017 real Kimi expert stream
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-017.yml'
+permissions:
+  contents: read
+jobs:
+  real-experts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 requests==2.32.5
+      - run: |
+          mkdir -p output
+          lscpu > output/cpu.txt
+          g++ --version > output/compiler.txt
+          grep -qw avx2 /proc/cpuinfo && grep -qw fma /proc/cpuinfo
+          g++ -O3 -std=c++17 -mavx2 -mfma -ffp-contract=off experiments/v17/expert_stream.cpp -o /tmp/pea-expert
+          python experiments/v17/real_experts.py --self-test --out output/unused.json --binary /tmp/pea-expert
+          python experiments/v17/real_experts.py --out output/real_experts.json --binary /tmp/pea-expert
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-kimi-experts
+          path: output/
