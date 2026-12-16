@@ -1,0 +1,235 @@
+﻿2026-12-16T15:49:28.3886561Z Current runner version: '2.338.2'
+2026-12-16T15:49:28.3903446Z ##[group]Runner Image Provisioner
+2026-12-16T15:49:28.3904119Z Hosted Compute Agent
+2026-12-16T15:49:28.3904580Z Version: 20261111.635
+2026-12-16T15:49:28.3905047Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T15:49:28.3905618Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T15:49:28.3906120Z Worker ID: {81b97531-df75-43f4-89e6-e83758b9b152}
+2026-12-16T15:49:28.3906620Z Region: us-west-2
+2026-12-16T15:49:28.3907000Z Cloud: AWS
+2026-12-16T15:49:28.3907709Z ##[endgroup]
+2026-12-16T15:49:28.3908708Z ##[group]Operating System
+2026-12-16T15:49:28.3909157Z Ubuntu
+2026-12-16T15:49:28.3909561Z 26.04.1
+2026-12-16T15:49:28.3909929Z LTS
+2026-12-16T15:49:28.3910316Z ##[endgroup]
+2026-12-16T15:49:28.3910708Z ##[group]Runner Image
+2026-12-16T15:49:28.3911131Z Image: ubuntu-26.04
+2026-12-16T15:49:28.3911536Z Version: 20261129.15.1
+2026-12-16T15:49:28.3912455Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T15:49:28.3913549Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T15:49:28.3914224Z ##[endgroup]
+2026-12-16T15:49:28.3915025Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T15:49:28.3916695Z Contents: read
+2026-12-16T15:49:28.3917115Z Metadata: read
+2026-12-16T15:49:28.3917735Z ##[endgroup]
+2026-12-16T15:49:28.3919398Z Secret source: Actions
+2026-12-16T15:49:28.3920242Z Cache mode: write
+2026-12-16T15:49:28.3920776Z Prepare workflow directory
+2026-12-16T15:49:28.4141039Z Prepare all required actions
+2026-12-16T15:49:28.4176136Z Getting action download info
+2026-12-16T15:49:28.9038170Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-16T15:49:30.5579623Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-16T15:49:30.7370955Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-16T15:49:31.0595946Z Complete job name: evaluate
+2026-12-16T15:49:31.1155231Z ##[group]Run actions/checkout@v4
+2026-12-16T15:49:31.1155778Z with:
+2026-12-16T15:49:31.1156053Z   repository: TateLyman/pea
+2026-12-16T15:49:31.1158453Z   token: ***
+2026-12-16T15:49:31.1158733Z   ssh-strict: true
+2026-12-16T15:49:31.1158989Z   ssh-user: git
+2026-12-16T15:49:31.1159408Z   persist-credentials: true
+2026-12-16T15:49:31.1159703Z   clean: true
+2026-12-16T15:49:31.1160016Z   sparse-checkout-cone-mode: true
+2026-12-16T15:49:31.1160325Z   fetch-depth: 1
+2026-12-16T15:49:31.1160598Z   fetch-tags: false
+2026-12-16T15:49:31.1160916Z   show-progress: true
+2026-12-16T15:49:31.1161183Z   lfs: false
+2026-12-16T15:49:31.1161499Z   submodules: false
+2026-12-16T15:49:31.1161771Z   set-safe-directory: true
+2026-12-16T15:49:31.1162066Z   allow-unsafe-pr-checkout: false
+2026-12-16T15:49:31.1162542Z ##[endgroup]
+2026-12-16T15:49:34.3889113Z Syncing repository: TateLyman/pea
+2026-12-16T15:49:34.3890285Z ##[group]Getting Git version info
+2026-12-16T15:49:34.3890737Z Working directory is '/home/runner/work/pea/pea'
+2026-12-16T15:49:34.3891251Z [command]/usr/bin/git version
+2026-12-16T15:49:34.3915487Z git version 2.56.1
+2026-12-16T15:49:34.3929227Z ##[endgroup]
+2026-12-16T15:49:34.3938968Z Temporarily overriding HOME='/home/runner/work/_temp/54796cb5-2b1a-4559-b7a7-3ca140fe8d37' before making global git config changes
+2026-12-16T15:49:34.3939946Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T15:49:34.3942712Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pea/pea
+2026-12-16T15:49:34.4390960Z Deleting the contents of '/home/runner/work/pea/pea'
+2026-12-16T15:49:34.4393589Z ##[group]Initializing the repository
+2026-12-16T15:49:34.4402903Z [command]/usr/bin/git init /home/runner/work/pea/pea
+2026-12-16T15:49:34.5310682Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T15:49:34.5311184Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T15:49:34.5312009Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T15:49:34.5312466Z hint: call:
+2026-12-16T15:49:34.5312686Z hint:
+2026-12-16T15:49:34.5313023Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T15:49:34.5313329Z hint:
+2026-12-16T15:49:34.5313656Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T15:49:34.5314113Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T15:49:34.5314442Z hint:
+2026-12-16T15:49:34.5314653Z hint: 	git branch -m <name>
+2026-12-16T15:49:34.5314873Z hint:
+2026-12-16T15:49:34.5315177Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T15:49:34.5341422Z Initialized empty Git repository in /home/runner/work/pea/pea/.git/
+2026-12-16T15:49:34.5350194Z [command]/usr/bin/git remote add origin https://github.com/TateLyman/pea
+2026-12-16T15:49:34.5423495Z ##[endgroup]
+2026-12-16T15:49:34.5424499Z ##[group]Disabling automatic garbage collection
+2026-12-16T15:49:34.5426333Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T15:49:34.5445944Z ##[endgroup]
+2026-12-16T15:49:34.5446334Z ##[group]Setting up auth
+2026-12-16T15:49:34.5450631Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T15:49:34.5471672Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T15:49:34.9662243Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T15:49:34.9684607Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T15:49:34.9855007Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T15:49:34.9875362Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T15:49:35.0043697Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T15:49:35.0068750Z ##[endgroup]
+2026-12-16T15:49:35.0069208Z ##[group]Fetching the repository
+2026-12-16T15:49:35.0074420Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +81ad6e2155b4c1ca8e0b12c296a1bc73b2524599:refs/remotes/origin/main
+2026-12-16T15:49:36.1887620Z From https://github.com/TateLyman/pea
+2026-12-16T15:49:36.1888268Z  * [new ref]         81ad6e2155b4c1ca8e0b12c296a1bc73b2524599 -> origin/main
+2026-12-16T15:49:36.1892033Z ##[endgroup]
+2026-12-16T15:49:36.1892750Z ##[group]Determining the checkout info
+2026-12-16T15:49:36.1893599Z ##[endgroup]
+2026-12-16T15:49:36.1898806Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T15:49:36.1959643Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T15:49:36.1980362Z ##[group]Checking out the ref
+2026-12-16T15:49:36.1988455Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-16T15:49:36.2451807Z Switched to a new branch 'main'
+2026-12-16T15:49:36.2462748Z branch 'main' set up to track 'origin/main'.
+2026-12-16T15:49:36.2471815Z ##[endgroup]
+2026-12-16T15:49:36.2520795Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T15:49:36.2539538Z 81ad6e2155b4c1ca8e0b12c296a1bc73b2524599
+2026-12-16T15:49:36.2762357Z ##[group]Run actions/setup-python@v5
+2026-12-16T15:49:36.2762646Z with:
+2026-12-16T15:49:36.2762901Z   python-version: 3.11
+2026-12-16T15:49:36.2763138Z   check-latest: false
+2026-12-16T15:49:36.2765046Z   token: ***
+2026-12-16T15:49:36.2765271Z   update-environment: true
+2026-12-16T15:49:36.2765530Z   allow-prereleases: false
+2026-12-16T15:49:36.2765813Z   freethreaded: false
+2026-12-16T15:49:36.2766173Z ##[endgroup]
+2026-12-16T15:49:36.4088733Z ##[group]Installed versions
+2026-12-16T15:49:36.7182681Z (node:2283) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T15:49:36.7183397Z Successfully set up CPython (3.11.18)
+2026-12-16T15:49:36.7184101Z ##[endgroup]
+2026-12-16T15:49:36.7214361Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T15:49:36.7301927Z ##[group]Run pip install numpy==2.2.6 requests==2.32.5
+2026-12-16T15:49:36.7302358Z [36;1mpip install numpy==2.2.6 requests==2.32.5[0m
+2026-12-16T15:49:36.7641479Z shell: /usr/bin/bash -e {0}
+2026-12-16T15:49:36.7641868Z env:
+2026-12-16T15:49:36.7642124Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:49:36.7642545Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T15:49:36.7642917Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:49:36.7643264Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:49:36.7643610Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:49:36.7643942Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T15:49:36.7644250Z ##[endgroup]
+2026-12-16T15:49:41.8109980Z Collecting numpy==2.2.6
+2026-12-16T15:49:41.8465729Z   Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+2026-12-16T15:49:41.8787998Z Collecting requests==2.32.5
+2026-12-16T15:49:41.9026251Z   Downloading requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+2026-12-16T15:49:41.9811523Z Collecting charset_normalizer<4,>=2 (from requests==2.32.5)
+2026-12-16T15:49:41.9900081Z   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-16T15:49:42.0091269Z Collecting idna<4,>=2.5 (from requests==2.32.5)
+2026-12-16T15:49:42.0176495Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-16T15:49:42.0375317Z Collecting urllib3<3,>=1.21.1 (from requests==2.32.5)
+2026-12-16T15:49:42.0460865Z   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+2026-12-16T15:49:42.0641220Z Collecting certifi>=2017.4.17 (from requests==2.32.5)
+2026-12-16T15:49:42.0728066Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-16T15:49:42.0855676Z Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+2026-12-16T15:49:42.2124596Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 155.8 MB/s  0:00:00
+2026-12-16T15:49:42.2209651Z Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+2026-12-16T15:49:42.2325913Z Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-16T15:49:42.2427787Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-16T15:49:42.2539934Z Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+2026-12-16T15:49:42.2648846Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-16T15:49:42.7249456Z Installing collected packages: urllib3, numpy, idna, charset_normalizer, certifi, requests
+2026-12-16T15:49:44.0600490Z 
+2026-12-16T15:49:44.0608577Z Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 idna-3.22 numpy-2.2.6 requests-2.32.5 urllib3-2.8.1
+2026-12-16T15:49:44.0614263Z 
+2026-12-16T15:49:44.0614761Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-16T15:49:44.0615320Z [notice] To update, run: pip install --upgrade pip
+2026-12-16T15:49:44.1230776Z ##[group]Run set -euo pipefail
+2026-12-16T15:49:44.1231113Z [36;1mset -euo pipefail[0m
+2026-12-16T15:49:44.1231390Z [36;1mmkdir -p output[0m
+2026-12-16T15:49:44.1231652Z [36;1mlscpu > output/cpu.txt[0m
+2026-12-16T15:49:44.1231940Z [36;1mpython -m pip freeze > output/packages.txt[0m
+2026-12-16T15:49:44.1232297Z [36;1mpython -m py_compile experiments/v37/redundancy.py[0m
+2026-12-16T15:49:44.1232645Z [36;1mpython experiments/v37/redundancy.py --self-test[0m
+2026-12-16T15:49:44.1233173Z [36;1mpython experiments/v37/redundancy.py --out output/redundancy.json 2>&1 | tee output/run.log[0m
+2026-12-16T15:49:44.1251774Z shell: /usr/bin/bash -e {0}
+2026-12-16T15:49:44.1252094Z env:
+2026-12-16T15:49:44.1252382Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:49:44.1252766Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T15:49:44.1253136Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:49:44.1253587Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:49:44.1253941Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:49:44.1254290Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T15:49:44.1254611Z ##[endgroup]
+2026-12-16T15:49:44.4836072Z roundtrip fixtures passed
+2026-12-16T15:49:44.6249214Z roundtrip fixtures passed
+2026-12-16T15:50:03.5029656Z {"layer": 1, "projection": "w1", "experts": 16, "rows": 64, "packed_cols": 1792, "raw_bytes": 1949696, "nibble_entropy_bits": 3.7676276859663673, "scale_conditioned_nibble_entropy_bits": 3.701668526149361, "scale_entropy_bits": 1.0703487339940176, "unique_block_fraction": 1.0, "dictionary_estimated_bytes": 2193408, "aligned_adjacent_expert_code_agreement": 0.07891991024925596, "aligned_adjacent_expert_exact_block_agreement": 0.0, "codecs": {"packed_then_scales": {"raw": 1949696, "zlib": 1760024, "xz": 1778248}, "cross_expert_xor": {"raw": 1949696, "zlib": 1849954, "xz": 1851488}, "scale_interleaved": {"raw": 1949696, "zlib": 1835673, "xz": 1861648}, "nibble_bitplanes": {"raw": 1949696, "zlib": 1805122, "xz": 1822400}, "expert_axis_contiguous": {"raw": 1949696, "zlib": 1763495, "xz": 1782048}}, "best_codec_bytes": 1760024, "best_codec_fraction": 0.9027171415441176}
+2026-12-16T15:50:20.3989860Z {"layer": 1, "projection": "w2", "experts": 16, "rows": 64, "packed_cols": 1536, "raw_bytes": 1671168, "nibble_entropy_bits": 3.7691820719869265, "scale_conditioned_nibble_entropy_bits": 3.6962437648046875, "scale_entropy_bits": 0.784555405400353, "unique_block_fraction": 1.0, "dictionary_estimated_bytes": 1880064, "aligned_adjacent_expert_code_agreement": 0.07866448296440973, "aligned_adjacent_expert_exact_block_agreement": 0.0, "codecs": {"packed_then_scales": {"raw": 1671168, "zlib": 1506381, "xz": 1522636}, "cross_expert_xor": {"raw": 1671168, "zlib": 1584099, "xz": 1586576}, "scale_interleaved": {"raw": 1671168, "zlib": 1570191, "xz": 1592856}, "nibble_bitplanes": {"raw": 1671168, "zlib": 1539196, "xz": 1556544}, "expert_axis_contiguous": {"raw": 1671168, "zlib": 1508461, "xz": 1525656}}, "best_codec_bytes": 1506381, "best_codec_fraction": 0.9013941147748161}
+2026-12-16T15:50:37.8222586Z {"layer": 1, "projection": "w3", "experts": 16, "rows": 64, "packed_cols": 1792, "raw_bytes": 1949696, "nibble_entropy_bits": 3.7672317990979893, "scale_conditioned_nibble_entropy_bits": 3.7007243166235315, "scale_entropy_bits": 1.0662925223054995, "unique_block_fraction": 1.0, "dictionary_estimated_bytes": 2193408, "aligned_adjacent_expert_code_agreement": 0.07899954659598214, "aligned_adjacent_expert_exact_block_agreement": 0.0, "codecs": {"packed_then_scales": {"raw": 1949696, "zlib": 1759725, "xz": 1778072}, "cross_expert_xor": {"raw": 1949696, "zlib": 1849942, "xz": 1851404}, "scale_interleaved": {"raw": 1949696, "zlib": 1835394, "xz": 1861484}, "nibble_bitplanes": {"raw": 1949696, "zlib": 1804631, "xz": 1822108}, "expert_axis_contiguous": {"raw": 1949696, "zlib": 1762976, "xz": 1781424}}, "best_codec_bytes": 1759725, "best_codec_fraction": 0.9025637843027836}
+2026-12-16T15:50:57.4736497Z {"layer": 47, "projection": "w1", "experts": 16, "rows": 64, "packed_cols": 1792, "raw_bytes": 1949696, "nibble_entropy_bits": 3.7610248248161753, "scale_conditioned_nibble_entropy_bits": 3.694643511567606, "scale_entropy_bits": 0.7100347297157381, "unique_block_fraction": 1.0, "dictionary_estimated_bytes": 2193408, "aligned_adjacent_expert_code_agreement": 0.07924601236979166, "aligned_adjacent_expert_exact_block_agreement": 0.0, "codecs": {"packed_then_scales": {"raw": 1949696, "zlib": 1755637, "xz": 1774380}, "cross_expert_xor": {"raw": 1949696, "zlib": 1847600, "xz": 1849704}, "scale_interleaved": {"raw": 1949696, "zlib": 1830303, "xz": 1857592}, "nibble_bitplanes": {"raw": 1949696, "zlib": 1802247, "xz": 1819812}, "expert_axis_contiguous": {"raw": 1949696, "zlib": 1755490, "xz": 1775832}}, "best_codec_bytes": 1755490, "best_codec_fraction": 0.9003916508009454}
+2026-12-16T15:51:15.3615067Z {"layer": 47, "projection": "w2", "experts": 16, "rows": 64, "packed_cols": 1536, "raw_bytes": 1671168, "nibble_entropy_bits": 3.7589315965559638, "scale_conditioned_nibble_entropy_bits": 3.691172803185863, "scale_entropy_bits": 0.7032091782037564, "unique_block_fraction": 1.0, "dictionary_estimated_bytes": 1880064, "aligned_adjacent_expert_code_agreement": 0.07955322265625, "aligned_adjacent_expert_exact_block_agreement": 0.0, "codecs": {"packed_then_scales": {"raw": 1671168, "zlib": 1504035, "xz": 1520256}, "cross_expert_xor": {"raw": 1671168, "zlib": 1583400, "xz": 1586156}, "scale_interleaved": {"raw": 1671168, "zlib": 1568027, "xz": 1591456}, "nibble_bitplanes": {"raw": 1671168, "zlib": 1544262, "xz": 1559048}, "expert_axis_contiguous": {"raw": 1671168, "zlib": 1503858, "xz": 1521408}}, "best_codec_bytes": 1503858, "best_codec_fraction": 0.8998843922334558}
+2026-12-16T15:51:32.8132838Z {"layer": 47, "projection": "w3", "experts": 16, "rows": 64, "packed_cols": 1792, "raw_bytes": 1949696, "nibble_entropy_bits": 3.7591798908427947, "scale_conditioned_nibble_entropy_bits": 3.6950157438343916, "scale_entropy_bits": 0.6918847554007551, "unique_block_fraction": 1.0, "dictionary_estimated_bytes": 2193408, "aligned_adjacent_expert_code_agreement": 0.0795779273623512, "aligned_adjacent_expert_exact_block_agreement": 0.0, "codecs": {"packed_then_scales": {"raw": 1949696, "zlib": 1754583, "xz": 1773580}, "cross_expert_xor": {"raw": 1949696, "zlib": 1847319, "xz": 1849556}, "scale_interleaved": {"raw": 1949696, "zlib": 1829345, "xz": 1857104}, "nibble_bitplanes": {"raw": 1949696, "zlib": 1802209, "xz": 1819640}, "expert_axis_contiguous": {"raw": 1949696, "zlib": 1754521, "xz": 1774968}}, "best_codec_bytes": 1754521, "best_codec_fraction": 0.8998946502429097}
+2026-12-16T15:51:51.8147819Z {"layer": 92, "projection": "w1", "experts": 16, "rows": 64, "packed_cols": 1792, "raw_bytes": 1949696, "nibble_entropy_bits": 3.7654480927309653, "scale_conditioned_nibble_entropy_bits": 3.697629322697924, "scale_entropy_bits": 0.7600715155587777, "unique_block_fraction": 1.0, "dictionary_estimated_bytes": 2193408, "aligned_adjacent_expert_code_agreement": 0.07921113513764881, "aligned_adjacent_expert_exact_block_agreement": 0.0, "codecs": {"packed_then_scales": {"raw": 1949696, "zlib": 1758190, "xz": 1776708}, "cross_expert_xor": {"raw": 1949696, "zlib": 1848669, "xz": 1850532}, "scale_interleaved": {"raw": 1949696, "zlib": 1832545, "xz": 1859420}, "nibble_bitplanes": {"raw": 1949696, "zlib": 1803587, "xz": 1821164}, "expert_axis_contiguous": {"raw": 1949696, "zlib": 1758114, "xz": 1778240}}, "best_codec_bytes": 1758114, "best_codec_fraction": 0.9017375016412815}
+2026-12-16T15:52:09.6876191Z {"layer": 92, "projection": "w2", "experts": 16, "rows": 64, "packed_cols": 1536, "raw_bytes": 1671168, "nibble_entropy_bits": 3.753704167582174, "scale_conditioned_nibble_entropy_bits": 3.6945378262290736, "scale_entropy_bits": 0.6530757965624684, "unique_block_fraction": 1.0, "dictionary_estimated_bytes": 1880064, "aligned_adjacent_expert_code_agreement": 0.07988993326822917, "aligned_adjacent_expert_exact_block_agreement": 0.0, "codecs": {"packed_then_scales": {"raw": 1671168, "zlib": 1501683, "xz": 1518064}, "cross_expert_xor": {"raw": 1671168, "zlib": 1583443, "xz": 1586180}, "scale_interleaved": {"raw": 1671168, "zlib": 1565549, "xz": 1589940}, "nibble_bitplanes": {"raw": 1671168, "zlib": 1543970, "xz": 1558360}, "expert_axis_contiguous": {"raw": 1671168, "zlib": 1501558, "xz": 1518916}}, "best_codec_bytes": 1501558, "best_codec_fraction": 0.8985081092984069}
+2026-12-16T15:52:27.1595379Z {"layer": 92, "projection": "w3", "experts": 16, "rows": 64, "packed_cols": 1792, "raw_bytes": 1949696, "nibble_entropy_bits": 3.7589498345641648, "scale_conditioned_nibble_entropy_bits": 3.6978627052965, "scale_entropy_bits": 0.6857769007766281, "unique_block_fraction": 1.0, "dictionary_estimated_bytes": 2193408, "aligned_adjacent_expert_code_agreement": 0.0793305896577381, "aligned_adjacent_expert_exact_block_agreement": 0.0, "codecs": {"packed_then_scales": {"raw": 1949696, "zlib": 1754454, "xz": 1773292}, "cross_expert_xor": {"raw": 1949696, "zlib": 1847727, "xz": 1849868}, "scale_interleaved": {"raw": 1949696, "zlib": 1829094, "xz": 1856864}, "nibble_bitplanes": {"raw": 1949696, "zlib": 1802748, "xz": 1819728}, "expert_axis_contiguous": {"raw": 1949696, "zlib": 1754250, "xz": 1774688}}, "best_codec_bytes": 1754250, "best_codec_fraction": 0.899755654214811}
+2026-12-16T15:52:27.1605463Z {"cases": 9, "raw_bytes": 16711680, "best_codec_bytes": 15053921, "mean_unique_block_fraction": 1.0, "mean_nibble_entropy": 3.762364440460391, "mean_scale_conditional_entropy": 3.6966109467098818}
+2026-12-16T15:52:27.2100487Z ##[group]Run actions/upload-artifact@v4
+2026-12-16T15:52:27.2100775Z with:
+2026-12-16T15:52:27.2100982Z   name: redundancy
+2026-12-16T15:52:27.2101207Z   path: output/
+2026-12-16T15:52:27.2101441Z   if-no-files-found: warn
+2026-12-16T15:52:27.2101672Z   compression-level: 6
+2026-12-16T15:52:27.2101931Z   overwrite: false
+2026-12-16T15:52:27.2102149Z   include-hidden-files: false
+2026-12-16T15:52:27.2102387Z env:
+2026-12-16T15:52:27.2102646Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:52:27.2103012Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T15:52:27.2103406Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:52:27.2103744Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:52:27.2104094Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:52:27.2104492Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T15:52:27.2104835Z ##[endgroup]
+2026-12-16T15:52:27.3264251Z (node:2370) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T15:52:27.3264890Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T15:52:27.3341534Z With the provided path, there will be 4 files uploaded
+2026-12-16T15:52:27.3345513Z Artifact name is valid!
+2026-12-16T15:52:27.3355716Z Root directory input is valid!
+2026-12-16T15:52:27.8370153Z Beginning upload of artifact content to blob storage
+2026-12-16T15:52:28.0209854Z (node:2370) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-16T15:52:28.4246433Z Uploaded bytes 28084
+2026-12-16T15:52:28.5122689Z Finished uploading artifact content to blob storage!
+2026-12-16T15:52:28.5124081Z SHA256 digest of uploaded artifact zip is 29b1c436952dd107846f0724faab50cad7327dc8a32306ce142ebe2778baf591
+2026-12-16T15:52:28.5124827Z Finalizing artifact upload
+2026-12-16T15:52:28.9574313Z Artifact redundancy.zip successfully finalized. Artifact ID 17018172255
+2026-12-16T15:52:28.9574956Z Artifact redundancy has been successfully uploaded! Final size is 28084 bytes. Artifact ID is 17018172255
+2026-12-16T15:52:28.9579895Z Artifact download URL: https://github.com/TateLyman/pea/actions/runs/49837732508/artifacts/17018172255
+2026-12-16T15:52:28.9719511Z Post job cleanup.
+2026-12-16T15:52:29.0593619Z (node:2384) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T15:52:29.0594214Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T15:52:29.0728484Z Post job cleanup.
+2026-12-16T15:52:29.1398377Z [command]/usr/bin/git version
+2026-12-16T15:52:29.1427488Z git version 2.56.1
+2026-12-16T15:52:29.1452608Z Temporarily overriding HOME='/home/runner/work/_temp/b8c75320-9d82-4d97-b305-5d88ad966a2d' before making global git config changes
+2026-12-16T15:52:29.1453495Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T15:52:29.1454324Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pea/pea
+2026-12-16T15:52:29.1482417Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T15:52:29.1505902Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T15:52:29.1739818Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T15:52:29.1740765Z http.https://github.com/.extraheader
+2026-12-16T15:52:29.1747488Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T15:52:29.1772492Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T15:52:29.2058770Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T15:52:29.2089541Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T15:52:29.2383419Z Cleaning up orphan processes
+2026-12-16T15:52:29.2625764Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
