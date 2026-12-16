@@ -1,0 +1,31 @@
+name: PEA-034 real Kimi residual certificate
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-034.yml'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 requests==2.32.5
+      - run: |
+          set -euo pipefail
+          mkdir -p output
+          lscpu > output/cpu.txt
+          python -m pip freeze > output/packages.txt
+          python -m py_compile experiments/v34/residual_certificate.py
+          python experiments/v34/residual_certificate.py --self-test
+          python experiments/v34/residual_certificate.py --out output/residual.json 2>&1 | tee output/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: residual-certificate
+          path: output/
