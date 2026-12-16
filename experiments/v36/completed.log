@@ -1,0 +1,226 @@
+﻿2026-12-16T15:44:54.4712894Z Current runner version: '2.338.2'
+2026-12-16T15:44:54.4730660Z ##[group]Runner Image Provisioner
+2026-12-16T15:44:54.4731272Z Hosted Compute Agent
+2026-12-16T15:44:54.4731737Z Version: 20261111.635
+2026-12-16T15:44:54.4732212Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T15:44:54.4732747Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T15:44:54.4733258Z Worker ID: {b1b939d8-99e8-4601-85fb-f7552d6c7234}
+2026-12-16T15:44:54.4733749Z Region: us-west-2
+2026-12-16T15:44:54.4734162Z Cloud: AWS
+2026-12-16T15:44:54.4734553Z ##[endgroup]
+2026-12-16T15:44:54.4735439Z ##[group]Operating System
+2026-12-16T15:44:54.4735881Z Ubuntu
+2026-12-16T15:44:54.4736295Z 26.04.1
+2026-12-16T15:44:54.4736667Z LTS
+2026-12-16T15:44:54.4737050Z ##[endgroup]
+2026-12-16T15:44:54.4737655Z ##[group]Runner Image
+2026-12-16T15:44:54.4738162Z Image: ubuntu-26.04
+2026-12-16T15:44:54.4738565Z Version: 20261129.15.1
+2026-12-16T15:44:54.4739466Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T15:44:54.4740597Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T15:44:54.4741335Z ##[endgroup]
+2026-12-16T15:44:54.4742099Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T15:44:54.4743859Z Contents: read
+2026-12-16T15:44:54.4744250Z Metadata: read
+2026-12-16T15:44:54.4744809Z ##[endgroup]
+2026-12-16T15:44:54.4746239Z Secret source: Actions
+2026-12-16T15:44:54.4746947Z Cache mode: write
+2026-12-16T15:44:54.4747659Z Prepare workflow directory
+2026-12-16T15:44:54.4978353Z Prepare all required actions
+2026-12-16T15:44:54.5014151Z Getting action download info
+2026-12-16T15:44:55.0260512Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-16T15:44:56.6233431Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-16T15:44:56.8003619Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-16T15:44:57.1382237Z Complete job name: evaluate
+2026-12-16T15:44:57.1960906Z ##[group]Run actions/checkout@v4
+2026-12-16T15:44:57.1961386Z with:
+2026-12-16T15:44:57.1961653Z   repository: TateLyman/pea
+2026-12-16T15:44:57.1963938Z   token: ***
+2026-12-16T15:44:57.1964206Z   ssh-strict: true
+2026-12-16T15:44:57.1964486Z   ssh-user: git
+2026-12-16T15:44:57.1964758Z   persist-credentials: true
+2026-12-16T15:44:57.1965028Z   clean: true
+2026-12-16T15:44:57.1965348Z   sparse-checkout-cone-mode: true
+2026-12-16T15:44:57.1965643Z   fetch-depth: 1
+2026-12-16T15:44:57.1965900Z   fetch-tags: false
+2026-12-16T15:44:57.1966176Z   show-progress: true
+2026-12-16T15:44:57.1966450Z   lfs: false
+2026-12-16T15:44:57.1966734Z   submodules: false
+2026-12-16T15:44:57.1967001Z   set-safe-directory: true
+2026-12-16T15:44:57.1967297Z   allow-unsafe-pr-checkout: false
+2026-12-16T15:44:57.1967999Z ##[endgroup]
+2026-12-16T15:45:00.1274234Z Syncing repository: TateLyman/pea
+2026-12-16T15:45:00.1276151Z ##[group]Getting Git version info
+2026-12-16T15:45:00.1276941Z Working directory is '/home/runner/work/pea/pea'
+2026-12-16T15:45:00.1277899Z [command]/usr/bin/git version
+2026-12-16T15:45:00.1278486Z git version 2.56.1
+2026-12-16T15:45:00.1292328Z ##[endgroup]
+2026-12-16T15:45:00.1303675Z Temporarily overriding HOME='/home/runner/work/_temp/a9faa304-3121-43b4-aaf5-ae639e1b485b' before making global git config changes
+2026-12-16T15:45:00.1306839Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T15:45:00.1307628Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pea/pea
+2026-12-16T15:45:00.1671073Z Deleting the contents of '/home/runner/work/pea/pea'
+2026-12-16T15:45:00.1673801Z ##[group]Initializing the repository
+2026-12-16T15:45:00.1676934Z [command]/usr/bin/git init /home/runner/work/pea/pea
+2026-12-16T15:45:00.2148391Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T15:45:00.2148931Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T15:45:00.2149583Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T15:45:00.2149992Z hint: call:
+2026-12-16T15:45:00.2150219Z hint:
+2026-12-16T15:45:00.2150522Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T15:45:00.2150839Z hint:
+2026-12-16T15:45:00.2151115Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T15:45:00.2151553Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T15:45:00.2151889Z hint:
+2026-12-16T15:45:00.2152103Z hint: 	git branch -m <name>
+2026-12-16T15:45:00.2152492Z hint:
+2026-12-16T15:45:00.2152941Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T15:45:00.2165009Z Initialized empty Git repository in /home/runner/work/pea/pea/.git/
+2026-12-16T15:45:00.2171915Z [command]/usr/bin/git remote add origin https://github.com/TateLyman/pea
+2026-12-16T15:45:00.2216978Z ##[endgroup]
+2026-12-16T15:45:00.2217582Z ##[group]Disabling automatic garbage collection
+2026-12-16T15:45:00.2219790Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T15:45:00.2240400Z ##[endgroup]
+2026-12-16T15:45:00.2240810Z ##[group]Setting up auth
+2026-12-16T15:45:00.2244588Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T15:45:00.2265496Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T15:45:00.5340521Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T15:45:00.5373453Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T15:45:00.5539292Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T15:45:00.5561881Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T15:45:00.5732106Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T15:45:00.5755568Z ##[endgroup]
+2026-12-16T15:45:00.5755996Z ##[group]Fetching the repository
+2026-12-16T15:45:00.5761418Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2610fda50d790d107042d96b0c2e81a48ed83e0e:refs/remotes/origin/main
+2026-12-16T15:45:02.2571402Z From https://github.com/TateLyman/pea
+2026-12-16T15:45:02.2571968Z  * [new ref]         2610fda50d790d107042d96b0c2e81a48ed83e0e -> origin/main
+2026-12-16T15:45:02.2596120Z ##[endgroup]
+2026-12-16T15:45:02.2596949Z ##[group]Determining the checkout info
+2026-12-16T15:45:02.2597926Z ##[endgroup]
+2026-12-16T15:45:02.2598561Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T15:45:02.2629451Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T15:45:02.2669623Z ##[group]Checking out the ref
+2026-12-16T15:45:02.2671231Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-16T15:45:02.3110230Z Switched to a new branch 'main'
+2026-12-16T15:45:02.3115867Z branch 'main' set up to track 'origin/main'.
+2026-12-16T15:45:02.3123806Z ##[endgroup]
+2026-12-16T15:45:02.3157682Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T15:45:02.3173829Z 2610fda50d790d107042d96b0c2e81a48ed83e0e
+2026-12-16T15:45:02.3373171Z ##[group]Run actions/setup-python@v5
+2026-12-16T15:45:02.3373454Z with:
+2026-12-16T15:45:02.3373681Z   python-version: 3.11
+2026-12-16T15:45:02.3373935Z   check-latest: false
+2026-12-16T15:45:02.3375868Z   token: ***
+2026-12-16T15:45:02.3376111Z   update-environment: true
+2026-12-16T15:45:02.3376374Z   allow-prereleases: false
+2026-12-16T15:45:02.3376630Z   freethreaded: false
+2026-12-16T15:45:02.3376992Z ##[endgroup]
+2026-12-16T15:45:02.4751923Z ##[group]Installed versions
+2026-12-16T15:45:02.7999753Z (node:2281) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T15:45:02.8000528Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T15:45:02.8001155Z Successfully set up CPython (3.11.18)
+2026-12-16T15:45:02.8001741Z ##[endgroup]
+2026-12-16T15:45:02.8149071Z ##[group]Run pip install numpy==2.2.6 requests==2.32.5
+2026-12-16T15:45:02.8149640Z [36;1mpip install numpy==2.2.6 requests==2.32.5[0m
+2026-12-16T15:45:02.8188402Z shell: /usr/bin/bash -e {0}
+2026-12-16T15:45:02.8188807Z env:
+2026-12-16T15:45:02.8189160Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:02.8189739Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T15:45:02.8190336Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:02.8190862Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:02.8191329Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:02.8191809Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T15:45:02.8192245Z ##[endgroup]
+2026-12-16T15:45:08.5694877Z Collecting numpy==2.2.6
+2026-12-16T15:45:08.6011773Z   Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+2026-12-16T15:45:08.6311634Z Collecting requests==2.32.5
+2026-12-16T15:45:08.6462127Z   Downloading requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+2026-12-16T15:45:08.7204339Z Collecting charset_normalizer<4,>=2 (from requests==2.32.5)
+2026-12-16T15:45:08.7283412Z   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-16T15:45:08.7444692Z Collecting idna<4,>=2.5 (from requests==2.32.5)
+2026-12-16T15:45:08.7525158Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-16T15:45:08.7707601Z Collecting urllib3<3,>=1.21.1 (from requests==2.32.5)
+2026-12-16T15:45:08.7787747Z   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+2026-12-16T15:45:08.7955207Z Collecting certifi>=2017.4.17 (from requests==2.32.5)
+2026-12-16T15:45:08.8041674Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-16T15:45:08.8152107Z Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+2026-12-16T15:45:08.9688703Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 162.0 MB/s  0:00:00
+2026-12-16T15:45:08.9766226Z Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+2026-12-16T15:45:08.9854600Z Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-16T15:45:08.9946611Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-16T15:45:09.0036172Z Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+2026-12-16T15:45:09.0129947Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-16T15:45:09.4404467Z Installing collected packages: urllib3, numpy, idna, charset_normalizer, certifi, requests
+2026-12-16T15:45:10.7500172Z 
+2026-12-16T15:45:10.7507799Z Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 idna-3.22 numpy-2.2.6 requests-2.32.5 urllib3-2.8.1
+2026-12-16T15:45:10.7513147Z 
+2026-12-16T15:45:10.7513650Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-16T15:45:10.7514325Z [notice] To update, run: pip install --upgrade pip
+2026-12-16T15:45:10.8110986Z ##[group]Run set -euo pipefail
+2026-12-16T15:45:10.8111307Z [36;1mset -euo pipefail[0m
+2026-12-16T15:45:10.8111578Z [36;1mmkdir -p output[0m
+2026-12-16T15:45:10.8111840Z [36;1mlscpu > output/cpu.txt[0m
+2026-12-16T15:45:10.8112161Z [36;1mpython -m pip freeze > output/packages.txt[0m
+2026-12-16T15:45:10.8112525Z [36;1mpython -m py_compile experiments/v36/nucleus_certificate.py[0m
+2026-12-16T15:45:10.8112898Z [36;1mpython experiments/v36/nucleus_certificate.py --self-test[0m
+2026-12-16T15:45:10.8113553Z [36;1mpython experiments/v36/nucleus_certificate.py --out output/nucleus.json 2>&1 | tee output/run.log[0m
+2026-12-16T15:45:10.8132278Z shell: /usr/bin/bash -e {0}
+2026-12-16T15:45:10.8132535Z env:
+2026-12-16T15:45:10.8132797Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:10.8133242Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T15:45:10.8133614Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:10.8134064Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:10.8134407Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:10.8134777Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T15:45:10.8135079Z ##[endgroup]
+2026-12-16T15:45:11.1667961Z fixture comparisons 144
+2026-12-16T15:45:11.2933471Z fixture comparisons 144
+2026-12-16T15:45:18.0045544Z {"n": 96, "matches": 96, "summary": [{"block": 64, "p": 0.5, "temp": 0.6, "n": 8, "matches": 8, "early": 8, "mean_nucleus": 2.75, "mean_fallback": 546.0, "mean_logical_total_fraction": 0.6807338169642857}, {"block": 64, "p": 0.5, "temp": 1.0, "n": 8, "matches": 8, "early": 0, "mean_nucleus": 50.375, "mean_fallback": 4096.0, "mean_logical_total_fraction": 1.5474330357142858}, {"block": 64, "p": 0.9, "temp": 0.6, "n": 8, "matches": 8, "early": 2, "mean_nucleus": 51.0, "mean_fallback": 3392.0, "mean_logical_total_fraction": 1.3755580357142858}, {"block": 64, "p": 0.9, "temp": 1.0, "n": 8, "matches": 8, "early": 0, "mean_nucleus": 661.125, "mean_fallback": 4096.0, "mean_logical_total_fraction": 1.5474330357142858}, {"block": 64, "p": 0.95, "temp": 0.6, "n": 8, "matches": 8, "early": 2, "mean_nucleus": 110.625, "mean_fallback": 3456.0, "mean_logical_total_fraction": 1.3911830357142858}, {"block": 64, "p": 0.95, "temp": 1.0, "n": 8, "matches": 8, "early": 0, "mean_nucleus": 1102.75, "mean_fallback": 4096.0, "mean_logical_total_fraction": 1.5474330357142858}, {"block": 256, "p": 0.5, "temp": 0.6, "n": 8, "matches": 8, "early": 8, "mean_nucleus": 2.75, "mean_fallback": 836.0, "mean_logical_total_fraction": 0.7163783482142858}, {"block": 256, "p": 0.5, "temp": 1.0, "n": 8, "matches": 8, "early": 0, "mean_nucleus": 50.375, "mean_fallback": 4096.0, "mean_logical_total_fraction": 1.5122767857142858}, {"block": 256, "p": 0.9, "temp": 0.6, "n": 8, "matches": 8, "early": 1, "mean_nucleus": 51.0, "mean_fallback": 3712.0, "mean_logical_total_fraction": 1.4185267857142858}, {"block": 256, "p": 0.9, "temp": 1.0, "n": 8, "matches": 8, "early": 0, "mean_nucleus": 661.125, "mean_fallback": 4096.0, "mean_logical_total_fraction": 1.5122767857142858}, {"block": 256, "p": 0.95, "temp": 0.6, "n": 8, "matches": 8, "early": 2, "mean_nucleus": 110.625, "mean_fallback": 3584.0, "mean_logical_total_fraction": 1.3872767857142858}, {"block": 256, "p": 0.95, "temp": 1.0, "n": 8, "matches": 8, "early": 0, "mean_nucleus": 1102.75, "mean_fallback": 4096.0, "mean_logical_total_fraction": 1.5122767857142858}], "range_bytes": 58778184}
+2026-12-16T15:45:18.0558914Z ##[group]Run actions/upload-artifact@v4
+2026-12-16T15:45:18.0559188Z with:
+2026-12-16T15:45:18.0559444Z   name: nucleus-certificate
+2026-12-16T15:45:18.0559690Z   path: output/
+2026-12-16T15:45:18.0560256Z   if-no-files-found: warn
+2026-12-16T15:45:18.0560502Z   compression-level: 6
+2026-12-16T15:45:18.0560721Z   overwrite: false
+2026-12-16T15:45:18.0560973Z   include-hidden-files: false
+2026-12-16T15:45:18.0561213Z env:
+2026-12-16T15:45:18.0561487Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:18.0561879Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T15:45:18.0562262Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:18.0562639Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:18.0562987Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T15:45:18.0563380Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T15:45:18.0563921Z ##[endgroup]
+2026-12-16T15:45:18.1756879Z (node:2335) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T15:45:18.1757677Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T15:45:18.1808086Z With the provided path, there will be 4 files uploaded
+2026-12-16T15:45:18.1809003Z Artifact name is valid!
+2026-12-16T15:45:18.1809457Z Root directory input is valid!
+2026-12-16T15:45:18.6630036Z Beginning upload of artifact content to blob storage
+2026-12-16T15:45:18.8718487Z (node:2335) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-16T15:45:19.1933302Z Uploaded bytes 4283
+2026-12-16T15:45:19.2802636Z Finished uploading artifact content to blob storage!
+2026-12-16T15:45:19.2803908Z SHA256 digest of uploaded artifact zip is c36796c0ddc2d82c9fe9951ebcb8400566ae51aa9fdb1e1722a08fff1020fb34
+2026-12-16T15:45:19.2804795Z Finalizing artifact upload
+2026-12-16T15:45:19.6801710Z Artifact nucleus-certificate.zip successfully finalized. Artifact ID 17016809034
+2026-12-16T15:45:19.6802483Z Artifact nucleus-certificate has been successfully uploaded! Final size is 4283 bytes. Artifact ID is 17016809034
+2026-12-16T15:45:19.6807226Z Artifact download URL: https://github.com/TateLyman/pea/actions/runs/49836733241/artifacts/17016809034
+2026-12-16T15:45:19.6948281Z Post job cleanup.
+2026-12-16T15:45:19.7815431Z (node:2348) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T15:45:19.7816259Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T15:45:19.7919284Z Post job cleanup.
+2026-12-16T15:45:19.8582341Z [command]/usr/bin/git version
+2026-12-16T15:45:19.8614496Z git version 2.56.1
+2026-12-16T15:45:19.8644138Z Temporarily overriding HOME='/home/runner/work/_temp/18d1d39d-63a0-41bc-b220-32d7a6a1a57a' before making global git config changes
+2026-12-16T15:45:19.8645116Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T15:45:19.8649084Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pea/pea
+2026-12-16T15:45:19.8677775Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T15:45:19.8701600Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T15:45:19.8908011Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T15:45:19.8935110Z http.https://github.com/.extraheader
+2026-12-16T15:45:19.8936488Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T15:45:19.8968731Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T15:45:19.9233965Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T15:45:19.9290199Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T15:45:19.9563630Z Cleaning up orphan processes
+2026-12-16T15:45:19.9830973Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
