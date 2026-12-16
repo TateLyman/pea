@@ -1,0 +1,16 @@
+{
+  "experts": 64,
+  "parameters": 2113929216,
+  "storage_bytes": 1123024896,
+  "cap_mib": 512,
+  "peak_rss_mib": 99.0078125,
+  "generate_s": 2.8098016010000038,
+  "compute_s": 6.153670375000047,
+  "expert_ms": 96.15109960937573,
+  "logical_read_GB_s": 0.182496758448813,
+  "reference_max_rel_l2": 2.2320507753192942e-7,
+  "reference_max_abs": 0.000027179718017578125,
+  "output_sha256": "bfe12db830179cc9a53abd1b04d1d3f617fa7bdf8715064be3fe5dc5a92a9d16",
+  "tile": 64,
+  "scope": "synthetic MXFP4, SwiGLU-like; file cache not counted; no Kimi tensors"
+}

@@ -1,0 +1,2 @@
+python stream.py --experts 64 --tile 64 --cap-mib 256
+MemoryError at b.tobytes() during file generation.

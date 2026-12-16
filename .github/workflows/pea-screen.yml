@@ -1,0 +1,47 @@
+name: PEA bounded pretrained screening
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-screen.yml'
+permissions:
+  contents: read
+jobs:
+  kimi-byte-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 requests==2.32.5
+      - run: |
+          mkdir -p output
+          python experiments/v06/kimi_ranges.py --out output/kimi_byte_screen.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kimi-byte-screen
+          path: output/
+  pretrained-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers==4.51.3 numpy==2.2.6 scikit-learn==1.6.1 datasets==3.6.0
+      - run: |
+          mkdir -p output
+          python -c "from datasets import load_dataset; import pathlib; d=load_dataset('roneneldan/TinyStories',split='validation',streaming=True); pathlib.Path('output/heldout.txt').write_text('\n'.join(x['text'] for x in d.take(100)))"
+          sha256sum output/heldout.txt > output/corpus.sha256
+          python experiments/v03/pretrained.py --text output/heldout.txt --tokens 2048 --out output/pretrained.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pretrained-screen
+          path: output/
