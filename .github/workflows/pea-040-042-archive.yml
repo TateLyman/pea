@@ -1,0 +1,48 @@
+name: Archive PEA-040 second failure and PEA-042
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-040-042-archive.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify original archives and extract server diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v40 experiments/v42
+          curl -fsSL --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17019588731/zip" -o experiments/v40/server_failure_original.zip
+          echo '449f994f4028f147e6cf6e4234ca7ff6f53ffb0844ff658d143c8f36c7a31dae  experiments/v40/server_failure_original.zip' | sha256sum -c
+          unzip -t experiments/v40/server_failure_original.zip
+          unzip -Z1 experiments/v40/server_failure_original.zip
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("experiments/v40/server_failure_original.zip") as z:
+              for n in z.namelist():
+                  if n.endswith("server.log"):
+                      data=z.read(n).decode("utf-8",errors="replace")
+                      print(n,data)
+                      Path("experiments/v40/"+n.replace("/","_")).write_text(data)
+          PY
+          curl -fsSL --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17020148205/zip" -o experiments/v42/context_original.zip
+          echo '55feac06676df7acd04f75389a85228ba636b2a6fd1eb598002db9740e9dc750  experiments/v42/context_original.zip' | sha256sum -c
+          unzip -t experiments/v42/context_original.zip
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v40/server_failure_original.zip experiments/v40/*server.log experiments/v42/context_original.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve original PEA-040 second failure and PEA-042 results'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
