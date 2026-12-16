@@ -23,3 +23,12 @@ SBDR block16 K16 .005 residual | 5190 | 64262 | .3924 | 2.3503 | 1.4553 | .4167
 Decision: SBDR fails quality gate. 4-bit baseline outperforms the higher-storage K256 variant. NPZ overhead is substantial at toy scale; don't extrapolate these bpp results to Kimi. Need activation-aware and distillation-aware training with equal-byte controls. The 4-bit baseline's slightly higher task accuracy is not proof of greater general intelligence.
 
 PEA-003: pretrained harness authored, not yet executed because downloads failed. No new measured results.
+
+PEA-004: teacher-output-trained shared codebooks. 54 evaluation rows (3 seeds x 3 block sizes x 2 assignment modes x 3 checkpoints). Same toy task/teacher configuration as v02; no new independent task. Codebook initialized with 16 centers, FP16 codebook rounding in forward pass, teacher logit KL on training examples. Dynamic mode uses dense training-only latent proxy, commitment penalty .05, reassignment every 5 steps; codebook-only mode holds assignment fixed. 100 optimizer steps, LR .008. All non-MLP weights frozen. Evaluate from actual packed NPZ bytes; latent weights discarded at inference. Raw CSV, log and exact executed source retained in experiments/v04. Means at step 100:
+
+block | MLP bytes | initial accuracy | fixed accuracy | dynamic accuracy | dynamic teacher KL | dynamic teacher agreement
+4 | 5214 | .5819 | .6660 | .7264 | .3079 | .7854
+8 | 4702 | .4264 | .5514 | .6549 | .5477 | .6730
+16 | 4830 | .3896 | .5493 | .5882 | .7104 | .6080
+
+Teacher .8160. Block-4 storage reduction 9.43x for MLP only, 108224 / 64286 = 1.68x whole-weight estimate. Dynamic method improved quality at equal stored size, but still fails quality gate. No speed or RAM measurement for compressed runtime. Dense latent proxy incurs training memory, so cannot yet assume it scales to Kimi. Evaluation split reused across v02/v04; treat as development benchmark and reserve fresh holdout before further tuning. v04 source uses fallback path for original local experiment layout; repository layout resolves v02 correctly. Run from repository root via python experiments/v04/distill_codes.py in a unique working directory to avoid overwriting results.csv; or use an absolute script path from the run directory. PEA-003 remains unexecuted.
