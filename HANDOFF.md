@@ -1,5 +1,11 @@
 # Read this first — 2026-12-15
 
+## Permanent user mandate (verbatim)
+
+> Kimi, latest model, 2GB ram usage or less, highest reasoning, all capabilities, 1:1, infinite ussage, extradinarly fast, as fast as if the highest kimi plan was being used.)
+
+This is the target, not an achieved result. Read GOALS.md, HANDOFF.md and research/RESULTS.md before continuing. Do not lower the target or claim success without independent end-to-end evidence. Preserve all results and failures.
+
 ## Goal and status
 User wants Kimi K3.1 Pro-level intelligence, ~2 GB RAM, local unlimited usage without per-token fees. No frontier-equivalent artifact exists. Kimi's official checkpoint is MXFP4 and 2.8T parameters. Source: https://huggingface.co/moonshotai/Kimi-K3.1-Pro. Treat model-card dimensions as provisional until pinning the revision and verifying config.
 
