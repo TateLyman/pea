@@ -1,0 +1,30 @@
+name: PEA cross-expert structure
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-structure.yml'
+permissions:
+  contents: read
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 requests==2.32.5
+      - run: |
+          mkdir -p output
+          python experiments/v07/structure.py --self-test --out output/selftest.json
+          python experiments/v07/structure.py --out output/structure.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kimi-structure
+          path: output/

@@ -1,0 +1,51 @@
+{
+  "model": "moonshotai/Kimi-K3.1-Pro",
+  "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+  "scope": "sampled rows; held-out expert IDs; isotropic probe; no end-to-end quality",
+  "cases": [],
+  "errors": [],
+  "self_test": [
+    {
+      "rank": 4,
+      "method": "shared_heldout",
+      "weight_rel_l2": 0.6454491019248962,
+      "output_rel_l2": 0.6535758972167969,
+      "energy_retained": 0.5833954811096191
+    },
+    {
+      "rank": 4,
+      "method": "individual_oracle",
+      "weight_rel_l2": 0.5077489018440247,
+      "output_rel_l2": 0.506595253944397,
+      "energy_retained": 0.7421910762786865
+    },
+    {
+      "rank": 8,
+      "method": "shared_heldout",
+      "weight_rel_l2": 9.588773508539816e-08,
+      "output_rel_l2": 9.929409827691416e-08,
+      "energy_retained": 1.0
+    },
+    {
+      "rank": 8,
+      "method": "individual_oracle",
+      "weight_rel_l2": 8.758573954992244e-08,
+      "output_rel_l2": 9.084008212312256e-08,
+      "energy_retained": 1.0
+    },
+    {
+      "rank": 16,
+      "method": "shared_heldout",
+      "weight_rel_l2": 9.70966027580289e-08,
+      "output_rel_l2": 1.001705598469016e-07,
+      "energy_retained": 1.0
+    },
+    {
+      "rank": 16,
+      "method": "individual_oracle",
+      "weight_rel_l2": 8.613016433400844e-08,
+      "output_rel_l2": 8.914238236457095e-08,
+      "energy_retained": 1.0
+    }
+  ]
+}
