@@ -1,0 +1,52 @@
+name: Archive PEA-029 through PEA-031 exact originals
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-029-031-archive.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and commit exact original archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v29 experiments/v30 experiments/v31
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17014953366/zip" -o experiments/v29/smol_original.zip
+          echo 'c18962431c7084c9f177b5af4e77f2904757ede6495229419cedcff86818816d  experiments/v29/smol_original.zip' | sha256sum -c
+          unzip -t experiments/v29/smol_original.zip
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17014907063/zip" -o experiments/v29/qwen_original.zip
+          echo 'a9600fab5b9aedd410a0abb6a5faf35e93bc60a1dab76db01b999fefedb7338d  experiments/v29/qwen_original.zip' | sha256sum -c
+          unzip -t experiments/v29/qwen_original.zip
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17016680110/zip" -o experiments/v30/qwen17_original.zip
+          echo '5da9cbb2fe872889a77b7b59a25487822e86c1a2cd426551052310a82ba4708e  experiments/v30/qwen17_original.zip' | sha256sum -c
+          unzip -t experiments/v30/qwen17_original.zip
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17015187209/zip" -o experiments/v30/qwen06_original.zip
+          echo '3e6e728e2d58f88c5614aa623e08cf2931a95b2b33887a5a868818cc71136603  experiments/v30/qwen06_original.zip' | sha256sum -c
+          unzip -t experiments/v30/qwen06_original.zip
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17015312472/zip" -o experiments/v30/qwen17_failure_original.zip
+          echo 'd53408cceaaa57f3a7bedfee5f3d5b1527cc6316831368f85481177a77128124  experiments/v30/qwen17_failure_original.zip' | sha256sum -c
+          unzip -t experiments/v30/qwen17_failure_original.zip
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17014546843/zip" -o experiments/v30/qwen06_failure_original.zip
+          echo '8a072d3fbafd32d119a49302839d3f6f132f890a95261c473e4b4ffb60dcd615  experiments/v30/qwen06_failure_original.zip' | sha256sum -c
+          unzip -t experiments/v30/qwen06_failure_original.zip
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17015058509/zip" -o experiments/v31/certified_original.zip
+          echo 'ad9f4fa75ae0a2f403e3f570c53cfb209cec65bded6dae75b59c7692c7bf95c3  experiments/v31/certified_original.zip' | sha256sum -c
+          unzip -t experiments/v31/certified_original.zip
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v29/*_original.zip experiments/v30/*_original.zip experiments/v31/*_original.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive SHA256-verified PEA-029 through PEA-031 originals including failures'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
