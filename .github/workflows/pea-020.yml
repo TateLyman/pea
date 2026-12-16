@@ -1,0 +1,33 @@
+name: PEA-020 real routed Kimi MoE
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-020.yml'
+permissions:
+  contents: read
+jobs:
+  routed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install numpy==2.2.6 requests==2.32.5
+      - run: |
+          mkdir -p output
+          lscpu > output/cpu.txt
+          g++ --version > output/compiler.txt
+          grep -qw avx2 /proc/cpuinfo
+          g++ -O3 -std=c++17 -mavx2 -shared -fPIC -Iexperiments/v18 experiments/v19/probe.cpp -o /tmp/pea19.so
+          python experiments/v19/verify.py --lib /tmp/pea19.so --out output/independent.json
+          python experiments/v19/routed.py --lib /tmp/pea19.so --out output/routed.json --self-test
+          python experiments/v19/routed.py --lib /tmp/pea19.so --out output/routed.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: routed-kimi
+          path: output/
