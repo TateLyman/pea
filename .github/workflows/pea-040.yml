@@ -20,7 +20,8 @@ jobs:
           mkdir -p output /tmp/pea040
           lscpu > output/cpu.txt
           python -m py_compile experiments/v40/loop_benchmark.py
-          git clone --no-checkout --filter=blob:none https://github.com/ggml-org/llama.cpp.git /tmp/pea040/llama
+          git init /tmp/pea040/llama
+          git -C /tmp/pea040/llama remote add origin https://github.com/ggml-org/llama.cpp.git
           git -C /tmp/pea040/llama fetch --depth 1 origin 23b0202a189c44a54625aadcb37a946dd1d6278d
           git -C /tmp/pea040/llama checkout --detach 23b0202a189c44a54625aadcb37a946dd1d6278d
           curl -fsSL --max-time 60 https://raw.githubusercontent.com/BrandeisPatrick/loop-transformer/599eed964df93580034ccf82217edd853428f895/llamacpp/0001-model-add-Ouro.patch -o /tmp/pea040/ouro.patch
@@ -28,7 +29,7 @@ jobs:
           git -C /tmp/pea040/llama apply --check /tmp/pea040/ouro.patch
           git -C /tmp/pea040/llama apply /tmp/pea040/ouro.patch
           sha256sum /tmp/pea040/ouro.patch > output/patch.sha256
-          cmake -S /tmp/pea040/llama -B /tmp/pea040/build -DCMAKE_BUILD_TYPE=Release -DGGML_METAL=OFF -DGGML_CUDA=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_CURL=OFF
+          cmake -S /tmp/pea040/llama -B /tmp/pea040/build -DCMAKE_BUILD_TYPE=Release -DGGML_METAL=OFF -DGGML_CUDA=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF
           cmake --build /tmp/pea040/build -j 2 --target llama-server
           /tmp/pea040/build/bin/llama-server --version > output/server_version.txt 2>&1
       - run: |
