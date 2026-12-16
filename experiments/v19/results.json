@@ -1,0 +1,121 @@
+{
+  "torch": "2.10.0+cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "quant": [
+    {
+      "case": "normal",
+      "blocks": 4096,
+      "values": 131072,
+      "scale_mismatches": 0,
+      "value_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "case": "wide_exponent",
+      "blocks": 4096,
+      "values": 131072,
+      "scale_mismatches": 0,
+      "value_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "case": "zero",
+      "blocks": 8,
+      "values": 256,
+      "scale_mismatches": 0,
+      "value_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "case": "subnormal",
+      "blocks": 512,
+      "values": 16384,
+      "scale_mismatches": 0,
+      "value_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "case": "midpoints",
+      "blocks": 126,
+      "values": 4032,
+      "scale_mismatches": 0,
+      "value_mismatches": 0,
+      "max_abs": 0.0
+    }
+  ],
+  "matmul": [
+    {
+      "rows": 256,
+      "cols": 256,
+      "input_scale": 0.01,
+      "relative_l2": 0.0,
+      "float_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "rows": 256,
+      "cols": 256,
+      "input_scale": 1,
+      "relative_l2": 0.0,
+      "float_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "rows": 256,
+      "cols": 256,
+      "input_scale": 4,
+      "relative_l2": 0.0,
+      "float_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "rows": 128,
+      "cols": 3584,
+      "input_scale": 0.01,
+      "relative_l2": 0.0,
+      "float_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "rows": 128,
+      "cols": 3584,
+      "input_scale": 1,
+      "relative_l2": 0.0,
+      "float_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "rows": 128,
+      "cols": 3584,
+      "input_scale": 4,
+      "relative_l2": 0.0,
+      "float_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "rows": 128,
+      "cols": 3072,
+      "input_scale": 0.01,
+      "relative_l2": 0.0,
+      "float_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "rows": 128,
+      "cols": 3072,
+      "input_scale": 1,
+      "relative_l2": 0.0,
+      "float_mismatches": 0,
+      "max_abs": 0.0
+    },
+    {
+      "rows": 128,
+      "cols": 3072,
+      "input_scale": 4,
+      "relative_l2": 0.0,
+      "float_mismatches": 0,
+      "max_abs": 0.0
+    }
+  ],
+  "scope": "synthetic fixtures, independent PyTorch float8 cast and FP64 matmul; same documented scale formula; no GPU or full Kimi parity"
+}
