@@ -1,0 +1,32 @@
+name: PEA-043 coalesced context scheduling
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-043.yml'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6
+      - run: |
+          set -euo pipefail
+          mkdir -p output
+          lscpu > output/cpu.txt
+          python -m pip freeze > output/packages.txt
+          python -m py_compile experiments/v43/context_schedule.py
+          python experiments/v43/context_schedule.py --self-test
+          python experiments/v43/context_schedule.py --prepare 2>&1 | tee output/prepare.log
+          sudo systemd-run --wait --pipe --uid="$(id -un)" --working-directory="$PWD" -p MemoryAccounting=yes -p MemoryMax=1999998976 -p MemorySwapMax=0 -E OPENBLAS_NUM_THREADS=2 -E OMP_NUM_THREADS=2 "$(command -v python)" "$PWD/experiments/v43/context_schedule.py" --out "$PWD/output/schedule.json" 2>&1 | tee output/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: context-schedule
+          path: output/
