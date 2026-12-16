@@ -1,5 +1,11 @@
 # PEA permanent success criteria
 
+## Permanent user mandate (verbatim)
+
+> Kimi, latest model, 2GB ram usage or less, highest reasoning, all capabilities, 1:1, infinite ussage, extradinarly fast, as fast as if the highest kimi plan was being used.)
+
+This is the target, not an achieved result. Read GOALS.md, HANDOFF.md and research/RESULTS.md before continuing. Do not lower the target or claim success without independent end-to-end evidence. Preserve all results and failures.
+
 User reaffirmed 2026-12-15: continue investigating radically different AI architectures if needed; do not lower the intelligence, memory or speed goals.
 
 ## Required outcome (not achieved)
