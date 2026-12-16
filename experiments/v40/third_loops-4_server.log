@@ -1,0 +1,9 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.002.274 I srv  llama_server: initializing ...
+0.00.002.296 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.002.410 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.002.480 E srv         start: couldn't bind HTTP server socket, hostname: 127.0.0.1, port: 18040
+0.00.002.489 I srv    operator(): operator(): cleaning up before exit...
+0.00.002.549 E srv  llama_server: exiting due to HTTP server error

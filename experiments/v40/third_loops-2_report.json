@@ -1,0 +1,316 @@
+{
+  "loops": 2,
+  "initial_cgroup": {
+    "memory.max": "1999998976",
+    "memory.swap.max": "0",
+    "memory.current": "10883072",
+    "memory.peak": "10883072",
+    "memory.swap.current": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+  },
+  "rows": [
+    {
+      "id": "algorithm-0",
+      "prompt": "Given integer sequence [-14, -8, -17, -15, -1, -22, 25, 1, 13, 15, -12, -17], find the largest sum of any contiguous subsequence whose length is from 3 through 5, inclusive. Return the integer as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "54",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to find the largest sum of any contiguous subsequence in this list of integers. The subsequence has to be between 3 and 5 elements long, inclusive. Hmm. So first, I should probably check all possible contiguous sequences of length 3, 4, and 5, calculate their sums, and then find the maximum among those.\n\nThe given sequence is [-14, -8, -17, -15, -1, -22, 25, 1, 13, 15, -12, -17]. Let me list out the possible subsequences of lengths 3,4,5.\n\nStarting with length 3:\n\nIndices 0-2: sum is -14 + (-8) + (-17) = -39\nIndices 1-3: -8 + (-17) + (-15) = -30\nIndices 2-4: -17 + (-15) + (-1) = -33\nIndices 3-5: -15 + (-1) + (-22) = -38\n"
+            }
+          }
+        ],
+        "created": 1797438490,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 112,
+          "total_tokens": 368,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-jnYR8I2qE8ZBQUe7KyV9kFwAzIHNEpRK",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 112,
+          "prompt_ms": 3125.925,
+          "prompt_per_token_ms": 27.910044642857144,
+          "prompt_per_second": 35.82939449922823,
+          "predicted_n": 256,
+          "predicted_ms": 19628.323,
+          "predicted_per_token_ms": 76.9738156862745,
+          "predicted_per_second": 12.991430801296676
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 22.756321458999935,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1365770240",
+        "memory.peak": "1366093824",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    },
+    {
+      "id": "algorithm-1",
+      "prompt": "Given integer sequence [25, -1, 4, 21, 13, 8, -22, 5, -23, -11, 17, -9, -5, -22, -20, 12, 22], find the largest sum of any contiguous subsequence whose length is from 3 through 6, inclusive. Return the integer as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "70",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to find the largest sum of any contiguous subsequence in this list where the length is between 3 and 6, inclusive. Hmm. So the subsequence has to be 3, 4, 5, or 6 elements long. And I have to check all possible contiguous sequences of those lengths and find the maximum sum.\n\nFirst, I should probably start by understanding the problem correctly. The input is the list [25, -1, 4, 21, 13, 8, -22, 5, -23, -11, 17, -9, -5, -22, -20, 12, 22]. The task is to look at all possible contiguous subarrays of length 3, 4, 5, or 6, calculate their sums, and then find the maximum among those sums.\n\nWait, but how do I approach this efficiently? Because if I check every possible subarray of those lengths, that's going to be a lot of combinations. Let's think about the steps.\n\nFirst, the list has 17 elements. For each possible starting index"
+            }
+          }
+        ],
+        "created": 1797438513,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 129,
+          "total_tokens": 385,
+          "prompt_tokens_details": {
+            "cached_tokens": 17
+          }
+        },
+        "id": "chatcmpl-VgKDlr3OCetfSUMectBFARtihgYMlnRI",
+        "timings": {
+          "cache_n": 17,
+          "prompt_n": 112,
+          "prompt_ms": 3198.052,
+          "prompt_per_token_ms": 28.554035714285714,
+          "prompt_per_second": 35.021319228080095,
+          "predicted_n": 256,
+          "predicted_ms": 19789.646,
+          "predicted_per_token_ms": 77.60645490196079,
+          "predicted_per_second": 12.885526097839243
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 23.06096117300001,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1510744064",
+        "memory.peak": "1510744064",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    },
+    {
+      "id": "algorithm-2",
+      "prompt": "Given integer sequence [17, 23, 24, 19, 19, -11, -16, -25, 25, 9, -13, -24, -25, 14, 13, -8, 24, -19, -1, 14, 11, 12], find the largest sum of any contiguous subsequence whose length is from 3 through 7, inclusive. Return the integer as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "102",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to find the largest sum of any contiguous subsequence in this given list of integers. But wait, the subsequence has to be between 3 and 7 elements long, inclusive. Hmm. So first, I should probably check all possible contiguous sequences of lengths 3,4,5,6,7 and calculate their sums, then find the maximum among those.\n\nThe list is [17, 23, 24, 19, 19, -11, -16, -25, 25, 9, -13, -24, -25, 14, 13, -8, 24, -19, -1, 14, 11, 12]. Let me start by writing down the elements with their indices to make it easier to track.\n\nIndices: 0:17, 1:23, 2:24, 3:19, 4:19, 5:-11, 6:-16, 7:-25, 8:25, 9:9,"
+            }
+          }
+        ],
+        "created": 1797438537,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 152,
+          "total_tokens": 408,
+          "prompt_tokens_details": {
+            "cached_tokens": 18
+          }
+        },
+        "id": "chatcmpl-w8gKTSpINRU1RRDOtgdlAdf6axO704zV",
+        "timings": {
+          "cache_n": 18,
+          "prompt_n": 134,
+          "prompt_ms": 3914.975,
+          "prompt_per_token_ms": 29.21623134328358,
+          "prompt_per_second": 34.22754934578127,
+          "predicted_n": 256,
+          "predicted_ms": 19839.004,
+          "predicted_per_token_ms": 77.80001568627452,
+          "predicted_per_second": 12.853467845462403
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 23.831653177999897,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1664606208",
+        "memory.peak": "1664692224",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    },
+    {
+      "id": "algorithm-3",
+      "prompt": "Given integer sequence [17, -3, -5, 0, -15, 11, -7, 16, -1, 10, 0, -23, -9, 19, -3, -3, 2, -11, 12, -24, 17, -21, 8, 18, 10, 2, -1], find the largest sum of any contiguous subsequence whose length is from 3 through 8, inclusive. Return the integer as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "38",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to find the largest sum of any contiguous subsequence in this list where the length is between 3 and 8, inclusive. Hmm. So the subsequence has to be at least 3 elements long and at most 8 elements. And I need the maximum sum among all possible such subsequences.\n\nFirst, I should probably think about how to approach this. The brute force way would be to check all possible contiguous subsequences of lengths 3 to 8, calculate their sums, and then find the maximum. But that might be time-consuming, especially since the list has 20 elements. Let's see, for each possible starting index, and for each possible length from 3 to 8, compute the sum. Then track the maximum.\n\nWait, but maybe there's a smarter way. Like, for each possible window size from 3 to 8, compute the maximum sum for that window size, and then take the maximum among all those. That way, I can process each window size separately and then compare.\n\nSo for each window size k (3 to 8), I can slide a window of size k over the array and find the maximum sum. Then among"
+            }
+          }
+        ],
+        "created": 1797438561,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 162,
+          "total_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 21
+          }
+        },
+        "id": "chatcmpl-Nfs3jVzVLuNW513dCD9VmmAg0JJCaQch",
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 141,
+          "prompt_ms": 4104.981,
+          "prompt_per_token_ms": 29.113340425531913,
+          "prompt_per_second": 34.3485146459874,
+          "predicted_n": 256,
+          "predicted_ms": 19924.113,
+          "predicted_per_token_ms": 78.13377647058824,
+          "predicted_per_second": 12.798562224576823
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 24.10989866,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1826033664",
+        "memory.peak": "1826033664",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    },
+    {
+      "id": "algebra-0",
+      "prompt": "Two integers x and y satisfy 91x + 20y = 3071 and 6x + 4y = 358. Return x,y with a comma between them as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "21,58",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to solve this system of equations:\n\n91x + 20y = 3071  \n6x + 4y = 358\n\nHmm, so two equations with two variables. I think I can use either substitution or elimination. Let me try elimination first. Maybe multiply the second equation by something to make the coefficients of y's match?\n\nThe second equation is 6x + 4y = 358. If I multiply both sides by 5, that would give 30x + 20y = 1790. Wait, but the first equation is 91x + 20y = 3071. If I subtract the second equation from the first, the y terms would cancel out. Let me check:\n\nFirst equation: 91x + 20y = 3071  \nSecond equation multiplied by 5: 30x + 20y = 1790  \nSubtracting the second from the first: (91x - 30x) + (20y - 20y) ="
+            }
+          }
+        ],
+        "created": 1797438583,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 84,
+          "total_tokens": 340,
+          "prompt_tokens_details": {
+            "cached_tokens": 14
+          }
+        },
+        "id": "chatcmpl-f7NniZiN9DNYugCQ8D6g7TMqIuhxVXwx",
+        "timings": {
+          "cache_n": 14,
+          "prompt_n": 70,
+          "prompt_ms": 2419.26,
+          "prompt_per_token_ms": 34.560857142857145,
+          "prompt_per_second": 28.934467564461855,
+          "predicted_n": 256,
+          "predicted_ms": 19516.221,
+          "predicted_per_token_ms": 76.5342,
+          "predicted_per_second": 13.06605413004905
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 22.01690874399992,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1990303744",
+        "memory.peak": "1990311936",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    }
+  ],
+  "scope": "Pretrained Ouro-1.4B-Thinking Q4_K_M, same checkpoint across fixed loop counts, 8 generated algorithm/algebra tasks; not Kimi, not full capabilities, greedy, short 1024-token context, 256 completion budget. No mmap; runtime and evaluator in cgroup; host OS and externally charged cache not included. Patched llama.cpp fixed-depth graph drops early-exit gate. This is not adaptive routing yet.",
+  "last_cgroup": {
+    "memory.max": "1999998976",
+    "memory.swap.max": "0",
+    "memory.current": "1990303744",
+    "memory.peak": "1990311936",
+    "memory.swap.current": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+  },
+  "command": [
+    "/tmp/pea040/build/bin/llama-server",
+    "-m",
+    "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18040",
+    "--ctx-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--threads",
+    "2",
+    "--threads-batch",
+    "2",
+    "--n-gpu-layers",
+    "0",
+    "--load-mode",
+    "none",
+    "--override-kv",
+    "ouro.num_loops=int:2"
+  ],
+  "load_seconds": 1.505968408000001
+}

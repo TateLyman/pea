@@ -1,0 +1,484 @@
+{
+  "loops": 1,
+  "initial_cgroup": {
+    "memory.max": "1999998976",
+    "memory.swap.max": "0",
+    "memory.current": "11407360",
+    "memory.peak": "11407360",
+    "memory.swap.current": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+  },
+  "rows": [
+    {
+      "id": "algorithm-0",
+      "prompt": "Given integer sequence [-14, -8, -17, -15, -1, -22, 25, 1, 13, 15, -12, -17], find the largest sum of any contiguous subsequence whose length is from 3 through 5, inclusive. Return the integer as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "54",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to find the largest sum of any contiguous subsequence of length 3, 4, or 5. The given sequence is [-14, -8, -17, -15, -1, -22, 25, 1, 13, 15, -12, -17]. Hmm, I remember that the maximum sum is often found by considering the maximum subarray sum, but since this is a subarray of length 3, 4, or 5, I need to consider all possible combinations of 3, 4, or 5 elements.\n\nFirst, I should probably start by checking all possible combinations of 3, 4, and 5 elements and calculate their sums. Then, among those sums, find the maximum.\n\nLet me list out all possible combinations of 3 elements:\n\n- The first three elements: sum is -14 + (-8) + (-17) = -39\n- The first four: sum is -14 + (-8) + (-17) + (-15) = -40\n- The first five: sum is -1"
+            }
+          }
+        ],
+        "created": 1797438381,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 112,
+          "total_tokens": 368,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "id": "chatcmpl-FpRKAc1ZMeIdZU0aMw4GwU2zk2cZGSu2",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 112,
+          "prompt_ms": 1570.848,
+          "prompt_per_token_ms": 14.025428571428572,
+          "prompt_per_second": 71.29906903787,
+          "predicted_n": 256,
+          "predicted_ms": 10835.965,
+          "predicted_per_token_ms": 42.493980392156864,
+          "predicted_per_second": 23.53274489166401
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 12.408929643999954,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1164804096",
+        "memory.peak": "1164804096",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    },
+    {
+      "id": "algorithm-1",
+      "prompt": "Given integer sequence [25, -1, 4, 21, 13, 8, -22, 5, -23, -11, 17, -9, -5, -22, -20, 12, 22], find the largest sum of any contiguous subsequence whose length is from 3 through 6, inclusive. Return the integer as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "70",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to find the largest sum of any contiguous subsequence of the given integer sequence. The problem says the length of the subsequence should be between 3 and 6, inclusive. So first, I need to find all possible contiguous subsequences of length 3, 4, 5, and 6, then calculate their sums and keep track of the maximum.\n\nHmm, the sequence is [25, -1, 4, 21, 13, 8, -22, 5, -23, -11, 17, -9, -5, -22, -20, 12, 22]. Let me list out the possible combinations of 3,4,5,6 elements.\n\nFirst, let's list all possible combinations of 3 elements:\n\nFor 3 elements:\n- 25, -1, 4 \u2192 sum 25 + (-1) +4 = 28\n- 25, -1, 21 \u2192 25-1+21=35\n- 25, -1, 21"
+            }
+          }
+        ],
+        "created": 1797438394,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 129,
+          "total_tokens": 385,
+          "prompt_tokens_details": {
+            "cached_tokens": 17
+          }
+        },
+        "id": "chatcmpl-FMbqtGSD95rTQheM6yYtaMIvShKGa1zg",
+        "timings": {
+          "cache_n": 17,
+          "prompt_n": 112,
+          "prompt_ms": 1789.469,
+          "prompt_per_token_ms": 15.977401785714287,
+          "prompt_per_second": 62.588399128456544,
+          "predicted_n": 256,
+          "predicted_ms": 11059.905,
+          "predicted_per_token_ms": 43.372176470588236,
+          "predicted_per_second": 23.056255908165575
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 12.889557583999988,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1237020672",
+        "memory.peak": "1237151744",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    },
+    {
+      "id": "algorithm-2",
+      "prompt": "Given integer sequence [17, 23, 24, 19, 19, -11, -16, -25, 25, 9, -13, -24, -25, 14, 13, -8, 24, -19, -1, 14, 11, 12], find the largest sum of any contiguous subsequence whose length is from 3 through 7, inclusive. Return the integer as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "102",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to find the largest sum of any contiguous subsequence of length between 3 and 7 inclusive. The given sequence is [17, 23, 24, 19, 19, -11, -16, -25, 25, 9, -13, -24, -25, 14, 13, -8, 24, -19, -1, 14, 11, 12]. Hmm, let's break this down step by step.\n\nFirst, I should probably start by understanding the problem better. The task is to find the maximum sum of a contiguous subsequence of length 3, 4, 5, 6, or 7. So, for each possible window of 3 to 7 elements, I need to calculate their sum and keep track of the maximum.\n\nBut wait, the problem says \"any contiguous subsequence\" but the length is from 3 to 7. So, the window size is variable. So, for each possible window size (3,4,5,6,7), I need to"
+            }
+          }
+        ],
+        "created": 1797438407,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 152,
+          "total_tokens": 408,
+          "prompt_tokens_details": {
+            "cached_tokens": 18
+          }
+        },
+        "id": "chatcmpl-ndmCgEUJ4tTrHhDuDkxtYTjSv14ON8BI",
+        "timings": {
+          "cache_n": 18,
+          "prompt_n": 134,
+          "prompt_ms": 1931.256,
+          "prompt_per_token_ms": 14.412358208955224,
+          "prompt_per_second": 69.38489770387768,
+          "predicted_n": 256,
+          "predicted_ms": 11206.849,
+          "predicted_per_token_ms": 43.94842745098039,
+          "predicted_per_second": 22.753942700575337
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 13.178209035999998,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1315319808",
+        "memory.peak": "1315319808",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    },
+    {
+      "id": "algorithm-3",
+      "prompt": "Given integer sequence [17, -3, -5, 0, -15, 11, -7, 16, -1, 10, 0, -23, -9, 19, -3, -3, 2, -11, 12, -24, 17, -21, 8, 18, 10, 2, -1], find the largest sum of any contiguous subsequence whose length is from 3 through 8, inclusive. Return the integer as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "38",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to find the largest sum of any contiguous subsequence of length between 3 and 8 inclusive. The given sequence is [17, -3, -5, 0, -15, 11, -7, 16, -1, 10, 0, -23, -9, 19, -3, -3, 2, -11, 12, -24, 17, -21, 8, 18, 10, 2, -1]. Hmm, this looks like a problem where I have to find the maximum sum of a subarray with a certain length. \n\nFirst, I remember that the maximum subarray sum is usually found using Kadane's algorithm, but since the problem here is a bit different (we need the maximum sum of a subarray of a certain length, not just any length), I need to keep track of the maximum sum for each possible length.\n\nLet me think. For each possible window size k (from 3 to 8), I need to compute the maximum sum of any contiguous subarray of length k. Then, among"
+            }
+          }
+        ],
+        "created": 1797438420,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 162,
+          "total_tokens": 418,
+          "prompt_tokens_details": {
+            "cached_tokens": 21
+          }
+        },
+        "id": "chatcmpl-38CBZdTmqArOGsXYwSC3shOLN6e1vHDC",
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 141,
+          "prompt_ms": 2021.313,
+          "prompt_per_token_ms": 14.335553191489362,
+          "prompt_per_second": 69.75663838307081,
+          "predicted_n": 256,
+          "predicted_ms": 10515.14,
+          "predicted_per_token_ms": 41.235843137254896,
+          "predicted_per_second": 24.250747018109127
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 12.576656346999982,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1396178944",
+        "memory.peak": "1396297728",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    },
+    {
+      "id": "algebra-0",
+      "prompt": "Two integers x and y satisfy 91x + 20y = 3071 and 6x + 4y = 358. Return x,y with a comma between them as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "21,58",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to solve this system of equations:\n\n91x + 20y = 3071\n6x + 4y = 358\n\nHmm, I remember that the elimination method is usually good for solving systems like this. Let me try that.\n\nFirst, I'll label the equations as (1) and (2) for clarity.\n\nEquation (1): 91x + 20y = 3071\nEquation (2): 6x + 4y = 358\n\nI need to eliminate one variable. Let's try to eliminate y. To do that, I can multiply equation (2) by 13.5 (or 27/2) to make the coefficients of y's in both equations equal. Let me check:\n\nMultiplying equation (2) by 27/2:\n6x + 4y = 358\n*27/2: 6x*(27/2) = 6x*13.5 = 81x\n4y*(27/2) = 4"
+            }
+          }
+        ],
+        "created": 1797438431,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 84,
+          "total_tokens": 340,
+          "prompt_tokens_details": {
+            "cached_tokens": 14
+          }
+        },
+        "id": "chatcmpl-WYZFjhBJqPXvr7mPO8KWbIJq3enO1Vsm",
+        "timings": {
+          "cache_n": 14,
+          "prompt_n": 70,
+          "prompt_ms": 1040.737,
+          "prompt_per_token_ms": 14.86767142857143,
+          "prompt_per_second": 67.2600282299947,
+          "predicted_n": 256,
+          "predicted_ms": 10178.997,
+          "predicted_per_token_ms": 39.917635294117645,
+          "predicted_per_second": 25.051584159028636
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 11.262945949000027,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1478594560",
+        "memory.peak": "1478737920",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    },
+    {
+      "id": "algebra-1",
+      "prompt": "Two integers x and y satisfy 95x + 23y = 7297 and 65x + 63y = 6127. Return x,y with a comma between them as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "71,24",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to solve this system of equations:\n\n95x + 23y = 7297\n65x + 63y = 6127\n\nHmm, I remember that in linear systems, you can use elimination by multiplying the equations to eliminate one variable. Let me try that.\n\nFirst, let me write down the equations again to make sure I have them right:\n\n1) 95x + 23y = 7297\n2) 65x + 63y = 6127\n\nHmm, the coefficients of x and y are 95 and 65, which are multiples of 13. Let me check if that's the case. 95 is 13*7, 65 is 13*5. So yes, they are multiples. Let me see if I can simplify the equations by dividing by 13 to make the coefficients smaller.\n\nSo, dividing equation 1 by 13:\n\n(95/13)x + (23/13)y = 7297/"
+            }
+          }
+        ],
+        "created": 1797438443,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 87,
+          "total_tokens": 343,
+          "prompt_tokens_details": {
+            "cached_tokens": 22
+          }
+        },
+        "id": "chatcmpl-g6o6E3PrwpXLEi4r5lbMMmZUMlXQmhx8",
+        "timings": {
+          "cache_n": 22,
+          "prompt_n": 65,
+          "prompt_ms": 966.335,
+          "prompt_per_token_ms": 14.866692307692308,
+          "prompt_per_second": 67.26445797782341,
+          "predicted_n": 256,
+          "predicted_ms": 10220.76,
+          "predicted_per_token_ms": 40.081411764705884,
+          "predicted_per_second": 24.94922099726439
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 11.22259974100001,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1545224192",
+        "memory.peak": "1545420800",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    },
+    {
+      "id": "algebra-2",
+      "prompt": "Two integers x and y satisfy 69x + 9y = 2592 and 45x + 93y = 4740. Return x,y with a comma between them as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "33,35",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to solve this system of equations:\n\n69x + 9y = 2592\n45x + 93y = 4740\n\nHmm, I remember that the same coefficients for a system of equations is the same as the matrix method. So maybe I can use elimination by multiplying the first equation by a certain number to make the coefficients of x and y in the second equation's terms. Let me try that.\n\nFirst, let me write down the equations again:\n\n1) 69x + 9y = 2592\n2) 45x + 93y = 4740\n\nI need to eliminate one of the variables. Let's say I want to eliminate x. To do that, I can multiply the first equation by 45 and the second equation by 9. Let me check:\n\nMultiplying equation 1 by 45:\n45*(69x) + 45*(9y) = 45*2592\nWhich is 3015x + 405y = 121"
+            }
+          }
+        ],
+        "created": 1797438454,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 86,
+          "total_tokens": 342,
+          "prompt_tokens_details": {
+            "cached_tokens": 21
+          }
+        },
+        "id": "chatcmpl-llLhPydt92CrvwylXvkR1bZ8hJGZLoUo",
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 65,
+          "prompt_ms": 1273.63,
+          "prompt_per_token_ms": 19.594307692307694,
+          "prompt_per_second": 51.03523001185587,
+          "predicted_n": 256,
+          "predicted_ms": 10244.093,
+          "predicted_per_token_ms": 40.1729137254902,
+          "predicted_per_second": 24.892394085059554
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 11.55423835099998,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1612464128",
+        "memory.peak": "1612574720",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    },
+    {
+      "id": "algebra-3",
+      "prompt": "Two integers x and y satisfy 93x + 82y = 7722 and 97x + 62y = 7066. Return x,y with a comma between them as your final answer. End with a line 'Final answer: ' followed by the requested value.",
+      "answer": "46,42",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "\nOkay, let's see. I need to solve this system of equations:\n\n93x + 82y = 7722\n97x + 62y = 7066\n\nHmm, I remember that there's a method called the elimination method for solving such systems. Let me try to apply that here.\n\nFirst, I should write down the two equations again to make sure I have them right:\n\n1) 93x + 82y = 7722\n2) 97x + 62y = 7066\n\nHmm, the coefficients of x and y are 93 and 82, and for x and y in the second equation, they are 97 and 62. The constants are 7722 and 7066.\n\nI think the idea is to eliminate one of the variables by making the coefficients of x or y in one equation subtract equal. Let me try to eliminate x first.\n\nTo eliminate x, I can multiply the first equation by 97 and the second equation by 82, so that the coefficients of x will be the"
+            }
+          }
+        ],
+        "created": 1797438466,
+        "model": "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+        "system_fingerprint": "b1-23b0202",
+        "object": "chat.completion",
+        "usage": {
+          "completion_tokens": 256,
+          "prompt_tokens": 87,
+          "total_tokens": 343,
+          "prompt_tokens_details": {
+            "cached_tokens": 21
+          }
+        },
+        "id": "chatcmpl-7UEZQllxDbZ34gyOhbbFjFhoFdmv6WZ6",
+        "timings": {
+          "cache_n": 21,
+          "prompt_n": 66,
+          "prompt_ms": 989.908,
+          "prompt_per_token_ms": 14.998606060606061,
+          "prompt_per_second": 66.67286252863903,
+          "predicted_n": 256,
+          "predicted_ms": 10548.323,
+          "predicted_per_token_ms": 41.36597254901961,
+          "predicted_per_second": 24.17445882155865
+        }
+      },
+      "correct": false,
+      "parsed_correct": false,
+      "score_method": "unmatched",
+      "seconds": 11.572919006999996,
+      "finish_reason": "length",
+      "memory": {
+        "memory.max": "1999998976",
+        "memory.swap.max": "0",
+        "memory.current": "1679769600",
+        "memory.peak": "1679798272",
+        "memory.swap.current": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+      }
+    }
+  ],
+  "scope": "Pretrained Ouro-1.4B-Thinking Q4_K_M, same checkpoint across fixed loop counts, 8 generated algorithm/algebra tasks; not Kimi, not full capabilities, greedy, short 1024-token context, 256 completion budget. No mmap; runtime and evaluator in cgroup; host OS and externally charged cache not included. Patched llama.cpp fixed-depth graph drops early-exit gate. This is not adaptive routing yet.",
+  "last_cgroup": {
+    "memory.max": "1999998976",
+    "memory.swap.max": "0",
+    "memory.current": "13139968",
+    "memory.peak": "1679798272",
+    "memory.swap.current": "0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+  },
+  "command": [
+    "/tmp/pea040/build/bin/llama-server",
+    "-m",
+    "/home/runner/.cache/huggingface/hub/models--BrandeisPatrick--Ouro-1.4B-Thinking-GGUF/snapshots/baa6e5945e1783428514bfe1be102a8759134291/Ouro-1.4B-Thinking-Q4_K_M.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18040",
+    "--ctx-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--threads",
+    "2",
+    "--threads-batch",
+    "2",
+    "--n-gpu-layers",
+    "0",
+    "--load-mode",
+    "none",
+    "--override-kv",
+    "ouro.num_loops=int:1"
+  ],
+  "load_seconds": 1.004665751999994,
+  "summary": {
+    "n": 8,
+    "correct": 0,
+    "seconds": 96.66605565899994,
+    "completion_tokens": 2048
+  }
+}
