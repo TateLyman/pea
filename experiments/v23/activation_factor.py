@@ -108,10 +108,10 @@ def main():
             if h in used or len(ids)<16:continue
             used.add(h);rows.append(torch.tensor([ids]));hs.append(h)
             if len(rows)==n:break
-        assert len(rows)==n
+        if len(rows)!=n:raise RuntimeError(f"collection exhausted: {dataset} {split} skip={skip} requested={n} obtained={len(rows)}")
         return rows,hs
     train,tr=collect(ds,dr,"train",32768,a.train,"text")
-    iid,ih=collect(ds,dr,"validation",32768,a.test,"text")
+    iid,ih=collect(ds,dr,"validation",18000,a.test,"text")
     shift,sh=collect(md,mr,"train",1024,a.test,"question","main")
     report=dict(model=modelid,revision=rev,dataset=ds,dataset_revision=dr,math_dataset=md,math_revision=mr,config=vars(a),expert_modules=len(names),teacher_expert_params=old,fixed_fp32_bytes=fixed,hashes=dict(train=tr,iid=ih,shift=sh),rows=[],scope="Actual small pretrained MoE; full model outputs after replacing every expert. Weight-only FP16 factors reloaded as float32 for compute; fixed weights uncompressed; no deployment speed/RAM or actual Kimi claim. Math-question next-token modeling, not solving GSM8K.")
     out=Path(a.out);out.parent.mkdir(parents=True,exist_ok=True)
