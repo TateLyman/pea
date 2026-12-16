@@ -20,6 +20,7 @@ jobs:
           mkdir -p output
           python -m py_compile experiments/v47/capture.py
           python experiments/v47/capture.py --self-test
+          python experiments/v47/compare.py --self-test
           python experiments/v39/reference_workload.py --seed 4707 --out output/smoke
           python experiments/v47/capture.py --prompts output/smoke/prompts.json --model kimi-k3.1-pro | tee output/pro.log
           python experiments/v47/capture.py --prompts output/smoke/prompts.json --model kimi-k3.1-pro-highspeed | tee output/highspeed.log
