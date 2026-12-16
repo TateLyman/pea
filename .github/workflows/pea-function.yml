@@ -1,0 +1,29 @@
+name: PEA function distillation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-function.yml'
+permissions:
+  contents: read
+jobs:
+  distill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers==4.51.3 numpy==2.2.6 datasets==3.6.0
+      - run: |
+          mkdir -p output
+          python experiments/v08/function_distill.py --self-test
+          python experiments/v08/function_distill.py --out output/v08.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: function-distillation
+          path: output/

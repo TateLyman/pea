@@ -11,7 +11,7 @@ User wants Kimi K3.1 Pro-level intelligence, ~2 GB RAM, local unlimited usage wi
 
 - v04: 54 further evaluations of teacher-output-trained shared 16-entry dictionaries, with fixed versus dynamically reassigned codes. Exact serialized MLP size held constant; dynamic assignments improved accuracy but still failed the quality gate. See experiments/v04.
 
-- v05: native-format synthetic disk streaming, 2.11B weights, 99 MiB peak process RSS under 512 MiB virtual cap. v06 real checkpoint byte screening completed; v03 pretrained screening completed. Both original artifacts recovered from Actions run 49689494083 and data archived. v07 real expert structure probe written and synthetic self-test passed; actual Kimi expert runs pending.
+- v05: native-format synthetic disk streaming, 2.11B weights, 99 MiB peak process RSS under 512 MiB virtual cap. v06 real checkpoint byte screening completed; v03 pretrained screening completed. Both original artifacts recovered from Actions run 49689494083 and data archived. v07 real expert structure probe written and synthetic self-test passed; actual Kimi expert runs completed.
 
 ## Most important result
 v01 learned low-rank distillation had promising toy classification accuracy; v02 shared block codebook did not meet the quality requirement. v04 dynamic code reassignment and distillation improved the block-4 mean from 58.19% to 72.64% without adding serialized bytes, but the teacher achieved 81.60% and the 4-bit baseline 82.22%. It is not a breakthrough. See RESEARCH_PROTOCOL.md and research/RESULTS.md.
@@ -20,7 +20,7 @@ v01 learned low-rank distillation had promising toy classification accuracy; v02
 Sandbox has ~30 GB storage; Hugging Face downloads fail DNS, including a small pretrained test model. Web access verifies metadata, not weight bytes. Do not rerun toy tests indefinitely or describe them as Kimi. Run the v03 harness on a network-enabled machine with actual pretrained weights. Then obtain a bounded subset of actual Kimi tensors, pin revision, verify MXFP4 layout, and measure spectra/entropy/reconstruction. Do not download the full 1.56 TB model without checking resources.
 
 ## Next action (in order)
-1. v03/v06 complete. Check the new v07 Actions workflow, recover its JSON results and assess shared vs individual oracle spectra. Verify layout against official conversion before stronger claims. If rank is high, pivot to function distillation and exact streaming acceleration rather than pursuing shared-basis compression blindly.
+1. v07 completed: 9 cases, rank64 shared basis retains ~1.97% of sampled weight energy and ~99.13% relative output error. Raw ZIP archived. Pivot to learned functions. v08 workflow compares equal-parameter independent/tied/recurrent pretrained MLP replacements, with fresh holdout; check workflow and preserve results. Official Kimi decoder layout still needs independent verification.
 2. Extend the implemented v04 teacher-output-aware codes with activation/Hessian weighting, learned scales, residual allocation, larger codebooks at matched byte budgets, and evaluation on real pretrained models. Do not repeatedly tune on the same toy test split; reserve a new final evaluation split.
 3. Expand to small open MoE with actual expert tensors; assess router-conditioned outputs, rare experts, activation shifts and cross-layer sharing. Compare with strong baselines.
 4. Separately build exact disk-streaming engine with strict RAM limit, including KV cache and OS memory accounting. This can preserve quality but needs large SSD and may be prohibitively slow.
