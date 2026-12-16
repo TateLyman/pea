@@ -44,3 +44,7 @@ I19: real small-model heldout affine projection rank32 relative L2 .466 IID/.599
 ## PEA-024 update
 I21: original factorization run failed in dataset collection, not quality. Corrected split and rerun; results pending.
 I22: full-model student with depth-conditioned shared recurrent transformer, teacher lexical projection initialization, output-only distillation (top-k plus tail supervision), matched-width and matched-core-parameter controls, independent heldout evaluation. Test no teacher dependence at inference, full-vocab KL, complete serialized weights, and extra computation required by wider tied block. PEA-024 source committed; no quality results yet. A finite experiment cannot establish exact equivalence on all inputs. See RESULTS.md and HANDOFF.md.
+
+
+## PEA-025 update
+I21: activation-aware/joint rank64 factors outperform weight SVD greatly but fail quality (IID PPL 19.63 vs 11.39; shifted 511.91 vs 51.22). I22: recurrent core sharing saves 75% of core parameters but only 3.44% of whole student, weak quality under short training. I23: single learned vocabulary-code matrix with separate read/write transforms, rank32/64/96 vs separate embeddings/head, identical recurrent core and mixed-domain supervision; PEA-025 running. Measure all weights and full-vocab probabilities. I24: independent end-to-end acceptance protocol in research/ACCEPTANCE.md, including actual reference latency, strict combined memory cap and all-capability tests. No finite suite proves universal equality.
