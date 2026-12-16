@@ -1,0 +1,32 @@
+name: PEA-035 native packed Kimi head benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-035.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 requests==2.32.5
+      - run: |
+          set -euo pipefail
+          mkdir -p output
+          lscpu > output/cpu.txt
+          python -m pip freeze > output/packages.txt
+          g++ -O3 -mavx2 -mfma -mf16c -fopenmp -shared -fPIC experiments/v35/packed_head.cpp -o /tmp/pea35.so
+          python -m py_compile experiments/v35/benchmark.py
+          python experiments/v35/benchmark.py --lib /tmp/pea35.so --self-test
+          python experiments/v35/benchmark.py --lib /tmp/pea35.so --out output/packed.json 2>&1 | tee output/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-packed-head
+          path: output/
