@@ -1,0 +1,402 @@
+﻿2026-12-16T03:01:43.3650955Z Current runner version: '2.338.2'
+2026-12-16T03:01:43.3687310Z ##[group]Runner Image Provisioner
+2026-12-16T03:01:43.3689077Z Hosted Compute Agent
+2026-12-16T03:01:43.3690137Z Version: 20261111.635
+2026-12-16T03:01:43.3691275Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T03:01:43.3692831Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T03:01:43.3694098Z Worker ID: {ac1e0c20-0d33-4b47-9cd2-a2204daafd5a}
+2026-12-16T03:01:43.3695500Z Region: eastus
+2026-12-16T03:01:43.3696594Z Cloud: Azure
+2026-12-16T03:01:43.3697582Z ##[endgroup]
+2026-12-16T03:01:43.3700352Z ##[group]Operating System
+2026-12-16T03:01:43.3701376Z Ubuntu
+2026-12-16T03:01:43.3702505Z 26.04.1
+2026-12-16T03:01:43.3703403Z LTS
+2026-12-16T03:01:43.3704388Z ##[endgroup]
+2026-12-16T03:01:43.3705386Z ##[group]Runner Image
+2026-12-16T03:01:43.3706409Z Image: ubuntu-26.04
+2026-12-16T03:01:43.3707544Z Version: 20261129.15.1
+2026-12-16T03:01:43.3709961Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T03:01:43.3714097Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T03:01:43.3715930Z ##[endgroup]
+2026-12-16T03:01:43.3717728Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T03:01:43.3721066Z Contents: read
+2026-12-16T03:01:43.3722101Z Metadata: read
+2026-12-16T03:01:43.3723108Z ##[endgroup]
+2026-12-16T03:01:43.3726323Z Secret source: Actions
+2026-12-16T03:01:43.3727855Z Cache mode: write
+2026-12-16T03:01:43.3729407Z Prepare workflow directory
+2026-12-16T03:01:43.4237528Z Prepare all required actions
+2026-12-16T03:01:43.4312465Z Getting action download info
+2026-12-16T03:01:43.7271619Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-16T03:01:43.8270840Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-16T03:01:43.8961588Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-16T03:01:44.1014714Z Complete job name: evaluate (qwen)
+2026-12-16T03:01:44.1861030Z ##[group]Run actions/checkout@v4
+2026-12-16T03:01:44.1862005Z with:
+2026-12-16T03:01:44.1862453Z   repository: TateLyman/pea
+2026-12-16T03:01:44.1866446Z   token: ***
+2026-12-16T03:01:44.1866872Z   ssh-strict: true
+2026-12-16T03:01:44.1867308Z   ssh-user: git
+2026-12-16T03:01:44.1867749Z   persist-credentials: true
+2026-12-16T03:01:44.1868231Z   clean: true
+2026-12-16T03:01:44.1868909Z   sparse-checkout-cone-mode: true
+2026-12-16T03:01:44.1869468Z   fetch-depth: 1
+2026-12-16T03:01:44.1869897Z   fetch-tags: false
+2026-12-16T03:01:44.1870340Z   show-progress: true
+2026-12-16T03:01:44.1870791Z   lfs: false
+2026-12-16T03:01:44.1871199Z   submodules: false
+2026-12-16T03:01:44.1871646Z   set-safe-directory: true
+2026-12-16T03:01:44.1872145Z   allow-unsafe-pr-checkout: false
+2026-12-16T03:01:44.1873006Z ##[endgroup]
+2026-12-16T03:01:44.4937695Z Syncing repository: TateLyman/pea
+2026-12-16T03:01:44.4940913Z ##[group]Getting Git version info
+2026-12-16T03:01:44.4942279Z Working directory is '/home/runner/work/pea/pea'
+2026-12-16T03:01:44.4944097Z [command]/usr/bin/git version
+2026-12-16T03:01:44.4945495Z git version 2.56.1
+2026-12-16T03:01:44.4968237Z ##[endgroup]
+2026-12-16T03:01:44.4988816Z Temporarily overriding HOME='/home/runner/work/_temp/746b4fbc-1442-4e11-a737-0d890b8778a5' before making global git config changes
+2026-12-16T03:01:44.4991442Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T03:01:44.4999069Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pea/pea
+2026-12-16T03:01:44.5078281Z Deleting the contents of '/home/runner/work/pea/pea'
+2026-12-16T03:01:44.5082965Z ##[group]Initializing the repository
+2026-12-16T03:01:44.5089370Z [command]/usr/bin/git init /home/runner/work/pea/pea
+2026-12-16T03:01:44.5219715Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T03:01:44.5222164Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T03:01:44.5224456Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T03:01:44.5225569Z hint: call:
+2026-12-16T03:01:44.5226365Z hint:
+2026-12-16T03:01:44.5227237Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T03:01:44.5227977Z hint:
+2026-12-16T03:01:44.5229323Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T03:01:44.5231196Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T03:01:44.5232669Z hint:
+2026-12-16T03:01:44.5233484Z hint: 	git branch -m <name>
+2026-12-16T03:01:44.5234405Z hint:
+2026-12-16T03:01:44.5235564Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T03:01:44.5242396Z Initialized empty Git repository in /home/runner/work/pea/pea/.git/
+2026-12-16T03:01:44.5253830Z [command]/usr/bin/git remote add origin https://github.com/TateLyman/pea
+2026-12-16T03:01:44.5315620Z ##[endgroup]
+2026-12-16T03:01:44.5317416Z ##[group]Disabling automatic garbage collection
+2026-12-16T03:01:44.5319457Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T03:01:44.5371698Z ##[endgroup]
+2026-12-16T03:01:44.5373063Z ##[group]Setting up auth
+2026-12-16T03:01:44.5374431Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T03:01:44.5413812Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T03:01:44.5985337Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T03:01:44.6022054Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T03:01:44.6304606Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T03:01:44.6340832Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T03:01:44.6618842Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T03:01:44.6662633Z ##[endgroup]
+2026-12-16T03:01:44.6663620Z ##[group]Fetching the repository
+2026-12-16T03:01:44.6672213Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1b8b9bb9d32ebfae85919cf0153b45cd75d46930:refs/remotes/origin/main
+2026-12-16T03:01:45.0307965Z From https://github.com/TateLyman/pea
+2026-12-16T03:01:45.0309643Z  * [new ref]         1b8b9bb9d32ebfae85919cf0153b45cd75d46930 -> origin/main
+2026-12-16T03:01:45.0313726Z ##[endgroup]
+2026-12-16T03:01:45.0314929Z ##[group]Determining the checkout info
+2026-12-16T03:01:45.0316824Z ##[endgroup]
+2026-12-16T03:01:45.0323157Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T03:01:45.0381024Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T03:01:45.0414579Z ##[group]Checking out the ref
+2026-12-16T03:01:45.0421183Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-16T03:01:45.0687587Z Switched to a new branch 'main'
+2026-12-16T03:01:45.0693450Z branch 'main' set up to track 'origin/main'.
+2026-12-16T03:01:45.0704311Z ##[endgroup]
+2026-12-16T03:01:45.0757995Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T03:01:45.0785588Z 1b8b9bb9d32ebfae85919cf0153b45cd75d46930
+2026-12-16T03:01:45.1206116Z ##[group]Run actions/setup-python@v5
+2026-12-16T03:01:45.1207447Z with:
+2026-12-16T03:01:45.1208387Z   python-version: 3.11
+2026-12-16T03:01:45.1209620Z   check-latest: false
+2026-12-16T03:01:45.1221018Z   token: ***
+2026-12-16T03:01:45.1222020Z   update-environment: true
+2026-12-16T03:01:45.1223182Z   allow-prereleases: false
+2026-12-16T03:01:45.1224312Z   freethreaded: false
+2026-12-16T03:01:45.1225568Z ##[endgroup]
+2026-12-16T03:01:45.2767882Z ##[group]Installed versions
+2026-12-16T03:01:45.2893043Z (node:2311) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T03:01:45.2897341Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T03:01:45.2900692Z Successfully set up CPython (3.11.18)
+2026-12-16T03:01:45.2903723Z ##[endgroup]
+2026-12-16T03:01:45.3123593Z ##[group]Run pip install numpy==2.2.6 datasets==3.6.0 huggingface_hub==0.33.0
+2026-12-16T03:01:45.3125925Z [36;1mpip install numpy==2.2.6 datasets==3.6.0 huggingface_hub==0.33.0[0m
+2026-12-16T03:01:45.3186352Z shell: /usr/bin/bash -e {0}
+2026-12-16T03:01:45.3187601Z env:
+2026-12-16T03:01:45.3189127Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:01:45.3192891Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T03:01:45.3196021Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:01:45.3198491Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:01:45.3201238Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:01:45.3203410Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T03:01:45.3205169Z ##[endgroup]
+2026-12-16T03:01:46.5449237Z Collecting numpy==2.2.6
+2026-12-16T03:01:46.6196585Z   Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+2026-12-16T03:01:46.6872456Z Collecting datasets==3.6.0
+2026-12-16T03:01:46.7082964Z   Downloading datasets-3.6.0-py3-none-any.whl.metadata (19 kB)
+2026-12-16T03:01:46.7741105Z Collecting huggingface_hub==0.33.0
+2026-12-16T03:01:46.7983333Z   Downloading huggingface_hub-0.33.0-py3-none-any.whl.metadata (14 kB)
+2026-12-16T03:01:46.8513606Z Collecting filelock (from datasets==3.6.0)
+2026-12-16T03:01:46.8724018Z   Downloading filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+2026-12-16T03:01:46.9685189Z Collecting pyarrow>=15.0.0 (from datasets==3.6.0)
+2026-12-16T03:01:46.9896866Z   Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+2026-12-16T03:01:47.0211067Z Collecting dill<0.3.9,>=0.3.0 (from datasets==3.6.0)
+2026-12-16T03:01:47.0418346Z   Downloading dill-0.3.8-py3-none-any.whl.metadata (10 kB)
+2026-12-16T03:01:47.1897737Z Collecting pandas (from datasets==3.6.0)
+2026-12-16T03:01:47.2106959Z   Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-16T03:01:47.2566981Z Collecting requests>=2.32.2 (from datasets==3.6.0)
+2026-12-16T03:01:47.2780658Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-16T03:01:47.3191212Z Collecting tqdm>=4.66.3 (from datasets==3.6.0)
+2026-12-16T03:01:47.3401534Z   Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+2026-12-16T03:01:47.5463777Z Collecting xxhash (from datasets==3.6.0)
+2026-12-16T03:01:47.5708583Z   Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+2026-12-16T03:01:47.6070085Z Collecting multiprocess<0.70.17 (from datasets==3.6.0)
+2026-12-16T03:01:47.6277806Z   Downloading multiprocess-0.70.16-py311-none-any.whl.metadata (7.2 kB)
+2026-12-16T03:01:47.6640406Z Collecting fsspec<=2025.3.0,>=2023.1.0 (from fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-12-16T03:01:47.6849795Z   Downloading fsspec-2025.3.0-py3-none-any.whl.metadata (11 kB)
+2026-12-16T03:01:47.7294097Z Collecting packaging (from datasets==3.6.0)
+2026-12-16T03:01:47.7504148Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-16T03:01:47.8083683Z Collecting pyyaml>=5.1 (from datasets==3.6.0)
+2026-12-16T03:01:47.8294469Z   Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-16T03:01:47.8676143Z Collecting typing-extensions>=3.7.4.3 (from huggingface_hub==0.33.0)
+2026-12-16T03:01:47.8884324Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-16T03:01:47.9493364Z Collecting hf-xet<2.0.0,>=1.1.2 (from huggingface_hub==0.33.0)
+2026-12-16T03:01:47.9705751Z   Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+2026-12-16T03:01:48.5067307Z Collecting aiohttp!=4.0.0a0,!=4.0.0a1 (from fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-12-16T03:01:48.5277645Z   Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+2026-12-16T03:01:48.5611241Z Collecting aiohappyeyeballs>=2.5.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-12-16T03:01:48.5853698Z   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+2026-12-16T03:01:48.6131996Z Collecting aiosignal>=1.4.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-12-16T03:01:48.6352502Z   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+2026-12-16T03:01:48.6662372Z Collecting attrs>=17.3.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-12-16T03:01:48.6872107Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-16T03:01:48.7641678Z Collecting frozenlist>=1.1.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-12-16T03:01:48.7850032Z   Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+2026-12-16T03:01:49.0596135Z Collecting multidict<8.0,>=4.5 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-12-16T03:01:49.0887554Z   Downloading multidict-7.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+2026-12-16T03:01:49.1931449Z Collecting propcache>=0.2.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-12-16T03:01:49.2141626Z   Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+2026-12-16T03:01:49.4708032Z Collecting yarl<2.0,>=1.25.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-12-16T03:01:49.4915994Z   Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+2026-12-16T03:01:49.5376942Z Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.3.0,>=2023.1.0->datasets==3.6.0)
+2026-12-16T03:01:49.5590448Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-16T03:01:49.7097867Z Collecting charset_normalizer<4,>=2 (from requests>=2.32.2->datasets==3.6.0)
+2026-12-16T03:01:49.7313790Z   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-16T03:01:49.7730490Z Collecting urllib3<3,>=1.26 (from requests>=2.32.2->datasets==3.6.0)
+2026-12-16T03:01:49.7949571Z   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+2026-12-16T03:01:49.8291187Z Collecting certifi>=2023.5.7 (from requests>=2.32.2->datasets==3.6.0)
+2026-12-16T03:01:49.8497702Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-16T03:01:49.8833508Z Collecting python-dateutil>=2.9.0 (from pandas->datasets==3.6.0)
+2026-12-16T03:01:49.9040805Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-16T03:01:49.9708274Z Collecting tzdata (from python-dateutil>=2.9.0->pandas->datasets==3.6.0)
+2026-12-16T03:01:49.9917853Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-16T03:01:50.0169795Z Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+2026-12-16T03:01:50.1774696Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 121.0 MB/s  0:00:00
+2026-12-16T03:01:50.1987430Z Downloading datasets-3.6.0-py3-none-any.whl (491 kB)
+2026-12-16T03:01:50.2281838Z Downloading huggingface_hub-0.33.0-py3-none-any.whl (514 kB)
+2026-12-16T03:01:50.2528132Z Downloading dill-0.3.8-py3-none-any.whl (116 kB)
+2026-12-16T03:01:50.2761269Z Downloading fsspec-2025.3.0-py3-none-any.whl (193 kB)
+2026-12-16T03:01:50.2997161Z Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+2026-12-16T03:01:50.3164433Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 346.6 MB/s  0:00:00
+2026-12-16T03:01:50.3374388Z Downloading multiprocess-0.70.16-py311-none-any.whl (143 kB)
+2026-12-16T03:01:50.3623482Z Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+2026-12-16T03:01:50.3707920Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 288.7 MB/s  0:00:00
+2026-12-16T03:01:50.3926125Z Downloading multidict-7.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (542 kB)
+2026-12-16T03:01:50.3980654Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 542.2/542.2 kB 96.8 MB/s  0:00:00
+2026-12-16T03:01:50.4193439Z Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+2026-12-16T03:01:50.4423226Z Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+2026-12-16T03:01:50.4652902Z Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+2026-12-16T03:01:50.4884708Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-16T03:01:50.5119199Z Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+2026-12-16T03:01:50.5365039Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-16T03:01:50.5600336Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-16T03:01:50.5835315Z Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+2026-12-16T03:01:50.6076029Z Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+2026-12-16T03:01:50.7824964Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 319.1 MB/s  0:00:00
+2026-12-16T03:01:50.8034597Z Downloading pyyaml-6.0.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+2026-12-16T03:01:50.8087836Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.8/828.8 kB 179.2 MB/s  0:00:00
+2026-12-16T03:01:50.8295480Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-16T03:01:50.8526244Z Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-16T03:01:50.8758502Z Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+2026-12-16T03:01:50.8991501Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-16T03:01:50.9226069Z Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+2026-12-16T03:01:50.9454604Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-16T03:01:50.9708016Z Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+2026-12-16T03:01:50.9940372Z Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+2026-12-16T03:01:51.0675244Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 171.6 MB/s  0:00:00
+2026-12-16T03:01:51.0886104Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+2026-12-16T03:01:51.1128467Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+2026-12-16T03:01:51.1374550Z Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+2026-12-16T03:01:51.4517385Z Installing collected packages: xxhash, urllib3, tzdata, typing-extensions, tqdm, pyyaml, pyarrow, propcache, packaging, numpy, multidict, idna, hf-xet, fsspec, frozenlist, filelock, dill, charset_normalizer, certifi, attrs, aiohappyeyeballs, yarl, requests, python-dateutil, multiprocess, aiosignal, pandas, huggingface_hub, aiohttp, datasets
+2026-12-16T03:02:01.0587113Z 
+2026-12-16T03:02:01.0604649Z Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 datasets-3.6.0 dill-0.3.8 filelock-4.6.1 frozenlist-1.8.0 fsspec-2025.3.0 hf-xet-1.8.2 huggingface_hub-0.33.0 idna-3.22 multidict-7.3.0 multiprocess-0.70.16 numpy-2.2.6 packaging-26.4 pandas-3.1.2 propcache-0.5.4 pyarrow-26.0.1 python-dateutil-4.0.0 pyyaml-6.0.5 requests-2.34.2 tqdm-4.70.2 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.1 xxhash-4.1.0 yarl-1.25.1
+2026-12-16T03:02:01.0612153Z 
+2026-12-16T03:02:01.0612719Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-16T03:02:01.0613172Z [notice] To update, run: pip install --upgrade pip
+2026-12-16T03:02:01.2435462Z ##[group]Run CMAKE_BUILD_PARALLEL_LEVEL=2 pip install llama-cpp-python==0.3.16 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu --prefer-binary
+2026-12-16T03:02:01.2436698Z [36;1mCMAKE_BUILD_PARALLEL_LEVEL=2 pip install llama-cpp-python==0.3.16 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu --prefer-binary[0m
+2026-12-16T03:02:01.2473134Z shell: /usr/bin/bash -e {0}
+2026-12-16T03:02:01.2473419Z env:
+2026-12-16T03:02:01.2473683Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:02:01.2474130Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T03:02:01.2474556Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:02:01.2474943Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:02:01.2475327Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:02:01.2475709Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T03:02:01.2476062Z ##[endgroup]
+2026-12-16T03:02:01.5476312Z Looking in indexes: https://pypi.org/simple, https://abetlen.github.io/llama-cpp-python/whl/cpu
+2026-12-16T03:02:01.9410320Z Collecting llama-cpp-python==0.3.16
+2026-12-16T03:02:02.0108569Z   Downloading llama_cpp_python-0.3.16.tar.gz (50.7 MB)
+2026-12-16T03:02:02.5705893Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.7/50.7 MB 97.8 MB/s  0:00:00
+2026-12-16T03:02:03.6708121Z   Installing build dependencies: started
+2026-12-16T03:02:04.7452222Z   Installing build dependencies: finished with status 'done'
+2026-12-16T03:02:04.7458253Z   Getting requirements to build wheel: started
+2026-12-16T03:02:05.0737720Z   Getting requirements to build wheel: finished with status 'done'
+2026-12-16T03:02:05.0747967Z   Preparing metadata (pyproject.toml): started
+2026-12-16T03:02:05.3683977Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-12-16T03:02:05.3721954Z Requirement already satisfied: typing-extensions>=4.5.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from llama-cpp-python==0.3.16) (4.16.0)
+2026-12-16T03:02:05.3727825Z Requirement already satisfied: numpy>=1.20.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from llama-cpp-python==0.3.16) (2.2.6)
+2026-12-16T03:02:05.3928030Z Collecting diskcache>=5.6.1 (from llama-cpp-python==0.3.16)
+2026-12-16T03:02:05.4196827Z   Downloading diskcache-5.6.4-py3-none-any.whl.metadata (20 kB)
+2026-12-16T03:02:05.4411155Z Collecting jinja2>=2.11.3 (from llama-cpp-python==0.3.16)
+2026-12-16T03:02:05.4603341Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-16T03:02:05.5203449Z Collecting MarkupSafe>=2.0 (from jinja2>=2.11.3->llama-cpp-python==0.3.16)
+2026-12-16T03:02:05.5391780Z   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-16T03:02:05.5644014Z Downloading diskcache-5.6.4-py3-none-any.whl (45 kB)
+2026-12-16T03:02:05.5855260Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-16T03:02:05.6072763Z Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-16T03:02:05.6183788Z Building wheels for collected packages: llama-cpp-python
+2026-12-16T03:02:05.6192525Z   Building wheel for llama-cpp-python (pyproject.toml): started
+2026-12-16T03:03:12.1322784Z   Building wheel for llama-cpp-python (pyproject.toml): still running...
+2026-12-16T03:04:03.6767868Z   Building wheel for llama-cpp-python (pyproject.toml): finished with status 'done'
+2026-12-16T03:04:03.6810950Z   Created wheel for llama-cpp-python: filename=llama_cpp_python-0.3.16-cp311-cp311-linux_x86_64.whl size=4816664 sha256=a6dbb3a36ed6e1a2319a9067cdbad4c613a9382e15f163c7278934b822317b83
+2026-12-16T03:04:03.6813563Z   Stored in directory: /home/runner/.cache/pip/wheels/d8/5b/e5/a7d4b5765da347d314e8155197440c9995a962f8e4a5f52b23
+2026-12-16T03:04:03.6840897Z Successfully built llama-cpp-python
+2026-12-16T03:04:03.7387654Z Installing collected packages: MarkupSafe, diskcache, jinja2, llama-cpp-python
+2026-12-16T03:04:04.0554656Z 
+2026-12-16T03:04:04.0579915Z Successfully installed MarkupSafe-3.0.4 diskcache-5.6.4 jinja2-3.1.6 llama-cpp-python-0.3.16
+2026-12-16T03:04:04.0589258Z 
+2026-12-16T03:04:04.0589644Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-16T03:04:04.0590261Z [notice] To update, run: pip install --upgrade pip
+2026-12-16T03:04:04.3024645Z ##[group]Run mkdir -p output
+2026-12-16T03:04:04.3024991Z [36;1mmkdir -p output[0m
+2026-12-16T03:04:04.3025238Z [36;1mlscpu > output/cpu.txt[0m
+2026-12-16T03:04:04.3025547Z [36;1mpython -m pip freeze > output/packages.txt[0m
+2026-12-16T03:04:04.3025962Z [36;1mpython experiments/v28/compact_baselines.py --self-test[0m
+2026-12-16T03:04:04.3026559Z [36;1mpython experiments/v28/compact_baselines.py --prepare --model qwen --prepared /tmp/pea-prepared.json[0m
+2026-12-16T03:04:04.3027071Z [36;1mset -o pipefail[0m
+2026-12-16T03:04:04.3027820Z [36;1mHF_HUB_OFFLINE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 python experiments/v28/compact_baselines.py --prepared /tmp/pea-prepared.json --out output/baseline.json 2>&1 | tee output/run.log[0m
+2026-12-16T03:04:04.3061650Z shell: /usr/bin/bash -e {0}
+2026-12-16T03:04:04.3061912Z env:
+2026-12-16T03:04:04.3062185Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:04:04.3062670Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T03:04:04.3063115Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:04:04.3063495Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:04:04.3063881Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:04:04.3064260Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T03:04:04.3064584Z ##[endgroup]
+2026-12-16T03:04:04.6149460Z bounded arithmetic parser fixtures passed
+2026-12-16T03:04:08.3724362Z 
+2026-12-16T03:04:08.3845064Z Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]
+2026-12-16T03:04:08.3846723Z Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 630233.52 examples/s]
+2026-12-16T03:04:08.3847282Z 
+2026-12-16T03:04:08.3875876Z Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]
+2026-12-16T03:04:08.3876825Z Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 479650.34 examples/s]
+2026-12-16T03:04:08.9045534Z llama_context: n_ctx_per_seq (1024) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+2026-12-16T03:04:11.9822532Z {'method': 'direct', 'index': 1132, 'raw': "To determine the total amount of money Valerie, her brother, and their mother have together, we need to follow these steps:\n\n1. Calculate Valerie's monthly salary.\n2. Determine the total monthly salary of her brother and their mother.\n3. Calculate the total monthly salary of Valerie, her brother, and their mother.\n4. Add up the total monthly salary of Valerie, her brother, and their mother.\n\nLet's start with the first step:\n\n1. Valerie earns $5000 per month, and her brother earns half of what Valerie earns.\n   \\[\n   \\text{Brother's monthly salary} = \\frac", 'prediction': '5000', 'correct': False, 'seconds': 3.0572378150000077, 'prompt_tokens': 83, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 622564}
+2026-12-16T03:04:12.7796551Z {'method': 'direct', 'index': 59, 'raw': 'The total number of raspberries is 1342.', 'prediction': '1342', 'correct': False, 'seconds': 0.7970758060000094, 'prompt_tokens': 73, 'completion_tokens': 13, 'finish_reason': 'stop', 'peak_process_rss_kib': 622564}
+2026-12-16T03:04:16.0826486Z {'method': 'direct', 'index': 1207, 'raw': "To determine how much Deandre will earn after selling all the tunas, we need to follow these steps:\n\n1. Calculate the total weight of all the tunas Deandre caught.\n2. Determine the total earnings by multiplying the total weight by the price per kilogram.\n\nFirst, let's find the total weight of the tunas:\n\n- The first tuna weighs 56 kilograms.\n- The second tuna weighs 46 kilograms.\n- The last tuna weighs 26 kilograms.\n\nTotal weight = 56 + 46 + 26 = 128 kilograms.\n\nNext, we calculate the total earnings:\n\n-", 'prediction': '128', 'correct': False, 'seconds': 3.3021353899999895, 'prompt_tokens': 113, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 624740}
+2026-12-16T03:04:19.1366189Z {'method': 'direct', 'index': 713, 'raw': 'To determine how many mosaic tiles Mr Boarden would need to cover two thirds of his 36 sq ft bathroom, we can follow these steps:\n\n1. Calculate the total number of mosaic tiles needed for the entire bathroom.\n2. Calculate the number of mosaic tiles needed for two thirds of the bathroom.\n\nFirst, we calculate the total number of mosaic tiles needed for the entire bathroom:\n\\[ \\text{Total mosaic tiles} = \\text{Total square feet} \\times \\text{Tiles per square foot} \\]\n\\[ \\text{Total mosaic tiles} = 36 \\times 24 \\]\n\\[ \\text{', 'prediction': '24', 'correct': False, 'seconds': 3.053288189, 'prompt_tokens': 84, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 624740}
+2026-12-16T03:04:22.2929643Z {'method': 'direct', 'index': 97, 'raw': "To determine how many tomatoes Freda used, we need to follow these steps:\n\n1. **Calculate the total volume of the sauce:**\n   Freda's last batch of tomato sauce made 32 ounces of sauce.\n\n2. **Determine the volume of the sauce that is lost due to the loss of half their volume:**\n   Each can of tomatoes that she uses contains 16 ounces of sauce. Since she uses 16 ounces of sauce per can, the volume of the sauce that is lost is:\n   \\[\n   \\frac{16 \\text{ ounces}}{2} = 8 \\text", 'prediction': '8', 'correct': False, 'seconds': 3.155738927000016, 'prompt_tokens': 95, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627044}
+2026-12-16T03:04:23.2783497Z {'method': 'direct', 'index': 573, 'raw': 'After 2 years, Katina will have $2900 remaining in her savings account.', 'prediction': '2900', 'correct': False, 'seconds': 0.9849517740000238, 'prompt_tokens': 81, 'completion_tokens': 20, 'finish_reason': 'stop', 'peak_process_rss_kib': 627044}
+2026-12-16T03:04:24.2663500Z {'method': 'direct', 'index': 1287, 'raw': 'The total age of all these siblings is 48 years.', 'prediction': '48', 'correct': False, 'seconds': 0.98733198299999, 'prompt_tokens': 99, 'completion_tokens': 13, 'finish_reason': 'stop', 'peak_process_rss_kib': 627044}
+2026-12-16T03:04:27.2429677Z {'method': 'direct', 'index': 1149, 'raw': 'To determine how much Jen spends on food in the month of May, we need to follow these steps:\n\n1. Calculate the total number of fish Jen has.\n2. Determine the total cost of food for all the fish in the month of May.\n\nStep 1: Calculate the total number of fish Jen has.\nJen got 3 fish, and each fish needs $1 worth of food a day. There are 30 days in May, so the total number of fish is:\n\\[ 3 \\text{ fish} \\times 30 \\text{ days} = 90 \\text{ fish} \\]\n\n', 'prediction': '90', 'correct': False, 'seconds': 2.9757084260000113, 'prompt_tokens': 74, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627044}
+2026-12-16T03:04:30.2179768Z {'method': 'direct', 'index': 1148, 'raw': "To determine how many eggs each child receives, we need to follow these steps:\n\n1. Calculate the total number of eggs prepared.\n2. Divide the total number of eggs by the number of children.\n\nFirst, let's calculate the total number of eggs. Chatty prepared three dozen eggs. Since one dozen equals 12 eggs, we have:\n\n\\[ 3 \\text{ dozen} \\times 12 \\text{ eggs/dozen} = 36 \\text{ eggs} \\]\n\nNext, we divide the total number of eggs by the number of children. Chatty has four children, so we have:\n\n\\[ ", 'prediction': '36', 'correct': False, 'seconds': 2.9742958869999825, 'prompt_tokens': 73, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627044}
+2026-12-16T03:04:33.3996121Z {'method': 'direct', 'index': 17, 'raw': "To calculate Jill's annual salary, we need to consider her earnings from both her teaching and coaching jobs.\n\nFirst, let's calculate her earnings from the teaching job:\n- She works 50 weeks a year.\n- She works 35 hours a week as a teacher.\n- Her hourly wage for teaching is $20.\n\nEarnings from teaching = Number of weeks * Hours per week * Hourly wage\nEarnings from teaching = 50 * 35 * $20\nEarnings from teaching = $3500\n\nNext, let's calculate her earnings from the coaching job:\n- She works ", 'prediction': '3500', 'correct': False, 'seconds': 3.180950187999997, 'prompt_tokens': 99, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627044}
+2026-12-16T03:04:34.3614175Z {'method': 'direct', 'index': 99, 'raw': '16', 'prediction': '16', 'correct': False, 'seconds': 0.9613889729999983, 'prompt_tokens': 123, 'completion_tokens': 2, 'finish_reason': 'stop', 'peak_process_rss_kib': 627684}
+2026-12-16T03:04:38.0235349Z {'method': 'direct', 'index': 812, 'raw': "To determine the total number of petals on the flowers in the vase, we need to follow these steps:\n\n1. Calculate the total number of petals from the first batch of flowers.\n2. Calculate the total number of petals from the second batch of flowers.\n3. Calculate the total number of petals from the third batch of flowers.\n4. Calculate the total number of petals from the fourth batch of flowers.\n5. Add the total number of petals from all the batches together.\n\nLet's start with the first batch of flowers:\n\n- Number of flowers: 4\n- Number of petals per flower: 6\n- Total number of petals", 'prediction': '6', 'correct': False, 'seconds': 3.6603996059999986, 'prompt_tokens': 159, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:04:41.3357015Z {'method': 'direct', 'index': 521, 'raw': "To determine how many math problems Chris has left to complete on Thursday, we need to follow these steps:\n\n1. Calculate the number of problems Chris completes on Tuesday.\n2. Determine the number of problems remaining after Monday.\n3. Calculate the number of problems Chris completes on Thursday.\n4. Determine the number of problems remaining after Thursday.\n\nLet's start with the first step:\n\n1. Chris completes 12 problems on Monday night.\n2. On Tuesday, he completes 3 times as many problems as he did on Monday. Therefore, he completes \\(3 \\times 12 = 36\\) problems on Tuesday.\n3.", 'prediction': '3', 'correct': False, 'seconds': 3.3114460680000093, 'prompt_tokens': 116, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:04:42.0840477Z {'method': 'direct', 'index': 805, 'raw': '$900', 'prediction': '900', 'correct': False, 'seconds': 0.747993780999991, 'prompt_tokens': 90, 'completion_tokens': 4, 'finish_reason': 'stop', 'peak_process_rss_kib': 627940}
+2026-12-16T03:04:42.7286070Z {'method': 'direct', 'index': 1114, 'raw': '$6', 'prediction': '6', 'correct': False, 'seconds': 0.643877128000014, 'prompt_tokens': 81, 'completion_tokens': 2, 'finish_reason': 'stop', 'peak_process_rss_kib': 627940}
+2026-12-16T03:04:45.7924669Z {'method': 'direct', 'index': 957, 'raw': "To determine Shawna's father's age, we need to follow the relationships given in the problem step by step.\n\n1. **Aliya's age**: We are told that Aliya is 3 years old.\n2. **Shawna's age**: Shawna is currently three times as old as Aliya.\n   \\[\n   \\text{Shawna's age} = 3 \\times \\text{Aliya's age} = 3 \\times 3 = 9\n   \\]\n3. **Shawna's father's age**: Shawna's father is five times as old as Shawna.\n", 'prediction': '3', 'correct': False, 'seconds': 3.0629113629999836, 'prompt_tokens': 84, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:04:48.8922151Z {'method': 'reason', 'index': 1132, 'raw': "To solve this problem, let's break it down step by step:\n\n1. **Determine Valerie's earnings:**\n   Valerie earns $5000 per month.\n\n2. **Calculate her brother's earnings:**\n   Valerie's brother earns half of what Valerie earns.\n   \\[\n   \\text{Brother's earnings} = \\frac{5000}{2} = 2500 \\text{ dollars}\n   \\]\n\n3. **Calculate their combined earnings:**\n   Valerie and her brother together earn:\n   \\[\n   \\text{Combined earnings} = 5000 + ", 'prediction': '5000', 'correct': False, 'seconds': 3.0989316659999986, 'prompt_tokens': 87, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:04:51.8999484Z {'method': 'reason', 'index': 59, 'raw': "To find the total number of raspberries, we need to follow these steps:\n\n1. Calculate the total number of fruit clusters.\n2. Calculate the total number of individual fruit.\n3. Add the total number of fruit clusters and individual fruit to get the total number of raspberries.\n\nLet's start with the first step:\n\n1. Calculate the total number of fruit clusters:\n   - There are 6 clusters of 20 fruit each.\n   - Total number of fruit clusters = 6 clusters * 20 fruit per cluster = 120 fruit clusters.\n\n2. Calculate the total number of individual fruit:\n   - There", 'prediction': '2', 'correct': False, 'seconds': 3.006919735999986, 'prompt_tokens': 77, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:04:55.5254429Z {'method': 'reason', 'index': 1207, 'raw': "To solve this problem, we need to follow these steps:\n\n1. Calculate the total weight of all the tunas Deandre caught.\n2. Calculate the total cost of all the tunas.\n3. Subtract the total cost from the total weight to find out how much Deandre will earn after selling all the tunas.\n\nLet's start with the first step:\n\n1. Calculate the total weight of all the tunas:\n   - The first tuna weighs 56 kilograms.\n   - The second tuna weighs 46 kilograms.\n   - The third tuna weighs 26 kilograms.\n   - Total weight = 56 + ", 'prediction': '56', 'correct': False, 'seconds': 3.6247799839999857, 'prompt_tokens': 117, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:04:58.6120993Z {'method': 'reason', 'index': 713, 'raw': 'To solve this problem, we need to follow these steps:\n\n1. Calculate the total number of mosaic tiles needed for the entire bathroom.\n2. Calculate the number of mosaic tiles needed for two thirds of the bathroom.\n\n### Step 1: Calculate the total number of mosaic tiles needed for the entire bathroom\n\nMr Boarden needs 24 mosaic tiles for every square foot. The bathroom is 36 square feet.\n\n\\[\n\\text{Total mosaic tiles} = \\text{Total square feet} \\times \\text{Tiles per square foot}\n\\]\n\n\\[\n\\text{Total mosaic tiles} = 36 \\times', 'prediction': '36', 'correct': False, 'seconds': 3.0857455010000194, 'prompt_tokens': 88, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:01.7966161Z {'method': 'reason', 'index': 97, 'raw': "To determine how many tomatoes Freda used, we need to follow these steps:\n\n1. **Calculate the total volume of the sauce:**\n   Freda's last batch of tomato sauce is 32 ounces.\n\n2. **Determine the volume of each can of tomatoes:**\n   Each can of tomatoes contains 16 ounces.\n\n3. **Calculate the number of cans of tomatoes:**\n   To find out how many 16-ounce cans are in 32 ounces, we divide the total volume by the volume of one can:\n   \\[\n   \\text{Number of cans} = \\frac{32", 'prediction': '32', 'correct': False, 'seconds': 3.183840131000011, 'prompt_tokens': 99, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:04.8668817Z {'method': 'reason', 'index': 573, 'raw': "To solve this problem, we need to calculate the remaining balance in Katina's savings account after 2 years, given that she removes $100 from the account every month.\n\nFirst, let's determine the number of months in 2 years:\n\\[ 2 \\text{ years} \\times 12 \\text{ months/year} = 24 \\text{ months} \\]\n\nNext, we calculate the total amount removed over these 24 months:\n\\[ 100 \\text{ dollars/month} \\times 24 \\text{ months} = 2400 \\text{ dollars}", 'prediction': '2400', 'correct': False, 'seconds': 3.0690656300000114, 'prompt_tokens': 85, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:08.0803692Z {'method': 'reason', 'index': 1287, 'raw': "To solve this problem, let's break it down step by step:\n\n1. **Identify the ages of the siblings:**\n   - There are 3 sisters, and each sister is the same age, which is 16 years old.\n   - One of the brothers is 12 years old, which is half the age of the older brother.\n\n2. **Determine the age of the older brother:**\n   - Since the older brother is 12 years old, and he is half the age of the older brother, the older brother must be 24 years old.\n\n3. **Calculate the total age", 'prediction': '3', 'correct': False, 'seconds': 3.2126667630000156, 'prompt_tokens': 103, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:11.1145127Z {'method': 'reason', 'index': 1149, 'raw': 'To solve this problem, we need to follow these steps:\n\n1. Determine the total number of fish Jen has.\n2. Calculate the total cost of food for all the fish in a month.\n\nStep 1: Determine the total number of fish Jen has.\nJen got 3 fish, and each fish needs $1 worth of food a day. There are 30 days in May, so we need to calculate the total cost of food for all the fish in a month.\n\nTotal number of fish = 3\nCost per fish = $1\nTotal cost for all fish = 3 fish * $1/fish =', 'prediction': '1', 'correct': False, 'seconds': 3.033318817999998, 'prompt_tokens': 78, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:14.1413225Z {'method': 'reason', 'index': 1148, 'raw': "To solve this problem, we need to determine how many eggs each child receives after Chatty has prepared three dozen eggs for her four children's Easter activity.\n\nFirst, let's convert the dozen eggs into individual eggs. Since one dozen equals 12 eggs, three dozen eggs would be:\n\n\\[ 3 \\times 12 = 36 \\text{ eggs} \\]\n\nNow, we need to divide the total number of eggs by the number of children to find out how many eggs each child receives:\n\n\\[ \\frac{36 \\text{ eggs}}{4 \\text{ children}} = 9 \\text{ eggs", 'prediction': '9', 'correct': True, 'seconds': 3.0260233340000013, 'prompt_tokens': 77, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:17.3784862Z {'method': 'reason', 'index': 17, 'raw': "To calculate Jill's annual salary, we need to consider both her hourly wage for teaching and her hourly wage for being a cheerleading coach. We'll break down the calculation into steps:\n\n1. Calculate the total hours worked as a teacher:\n   Jill works 50 weeks a year, 35 hours a week as a teacher.\n   Total hours as a teacher = 50 weeks/year * 35 hours/week = 1750 hours/year\n\n2. Calculate the total hours worked as a cheerleading coach:\n   Jill works 15 hours a week as a coach.\n   Total hours as a coach", 'prediction': '15', 'correct': False, 'seconds': 3.2362365289999957, 'prompt_tokens': 103, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:20.8081086Z {'method': 'reason', 'index': 99, 'raw': 'To determine how many potted plants Mary will remain with, we need to follow these steps:\n\n1. Calculate the total number of potted plants Mary already has.\n2. Determine how many potted plants she will give to friends and family.\n3. Subtract the number of potted plants given from the total number of potted plants she already has.\n\nStep 1: Calculate the total number of potted plants Mary already has.\nMary has 2 potted plants on each of the 40 window ledges. Therefore, the total number of potted plants she already has is:\n\\[ 2 \\text{ potted plants', 'prediction': '2', 'correct': False, 'seconds': 3.4286314820000143, 'prompt_tokens': 127, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:24.5053781Z {'method': 'reason', 'index': 812, 'raw': "To solve this problem, we need to calculate the total number of petals on the flowers in the vase after all the steps. Let's break it down step by step:\n\n1. **Initial Calculation:**\n   - Rose picks 3 flowers with 5 petals each.\n     \\[\n     3 \\times 5 = 15 \\text{ petals}\n     \\]\n   - Rose picks 4 flowers with 6 petals each.\n     \\[\n     4 \\times 6 = 24 \\text{ petals}\n     \\]\n   - Rose picks 5 flowers with 4 petals each.\n     \\[\n    ", 'prediction': '4', 'correct': False, 'seconds': 3.696522435999981, 'prompt_tokens': 163, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:27.8545362Z {'method': 'reason', 'index': 521, 'raw': 'To determine how many math problems Chris has left to complete on Thursday, we need to follow these steps:\n\n1. **Calculate the number of problems Chris completes on Tuesday:**\n   - On Monday, Chris completes 12 problems.\n   - On Tuesday, he completes 3 times as many problems as he did on Monday.\n   - Therefore, the number of problems Chris completes on Tuesday is:\n     \\[\n     3 \\times 12 = 36\n     \\]\n\n2. **Calculate the total number of problems Chris completes over the three days:**\n   - On Monday, Chris completes 12 problems.\n', 'prediction': '12', 'correct': False, 'seconds': 3.3482252000000017, 'prompt_tokens': 120, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:30.9988348Z {'method': 'reason', 'index': 805, 'raw': "To determine the total amount James paid for the ring, we need to follow these steps:\n\n1. Calculate the total cost of the diamond and the gold.\n2. Calculate the premium amount.\n3. Add the total cost of the diamond and the gold to the premium amount.\n\nLet's start with the first step:\n\n1. Calculate the total cost of the diamond and the gold:\n   \\[\n   \\text{Total cost} = \\text{Cost of diamond} + \\text{Cost of gold} = 600 + 300 = 900\n   \\]\n\n2. Calculate the premium amount:\n", 'prediction': '2', 'correct': False, 'seconds': 3.1434366930000124, 'prompt_tokens': 94, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:34.0683530Z {'method': 'reason', 'index': 1114, 'raw': "To solve this problem, let's break it down step by step:\n\n1. **Initial amount**: Raymond had $21.\n\n2. **Saving money**: Raymond saved $11 from his allowance.\n\n3. **Spending money**: Raymond spent $5 on a comic book and $19 on a puzzle.\n\n4. **Total amount spent**: First, we add the amount saved ($11) to the amount spent ($5 + $19) to find the total amount spent.\n\n   \\[\n   11 + 5 + 19 = 35\n   \\]\n\n5. **Remaining amount**:", 'prediction': '5', 'correct': False, 'seconds': 3.0687030699999696, 'prompt_tokens': 85, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:37.1569054Z {'method': 'reason', 'index': 957, 'raw': "To solve the problem, let's break it down step by step:\n\n1. **Aliya's age**: We are given that Aliya is 3 years old.\n\n2. **Shawna's age**: Shawna is currently three times as old as Aliya. Therefore, Shawna's age is:\n   \\[\n   3 \\times 3 = 9 \\text{ years old}\n   \\]\n\n3. **Shawna's father's age**: Shawna's father is five times as old as Shawna. Therefore, Shawna's father's age is:\n   \\[\n   5 \\times ", 'prediction': '5', 'correct': False, 'seconds': 3.0875926990000266, 'prompt_tokens': 88, 'completion_tokens': 128, 'finish_reason': 'length', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:38.4487292Z {'method': 'execute', 'index': 1132, 'raw': '$5000 + 5000 + 5000 * 2 = $150000', 'prediction': None, 'correct': False, 'seconds': 1.291086813999982, 'prompt_tokens': 102, 'completion_tokens': 28, 'finish_reason': 'stop', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:39.3008387Z {'method': 'execute', 'index': 59, 'raw': '6 * 20 + 67', 'prediction': '187', 'correct': True, 'seconds': 0.8511000289999515, 'prompt_tokens': 92, 'completion_tokens': 9, 'finish_reason': 'stop', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:40.6778326Z {'method': 'execute', 'index': 1207, 'raw': '3 * (56 + 46 + 26) * 0.50', 'prediction': '192', 'correct': False, 'seconds': 1.375997200000029, 'prompt_tokens': 132, 'completion_tokens': 20, 'finish_reason': 'stop', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:41.6753267Z {'method': 'execute', 'index': 713, 'raw': '24 * (2/3) * 36', 'prediction': '576', 'correct': True, 'seconds': 0.9965333669999836, 'prompt_tokens': 103, 'completion_tokens': 12, 'finish_reason': 'stop', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:42.6739083Z {'method': 'execute', 'index': 97, 'raw': '32 * 3 / 2', 'prediction': '48', 'correct': False, 'seconds': 0.9975120789999892, 'prompt_tokens': 114, 'completion_tokens': 8, 'finish_reason': 'stop', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:43.7675128Z {'method': 'execute', 'index': 573, 'raw': '$3000 - 100 * 2 * 12$', 'prediction': None, 'correct': False, 'seconds': 1.0927138190000392, 'prompt_tokens': 100, 'completion_tokens': 18, 'finish_reason': 'stop', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:45.1214859Z {'method': 'execute', 'index': 1287, 'raw': '2 * 16 + 16 + 12 * 16 / 2 = 196', 'prediction': None, 'correct': False, 'seconds': 1.3531034149999641, 'prompt_tokens': 118, 'completion_tokens': 25, 'finish_reason': 'stop', 'peak_process_rss_kib': 627940}
+2026-12-16T03:05:46.0235309Z {'method': 'execute', 'index': 1149, 'raw': '3 * 1 * 30 * 5', 'prediction': '450', 'correct': False, 'seconds': 0.9009269300000255, 'prompt_tokens': 93, 'completion_tokens': 11, 'finish_reason': 'stop', 'peak_process_rss_kib': 628068}
+2026-12-16T03:05:46.9158415Z {'method': 'execute', 'index': 1148, 'raw': '3 * 4 / 12 = 1', 'prediction': None, 'correct': False, 'seconds': 0.8914171459999807, 'prompt_tokens': 92, 'completion_tokens': 11, 'finish_reason': 'stop', 'peak_process_rss_kib': 628068}
+2026-12-16T03:05:48.3049771Z {'method': 'execute', 'index': 17, 'raw': '$20 \\times 50 + 30 \\times 35 + 30 \\times 15$', 'prediction': None, 'correct': False, 'seconds': 1.3881333709999808, 'prompt_tokens': 118, 'completion_tokens': 27, 'finish_reason': 'stop', 'peak_process_rss_kib': 628068}
+2026-12-16T03:05:50.0247734Z {'method': 'execute', 'index': 99, 'raw': '18 * 40 - 2 * 2 - 1 * 2 = 720 - 4 - 2 = 714', 'prediction': None, 'correct': False, 'seconds': 1.7187077829999566, 'prompt_tokens': 142, 'completion_tokens': 34, 'finish_reason': 'stop', 'peak_process_rss_kib': 628068}
+2026-12-16T03:05:51.7805516Z {'method': 'execute', 'index': 812, 'raw': '3 * 5 + 4 * 6 + 5 * 4 - 1 * 7', 'prediction': '52', 'correct': False, 'seconds': 1.754667918999985, 'prompt_tokens': 178, 'completion_tokens': 22, 'finish_reason': 'stop', 'peak_process_rss_kib': 628068}
+2026-12-16T03:05:54.1876564Z {'method': 'execute', 'index': 521, 'raw': '12 * 3 - 100 - (100 - 12) / 4 = 12 * 3 - 100 - 88 = 36 - 100 - 88 = -52', 'prediction': None, 'correct': False, 'seconds': 2.4061130850000154, 'prompt_tokens': 135, 'completion_tokens': 56, 'finish_reason': 'stop', 'peak_process_rss_kib': 628068}
+2026-12-16T03:05:55.2879085Z {'method': 'execute', 'index': 805, 'raw': '$600 + 300 * 0.30', 'prediction': None, 'correct': False, 'seconds': 1.0992892190000134, 'prompt_tokens': 109, 'completion_tokens': 15, 'finish_reason': 'stop', 'peak_process_rss_kib': 628068}
+2026-12-16T03:05:56.2798849Z {'method': 'execute', 'index': 1114, 'raw': '$11 - $5 - $19 = -$5', 'prediction': None, 'correct': False, 'seconds': 0.9910231869999961, 'prompt_tokens': 100, 'completion_tokens': 13, 'finish_reason': 'stop', 'peak_process_rss_kib': 628068}
+2026-12-16T03:05:57.2587010Z {'method': 'execute', 'index': 957, 'raw': '5 * 3 * 3 = 45', 'prediction': None, 'correct': False, 'seconds': 0.9778522729999963, 'prompt_tokens': 103, 'completion_tokens': 11, 'finish_reason': 'stop', 'peak_process_rss_kib': 628068}
+2026-12-16T03:05:57.3198536Z ##[group]Run actions/upload-artifact@v4
+2026-12-16T03:05:57.3199156Z with:
+2026-12-16T03:05:57.3199354Z   name: baseline-qwen
+2026-12-16T03:05:57.3199574Z   path: output/
+2026-12-16T03:05:57.3199778Z   if-no-files-found: warn
+2026-12-16T03:05:57.3200010Z   compression-level: 6
+2026-12-16T03:05:57.3200217Z   overwrite: false
+2026-12-16T03:05:57.3200423Z   include-hidden-files: false
+2026-12-16T03:05:57.3200654Z env:
+2026-12-16T03:05:57.3200909Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:05:57.3201336Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T03:05:57.3201751Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:05:57.3202125Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:05:57.3202514Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T03:05:57.3202889Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T03:05:57.3203240Z ##[endgroup]
+2026-12-16T03:05:57.4864386Z (node:3028) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T03:05:57.4865284Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T03:05:57.4952758Z With the provided path, there will be 4 files uploaded
+2026-12-16T03:05:57.4953673Z Artifact name is valid!
+2026-12-16T03:05:57.4954107Z Root directory input is valid!
+2026-12-16T03:05:57.7211455Z Beginning upload of artifact content to blob storage
+2026-12-16T03:05:57.7577239Z (node:3028) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-16T03:05:57.7865327Z Uploaded bytes 14922
+2026-12-16T03:05:57.8021931Z Finished uploading artifact content to blob storage!
+2026-12-16T03:05:57.8023015Z SHA256 digest of uploaded artifact zip is 9f2d7865b63ad3ad1fad3bcf0ccdbb6be0a529eeee8cb3bccf47af46cb79546a
+2026-12-16T03:05:57.8024873Z Finalizing artifact upload
+2026-12-16T03:05:58.1142318Z Artifact baseline-qwen.zip successfully finalized. Artifact ID 16958305601
+2026-12-16T03:05:58.1143428Z Artifact baseline-qwen has been successfully uploaded! Final size is 14922 bytes. Artifact ID is 16958305601
+2026-12-16T03:05:58.1148846Z Artifact download URL: https://github.com/TateLyman/pea/actions/runs/49706476468/artifacts/16958305601
+2026-12-16T03:05:58.1347680Z Post job cleanup.
+2026-12-16T03:05:58.2573967Z (node:3041) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T03:05:58.2575015Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T03:05:58.2802617Z Post job cleanup.
+2026-12-16T03:05:58.3904682Z [command]/usr/bin/git version
+2026-12-16T03:05:58.3964970Z git version 2.56.1
+2026-12-16T03:05:58.4036188Z Temporarily overriding HOME='/home/runner/work/_temp/033146be-b9cd-4561-b448-693a6878cdbf' before making global git config changes
+2026-12-16T03:05:58.4037636Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T03:05:58.4044369Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pea/pea
+2026-12-16T03:05:58.4100664Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T03:05:58.4152920Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T03:05:58.4593508Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T03:05:58.4638390Z http.https://github.com/.extraheader
+2026-12-16T03:05:58.4662957Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T03:05:58.4702701Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T03:05:58.5056929Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T03:05:58.5111717Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T03:05:58.5545879Z Cleaning up orphan processes
+2026-12-16T03:05:58.6029239Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
