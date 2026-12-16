@@ -1,0 +1,35 @@
+name: Archive PEA-043 exact original artifacts
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-043-archive.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download, hash, test, and preserve original ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v43
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17022596595/zip" -o experiments/v43/schedule_original.zip
+          echo '5f4151e6a57ad68d421fd6dca06e703225e16a66d680148014be9d568c1ef28a  experiments/v43/schedule_original.zip' | sha256sum -c
+          unzip -t experiments/v43/schedule_original.zip
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v43/schedule_original.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve SHA256-verified PEA-043 original archives'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
