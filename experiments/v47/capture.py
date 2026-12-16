@@ -37,10 +37,13 @@ def events(lines,clock,start):
             if c.get("finish_reason") is not None:result["finish_reason"]=c["finish_reason"]
     result["elapsed_seconds"]=clock()-start
     return result
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+
 def request(url,body,key):
     r=urllib.request.Request(url,data=json.dumps(body).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+key,"Accept":"text/event-stream"},method="POST")
     start=time.perf_counter()
-    with urllib.request.urlopen(r,timeout=300) as response:
+    with urllib.request.build_opener(NoRedirect()).open(r,timeout=300) as response:
         if "text/event-stream" not in response.headers.get("Content-Type",""):raise RuntimeError("Unexpected stream content type")
         return events(response,time.perf_counter,start)
 def fixture():
@@ -53,7 +56,7 @@ def fixture():
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--self-test",action="store_true");p.add_argument("--prompts",type=Path)
-    p.add_argument("--model",default="kimi-k3.1-pro");p.add_argument("--endpoint",default="https://api.moonshot.ai/v1/chat/completions")
+    p.add_argument("--model",choices=["kimi-k3.1-pro","kimi-k3.1-pro-highspeed"],default="kimi-k3.1-pro");p.add_argument("--endpoint",default="https://api.moonshot.ai/v1/chat/completions")
     p.add_argument("--max-calls",type=int,default=3);p.add_argument("--max-tokens",type=int,default=4096)
     p.add_argument("--out",type=Path,default=Path("reference_capture.json"))
     p.add_argument("--execute",action="store_true");p.add_argument("--accept-paid-api",action="store_true")
