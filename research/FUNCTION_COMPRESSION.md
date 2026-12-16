@@ -1,0 +1,12 @@
+# Function compression: next hypotheses
+
+## Storage constraints
+For the latent dimensions D=3584, H=3072, 896 experts, 92 routed layers and 3 projections per expert, a single shared input basis per layer/projection and per-expert dense output coefficients require 92*896*(2*3072+3584)*r = 801,898,496*r coefficients. At 8 bits per coefficient, rank 2 is already 1.604 GB, before basis, scales, attention, embeddings, shared experts, KV, and runtime. Rank 64 is 51.32 GB. This is *not* a general lower bound, only a count for this architecture. A two-sided shared basis could instead store expert-specific r-by-r cores (92*896*3*r*r values), but requires evidence for shared output as well as input directions and must include all bases and metadata. At rank 80 this is 1.583 GB of cores alone at 8 bits, excluding other model components. These estimates use the provisional published architecture and decimal bytes.
+
+## Decision rules
+1. Run v07 to test shared input subspaces on actual Kimi sampled rows. This is a diagnostic, not a test of the full nonlinear expert or the teacher's intelligence. It only tests ranks <=64 and 64 sampled output rows per expert. Compare against individual SVD and consider common output subspaces separately. Verify official layout first.
+2. If high output error persists, don't merely increase rank and claim victory: cost rapidly exceeds budget. Try activation-conditioned bases, structured tensor-product cores and expert function distillation. Learn on actual routed teacher activations whenever possible; use independent held-out prompts and rare-expert analysis. Measure real checkpoint bytes and full-model quality separately.
+3. A more radical student could use repeated recurrent computation and executable tools to trade memory for compute; this is architecture replacement, not quantization. Must independently demonstrate teacher-level coding and reasoning, including tasks unavailable in external retrieval.
+4. Exact streaming preserves original weights but requires ~1.56 TB storage; batch reuse, predictive caching and quantized activation kernels are performance tracks, not proof of a tiny checkpoint. Speculative decoding with full teacher verification can preserve sampling distribution under correct algorithm, but still pays teacher cost. Report tokens/s, context and peak memory.
+
+No method above is established to meet the target. Preserve the original goal and reject false equivalence.
