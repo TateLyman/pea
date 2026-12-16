@@ -52,3 +52,7 @@ I21: activation-aware/joint rank64 factors outperform weight SVD greatly but fai
 
 ## PEA-026 update
 I23: shared rank32 vocabulary student 5.60x smaller weight archive than separate student, modest additional loss versus weak student but all fail teacher quality. I25: standalone recurrent cached decoder with shared token-code representation and separate depth KV state; random-weight independent torch tests passed, trained checkpoint verification pending. Use actual trained checkpoints, clean memory measurement and realistic quality gates before further claims. No extrapolation to Kimi.
+
+
+## PEA-027 update
+I25: trained standalone NumPy inference verified, 48/48 reference argmax, 2920.5 t/s short-context token-ID decoding, quality fails. Local virtual-cap reproduction documented including 3 allocation failures. I26: training-only intermediate teacher-state supervision projected into shared lexical space, cosine loss with identical architecture and no added deployed parameters; PEA-027 controlled test launched, results pending. Alignment may not preserve needed task information; require full-vocab metrics and real free-generation evaluation. Future: stronger established student baseline and representative Kimi teacher activation traces. No complete objective achieved.
