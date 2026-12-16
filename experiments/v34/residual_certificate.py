@@ -39,17 +39,17 @@ def build(W,bits,block):
     assert np.all(bound.astype(np.float64)>=norm)
     return approx.reshape(n,d),bound,p,sc
 
-def evaluate(W,X,bits,block,case,bias,rng):
+def evaluate(W,X,bits,block,case,bias,rng,original_item=2):
     W=W.astype(np.float64);X=X.astype(np.float64);n,d=W.shape
     Q,bound,packed,sc=build(W,bits,block)
     # Use real packed size and actual storage overheads.
     bbytes=bound.nbytes; qbytes=packed.nbytes+sc.nbytes+bbytes
     full=W@X.T;near=Q@X.T
     rn=np.linalg.norm(X.reshape(len(X),d//block,block),axis=-1)
-    rows=[]
+    rows=[];wnorm=np.linalg.norm(W,axis=1)
     for i,x in enumerate(X):
         R=bound.astype(np.float64)@rn[i]
-        R+=1e-10*(1+np.abs(near[:,i])+R+np.linalg.norm(W,axis=1)*np.linalg.norm(x))
+        R+=1e-10*(1+np.abs(near[:,i])+R+wnorm*np.linalg.norm(x))
         modes=[("router",bias)] if bias is not None else [("greedy",np.zeros(n)),("gumbel",rng[i])]
         for mode,noise in modes:
             K=16 if mode=="router" else 1
@@ -62,9 +62,9 @@ def evaluate(W,X,bits,block,case,bias,rng):
             chosen=ids[ordered_top(exact,K)]
             # Actual packed representation and norm table sizes, plus logical
             # exact fallback reads assuming each candidate BF16 row read once.
-            fallback=len(ids)*d*2
+            fallback=len(ids)*d*original_item
             total=qbytes+fallback
-            rows.append(dict(case=case,input=i,family="synthetic" if i<4 else "embedding_proxy",mode=mode,bits=bits,block=block,candidates=len(ids),rows=n,match=bool(np.array_equal(ref,chosen)),uncertified_approx_match=bool(np.array_equal(ref,ordered_top(score(near[:,i],noise),K))),packed_bytes=packed.nbytes,scale_bytes=sc.nbytes,bound_bytes=bbytes,fallback_bytes=fallback,logical_total_fraction=total/(n*d*2),max_radius=float(R.max()),median_radius=float(np.median(R))))
+            rows.append(dict(case=case,input=i,family="synthetic" if i<4 else "embedding_proxy",mode=mode,bits=bits,block=block,candidates=len(ids),rows=n,match=bool(np.array_equal(ref,chosen)),uncertified_approx_match=bool(np.array_equal(ref,ordered_top(score(near[:,i],noise),K))),packed_bytes=packed.nbytes,scale_bytes=sc.nbytes,bound_bytes=bbytes,fallback_bytes=fallback,logical_total_fraction=total/(n*d*original_item),max_radius=float(R.max()),median_radius=float(np.median(R))))
     return rows
 
 def smoke():
@@ -82,7 +82,7 @@ def main():
     fixtures=smoke();print("fixture comparisons",fixtures,flush=True)
     if a.self_test:return
     rd=Reader(MODEL,REV);rng=np.random.default_rng(3307);out=Path(a.out);out.parent.mkdir(parents=True,exist_ok=True)
-    report=dict(model=MODEL,revision=REV,fixture_comparisons=fixtures,tensors=[],rows=[],scope="Pinned real Kimi one complete router and 4096 sampled head rows. Four BF16-truncated isotropic and four normalized embedding proxies, no real final activations. Actual packed 2/4/8-bit codes and FP16 scales, FP32 upward-rounded residual block norms. FP64 comparison, empirical numerical guard not native precision proof. Logical traffic = full packed representation plus bounds/scales plus exact original BF16 candidate rows; not physical I/O or latency. Full teacher weights needed for fallback, not compressed standalone model.")
+    report=dict(model=MODEL,revision=REV,fixture_comparisons=fixtures,tensors=[],rows=[],scope="Pinned real Kimi one complete router and 4096 sampled head rows. Four BF16-truncated isotropic and four normalized embedding proxies, no real final activations. Actual packed 2/4/8-bit codes and FP16 scales, FP32 upward-rounded residual block norms. FP64 comparison, empirical numerical guard not native precision proof. Logical traffic = full packed representation plus bounds/scales plus exact original candidate rows; not physical I/O or latency. Full teacher weights needed for fallback, not compressed standalone model.")
     def save():
         report["downloaded_range_bytes"]=rd.bytes;report["peak_process_rss_kib"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         out.write_text(json.dumps(report,indent=2))
@@ -95,10 +95,11 @@ def main():
     xe=xe/np.sqrt(np.mean(xe.astype(np.float64)**2,axis=1,keepdims=True));X=np.concatenate([x,xe])
     prefix="language_model.model.layers.47.block_sparse_moe."
     W,m=read_rows(rd,prefix+"gate.weight",0,896);bias,b=vector(rd,prefix+"gate.e_score_correction_bias");report["tensors"] += [m,b]
-    assert m["dtype"]=="BF16" and W.shape==(896,D)
+    assert m["dtype"] in ("BF16","F32","F16") and W.shape==(896,D)
+    item=4 if m["dtype"]=="F32" else 2
     for bits in [2,4,8]:
         for block in [64,256]:
-            report["rows"]+=evaluate(W,X,bits,block,"router47",bias,None);save()
+            report["rows"]+=evaluate(W,X,bits,block,"router47",bias,None,item);save()
     del W
     pieces=[]
     for first in [0,V//4,V//2,3*V//4]:
