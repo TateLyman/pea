@@ -1,0 +1,34 @@
+name: PEA-044 fixed generation budget under 2GB
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-044.yml'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6 datasets==3.6.0 huggingface_hub==0.33.0
+      - run: CMAKE_BUILD_PARALLEL_LEVEL=2 pip install llama-cpp-python==0.3.16 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu --prefer-binary
+      - run: |
+          mkdir -p output
+          lscpu > output/cpu.txt
+          python -m pip freeze > output/packages.txt
+          python -m py_compile experiments/v44/compute_budget.py
+          python experiments/v44/compute_budget.py --self-test
+          python experiments/v44/compute_budget.py --prepare --prepared "$PWD/output/prepared.json"
+          set -o pipefail
+          getconf PAGESIZE > output/page_size.txt
+          sudo systemd-run --wait --pipe --uid="$(id -un)" --working-directory="$PWD" -p MemoryAccounting=yes -p MemoryMax=1999998976 -p MemorySwapMax=0 -E HF_HUB_OFFLINE=1 -E OPENBLAS_NUM_THREADS=1 -E OMP_NUM_THREADS=2 "$(command -v python)" "$PWD/experiments/v44/compute_budget.py" --prepared "$PWD/output/prepared.json" --out "$PWD/output/compute.json" 2>&1 | tee output/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compute-budget
+          path: output/
