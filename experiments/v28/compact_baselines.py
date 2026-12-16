@@ -50,34 +50,41 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--self-test",action="store_true")
     p.add_argument("--model",choices=["qwen","smol"],default="qwen")
     p.add_argument("--out",default="output/baseline.json");p.add_argument("--n",type=int,default=16)
-    p.add_argument("--cap",type=int,default=2000000000)
+    p.add_argument("--cap",type=int,default=2000000000);p.add_argument("--prepare",action="store_true");p.add_argument("--prepared",default="output/prepared.json")
     a=p.parse_args();smoke()
     if a.self_test:print("bounded arithmetic parser fixtures passed");return
     if not 1<=a.n<=32:raise ValueError("bounded screen")
-    from huggingface_hub import HfApi,hf_hub_download
-    from datasets import load_dataset
+    if a.prepare:
+        from huggingface_hub import HfApi,hf_hub_download
+        from datasets import load_dataset
+        models={"qwen":("Qwen/Qwen2.5-0.5B-Instruct-GGUF","9217f5d","qwen2.5-0.5b-instruct-q4_k_m.gguf"),"smol":("HuggingFaceTB/SmolLM2-360M-Instruct-GGUF","593b5a2","smollm2-360m-instruct-q8_0.gguf")}
+        repo,rev,file=models[a.model]
+        info=HfApi().model_info(repo,revision=rev);rev=info.sha
+        path=Path(hf_hub_download(repo,file,revision=rev))
+        # Hash weights in bounded chunks, do not materialize in memory.
+        h=hashlib.sha256()
+        with path.open("rb") as f:
+            for b in iter(lambda:f.read(1<<20),b""):h.update(b)
+        ds=load_dataset("openai/gsm8k","main",revision="740312add88f781978c0658806c59bc2815b9866",split="test")
+        # Fresh deterministic random test screen; use no gold answer at inference.
+        indices=random.Random(2807).sample(range(len(ds)),a.n)
+        cases=[dict(index=i,question=ds[i]["question"],gold=str(answer(ds[i]["answer"])),sha256=hashlib.sha256(ds[i]["question"].encode()).hexdigest()) for i in indices]
+        del ds
+        prepared=Path(a.prepared);prepared.parent.mkdir(parents=True,exist_ok=True)
+        prepared.write_text(json.dumps(dict(model=repo,revision=rev,file=file,local_path=str(path.resolve()),weight_bytes=path.stat().st_size,weight_sha256=h.hexdigest(),cases=cases)))
+        return
+    # Fresh inference process: no dataset loader or network client.
+    prepared=json.loads(Path(a.prepared).read_text());path=Path(prepared.pop("local_path"))
+    cases=prepared["cases"]
     from llama_cpp import Llama
-    models={"qwen":("Qwen/Qwen2.5-0.5B-Instruct-GGUF","9217f5d","qwen2.5-0.5b-instruct-q4_k_m.gguf"),"smol":("HuggingFaceTB/SmolLM2-360M-Instruct-GGUF","593b5a2","smollm2-360m-instruct-q8_0.gguf")}
-    repo,rev,file=models[a.model]
-    info=HfApi().model_info(repo,revision=rev);rev=info.sha
-    path=Path(hf_hub_download(repo,file,revision=rev))
-    # Hash weights in bounded chunks, do not materialize in memory.
-    h=hashlib.sha256()
-    with path.open("rb") as f:
-        for b in iter(lambda:f.read(1<<20),b""):h.update(b)
-    ds=load_dataset("openai/gsm8k","main",revision="740312add88f781978c0658806c59bc2815b9866",split="test")
-    # Fresh deterministic random test screen; use no gold answer at inference.
-    indices=random.Random(2807).sample(range(len(ds)),a.n)
-    cases=[dict(index=i,question=ds[i]["question"],gold=str(answer(ds[i]["answer"])),sha256=hashlib.sha256(ds[i]["question"].encode()).hexdigest()) for i in indices]
-    del ds
     out=Path(a.out);out.parent.mkdir(parents=True,exist_ok=True)
-    report=dict(model=repo,revision=rev,file=file,weight_bytes=path.stat().st_size,weight_sha256=h.hexdigest(),cases=cases,rows=[],address_space_cap_bytes=a.cap,scope="Small held-out free-generation math screen; no Kimi or full capability parity. RLIMIT_AS applied after imports/download/data load, not cgroup physical memory. Process peak includes preparation, not standalone isolated inference. Two CPU threads, context1024, max128 generation tokens. GGUF precision differs by model; comparison not controlled for training or quantization.")
+    report=dict(**prepared,rows=[],address_space_cap_bytes=a.cap,scope="Small held-out free-generation math screen; no Kimi or full capability parity. RLIMIT_AS applied in fresh inference process after llama_cpp import, before model load; not cgroup physical memory. Preparation performed in separate process. Two CPU threads, context1024, max128 generation tokens. GGUF precision differs by model; comparison not controlled for training or quantization.")
     def save():out.write_text(json.dumps(report,indent=2))
     save()
     resource.setrlimit(resource.RLIMIT_AS,(a.cap,a.cap))
     st=time.perf_counter()
     llm=Llama(model_path=str(path),n_ctx=1024,n_threads=2,n_threads_batch=2,n_batch=128,n_gpu_layers=0,seed=7,verbose=False,use_mmap=True)
-    report["load_seconds"]=time.perf_counter()-st;save()
+    report["load_seconds"]=time.perf_counter()-st;report["chat_template"]=llm.metadata.get("tokenizer.chat_template");save()
     instructions={"direct":"Solve the problem. Give only the final numeric answer.","reason":"Solve step by step. End with Final answer: followed by the number.","execute":"Translate the problem into ONE arithmetic expression containing only numbers, +, -, *, / and parentheses. Output only the expression, no prose, no equals sign."}
     for method,inst in instructions.items():
         for case in cases:
