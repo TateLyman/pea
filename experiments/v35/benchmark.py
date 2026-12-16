@@ -115,7 +115,7 @@ def main():
     X=np.ascontiguousarray(np.concatenate([x,xe]),dtype=np.float64)
     noise=rng.gumbel(size=(len(X),n));b=256
     q,s,r=quantize(W,b)
-    report["bytes"]=dict(original=raw.nbytes,codes=q.nbytes,scales=s.nbytes,bounds=r.nbytes,packed=q.nbytes+s.nbytes+r.nbytes)
+    report["bytes"]=dict(original=raw.nbytes,codes=q.nbytes,scales=s.nbytes,bounds=r.nbytes,guard_norms=wn.nbytes,packed=q.nbytes+s.nbytes+r.nbytes+wn.nbytes)
     save()
     with tempfile.TemporaryDirectory() as td:
         path=Path(td)/"head.bf16"
@@ -135,12 +135,15 @@ def main():
                                 # BLAS thread count fixed two, not mislabelled as one.
                                 if method=="dense_fp64" and threads!=2:continue
                                 if method.endswith("cold_advice"):cold(fd)
+                                elif method.endswith("_warm"):
+                                    # Explicitly warm original file outside timed region.
+                                    for off in range(0,raw.nbytes,8*1024**2):pread_exact(fd,min(8*1024**2,raw.nbytes-off),off)
                                 before=counter();t=time.perf_counter();read=0;calls=0;nc=n;maxerr=None
                                 if method=="dense_fp64":
                                     logits=Wd@x;chosen=int(np.argmax(logits+z))
                                 elif method=="native_bf16":
                                     logits=native(lib,raw,x,threads);chosen=int(np.argmax(logits+z))
-                                    maxerr=float(np.max(abs(logits-ref)))
+                                    
                                 elif method.startswith("file_full"):
                                     logits,read,calls=file_exact(lib,fd,x,n,d,threads)
                                     chosen=int(np.argmax(logits+z));maxerr=float(np.max(abs(logits-ref)))
@@ -150,8 +153,10 @@ def main():
                                     if method=="q8_resident":exact=subset(lib,raw,x,ids,threads)
                                     else:exact,read,calls=file_exact(lib,fd,x,n,d,threads,ids,16)
                                     chosen=int(ids[np.argmax(exact+z[ids])])
-                                    maxerr=float(np.max(abs(exact-ref[ids])))
+                                    
                                 sec=time.perf_counter()-t;after=counter()
+                                if method in ("native_bf16","file_full_warm","file_full_cold_advice"):maxerr=float(np.max(abs(logits-ref)))
+                                elif "q8" in method:maxerr=float(np.max(abs(exact-ref[ids])))
                                 assert chosen==refid
                                 if maxerr is not None:assert maxerr<1e-7
                                 report["rows"].append(dict(input=i,family="synthetic" if i<4 else "embedding_proxy",sampler=sampler,threads=threads,rep=rep,method=method,match=chosen==refid,selected=chosen,candidates=nc,seconds=sec,requested_file_bytes=read,read_calls=calls,physical_read_bytes=None if before is None or after is None else after-before,max_exact_logit_error=maxerr))
