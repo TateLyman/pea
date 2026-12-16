@@ -1,0 +1,240 @@
+﻿2026-12-16T16:21:17.8277267Z Current runner version: '2.338.2'
+2026-12-16T16:21:17.8301640Z ##[group]Runner Image Provisioner
+2026-12-16T16:21:17.8302512Z Hosted Compute Agent
+2026-12-16T16:21:17.8303207Z Version: 20261111.635
+2026-12-16T16:21:17.8303858Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T16:21:17.8304723Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T16:21:17.8305422Z Worker ID: {ac4d7fe3-330a-40cc-9b1f-38e329d61e4a}
+2026-12-16T16:21:17.8306130Z Region: westcentralus
+2026-12-16T16:21:17.8306768Z Cloud: Azure
+2026-12-16T16:21:17.8307309Z ##[endgroup]
+2026-12-16T16:21:17.8309013Z ##[group]Operating System
+2026-12-16T16:21:17.8309725Z Ubuntu
+2026-12-16T16:21:17.8310257Z 26.04.1
+2026-12-16T16:21:17.8310824Z LTS
+2026-12-16T16:21:17.8311344Z ##[endgroup]
+2026-12-16T16:21:17.8311986Z ##[group]Runner Image
+2026-12-16T16:21:17.8312717Z Image: ubuntu-26.04
+2026-12-16T16:21:17.8313276Z Version: 20261129.15.1
+2026-12-16T16:21:17.8314537Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-16T16:21:17.8316179Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-16T16:21:17.8317166Z ##[endgroup]
+2026-12-16T16:21:17.8318402Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T16:21:17.8320598Z Contents: read
+2026-12-16T16:21:17.8321573Z Metadata: read
+2026-12-16T16:21:17.8322224Z ##[endgroup]
+2026-12-16T16:21:17.8324271Z Secret source: Actions
+2026-12-16T16:21:17.8325389Z Cache mode: write
+2026-12-16T16:21:17.8326101Z Prepare workflow directory
+2026-12-16T16:21:17.8720961Z Prepare all required actions
+2026-12-16T16:21:17.8768323Z Getting action download info
+2026-12-16T16:21:18.3362145Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-16T16:21:18.4220634Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-16T16:21:18.4805576Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-16T16:21:18.6754010Z Complete job name: evaluate
+2026-12-16T16:21:18.7669696Z ##[group]Run actions/checkout@v4
+2026-12-16T16:21:18.7670664Z with:
+2026-12-16T16:21:18.7671174Z   repository: TateLyman/pea
+2026-12-16T16:21:18.7675035Z   token: ***
+2026-12-16T16:21:18.7675545Z   ssh-strict: true
+2026-12-16T16:21:18.7676037Z   ssh-user: git
+2026-12-16T16:21:18.7676545Z   persist-credentials: true
+2026-12-16T16:21:18.7677082Z   clean: true
+2026-12-16T16:21:18.7677591Z   sparse-checkout-cone-mode: true
+2026-12-16T16:21:18.7678319Z   fetch-depth: 1
+2026-12-16T16:21:18.7678807Z   fetch-tags: false
+2026-12-16T16:21:18.7679308Z   show-progress: true
+2026-12-16T16:21:18.7679807Z   lfs: false
+2026-12-16T16:21:18.7680278Z   submodules: false
+2026-12-16T16:21:18.7680779Z   set-safe-directory: true
+2026-12-16T16:21:18.7681338Z   allow-unsafe-pr-checkout: false
+2026-12-16T16:21:18.7682190Z ##[endgroup]
+2026-12-16T16:21:19.0280300Z Syncing repository: TateLyman/pea
+2026-12-16T16:21:19.0282801Z ##[group]Getting Git version info
+2026-12-16T16:21:19.0283907Z Working directory is '/home/runner/work/pea/pea'
+2026-12-16T16:21:19.0285922Z [command]/usr/bin/git version
+2026-12-16T16:21:19.0294244Z git version 2.56.1
+2026-12-16T16:21:19.0320788Z ##[endgroup]
+2026-12-16T16:21:19.0340135Z Temporarily overriding HOME='/home/runner/work/_temp/bc3ca359-1765-4d50-8faa-75736eb29bd3' before making global git config changes
+2026-12-16T16:21:19.0342763Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T16:21:19.0345064Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pea/pea
+2026-12-16T16:21:19.0396630Z Deleting the contents of '/home/runner/work/pea/pea'
+2026-12-16T16:21:19.0400533Z ##[group]Initializing the repository
+2026-12-16T16:21:19.0404725Z [command]/usr/bin/git init /home/runner/work/pea/pea
+2026-12-16T16:21:19.0495212Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T16:21:19.0497272Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T16:21:19.0499739Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T16:21:19.0501240Z hint: call:
+2026-12-16T16:21:19.0502080Z hint:
+2026-12-16T16:21:19.0503131Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T16:21:19.0504403Z hint:
+2026-12-16T16:21:19.0505588Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T16:21:19.0507504Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T16:21:19.0509362Z hint:
+2026-12-16T16:21:19.0510258Z hint: 	git branch -m <name>
+2026-12-16T16:21:19.0511263Z hint:
+2026-12-16T16:21:19.0512571Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T16:21:19.0514544Z Initialized empty Git repository in /home/runner/work/pea/pea/.git/
+2026-12-16T16:21:19.0518596Z [command]/usr/bin/git remote add origin https://github.com/TateLyman/pea
+2026-12-16T16:21:19.0572326Z ##[endgroup]
+2026-12-16T16:21:19.0573712Z ##[group]Disabling automatic garbage collection
+2026-12-16T16:21:19.0576096Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T16:21:19.0608431Z ##[endgroup]
+2026-12-16T16:21:19.0609827Z ##[group]Setting up auth
+2026-12-16T16:21:19.0616345Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T16:21:19.0658565Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T16:21:19.1187061Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T16:21:19.1230471Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T16:21:19.1528758Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T16:21:19.1564364Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T16:21:19.1842646Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T16:21:19.1881923Z ##[endgroup]
+2026-12-16T16:21:19.1882959Z ##[group]Fetching the repository
+2026-12-16T16:21:19.1891442Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1d11e3ecf2ec936ff7d331f57cfe5262f644030f:refs/remotes/origin/main
+2026-12-16T16:21:20.6216103Z From https://github.com/TateLyman/pea
+2026-12-16T16:21:20.6217665Z  * [new ref]         1d11e3ecf2ec936ff7d331f57cfe5262f644030f -> origin/main
+2026-12-16T16:21:20.6221768Z ##[endgroup]
+2026-12-16T16:21:20.6222442Z ##[group]Determining the checkout info
+2026-12-16T16:21:20.6224071Z ##[endgroup]
+2026-12-16T16:21:20.6229840Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T16:21:20.6281229Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T16:21:20.6311875Z ##[group]Checking out the ref
+2026-12-16T16:21:20.6322863Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-16T16:21:20.6924946Z Switched to a new branch 'main'
+2026-12-16T16:21:20.6930321Z branch 'main' set up to track 'origin/main'.
+2026-12-16T16:21:20.6942794Z ##[endgroup]
+2026-12-16T16:21:20.6994055Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T16:21:20.7018810Z 1d11e3ecf2ec936ff7d331f57cfe5262f644030f
+2026-12-16T16:21:20.7328646Z ##[group]Run actions/setup-python@v5
+2026-12-16T16:21:20.7329174Z with:
+2026-12-16T16:21:20.7329541Z   python-version: 3.11
+2026-12-16T16:21:20.7329940Z   check-latest: false
+2026-12-16T16:21:20.7332564Z   token: ***
+2026-12-16T16:21:20.7332959Z   update-environment: true
+2026-12-16T16:21:20.7333380Z   allow-prereleases: false
+2026-12-16T16:21:20.7333783Z   freethreaded: false
+2026-12-16T16:21:20.7334420Z ##[endgroup]
+2026-12-16T16:21:20.8680987Z ##[group]Installed versions
+2026-12-16T16:21:20.8808901Z (node:2424) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T16:21:20.8810502Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T16:21:20.8819939Z Successfully set up CPython (3.11.18)
+2026-12-16T16:21:20.8821252Z ##[endgroup]
+2026-12-16T16:21:20.9021575Z ##[group]Run pip install numpy==2.2.6
+2026-12-16T16:21:20.9022291Z [36;1mpip install numpy==2.2.6[0m
+2026-12-16T16:21:20.9103655Z shell: /usr/bin/bash -e {0}
+2026-12-16T16:21:20.9104186Z env:
+2026-12-16T16:21:20.9104732Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:21:20.9105610Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T16:21:20.9106462Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:21:20.9107217Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:21:20.9108283Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:21:20.9109098Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T16:21:20.9109747Z ##[endgroup]
+2026-12-16T16:21:21.9205846Z Collecting numpy==2.2.6
+2026-12-16T16:21:22.0184687Z   Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+2026-12-16T16:21:22.1023665Z Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+2026-12-16T16:21:22.9802158Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 20.1 MB/s  0:00:00
+2026-12-16T16:21:23.0706989Z Installing collected packages: numpy
+2026-12-16T16:21:24.9221807Z Successfully installed numpy-2.2.6
+2026-12-16T16:21:24.9230396Z 
+2026-12-16T16:21:24.9230717Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-16T16:21:24.9231271Z [notice] To update, run: pip install --upgrade pip
+2026-12-16T16:21:24.9770202Z ##[group]Run set -euo pipefail
+2026-12-16T16:21:24.9770584Z [36;1mset -euo pipefail[0m
+2026-12-16T16:21:24.9770847Z [36;1mmkdir -p output[0m
+2026-12-16T16:21:24.9771103Z [36;1mlscpu > output/cpu.txt[0m
+2026-12-16T16:21:24.9771417Z [36;1mpython -m pip freeze > output/packages.txt[0m
+2026-12-16T16:21:24.9771843Z [36;1mpython -m py_compile experiments/v43/context_schedule.py[0m
+2026-12-16T16:21:24.9772288Z [36;1mpython experiments/v43/context_schedule.py --self-test[0m
+2026-12-16T16:21:24.9772819Z [36;1mpython experiments/v43/context_schedule.py --prepare 2>&1 | tee output/prepare.log[0m
+2026-12-16T16:21:24.9774205Z [36;1msudo systemd-run --wait --pipe --uid="$(id -un)" --working-directory="$PWD" -p MemoryAccounting=yes -p MemoryMax=1999998976 -p MemorySwapMax=0 -E OPENBLAS_NUM_THREADS=2 -E OMP_NUM_THREADS=2 "$(command -v python)" "$PWD/experiments/v43/context_schedule.py" --out "$PWD/output/schedule.json" 2>&1 | tee output/run.log[0m
+2026-12-16T16:21:24.9808105Z shell: /usr/bin/bash -e {0}
+2026-12-16T16:21:24.9808389Z env:
+2026-12-16T16:21:24.9809029Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:21:24.9809492Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T16:21:24.9809948Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:21:24.9810347Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:21:24.9810741Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:21:24.9811136Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T16:21:24.9811468Z ##[endgroup]
+2026-12-16T16:21:25.3907513Z six independent interval and top-k fixtures passed
+2026-12-16T16:21:25.3978326Z grouped gather fixture passed
+2026-12-16T16:21:25.5341198Z six independent interval and top-k fixtures passed
+2026-12-16T16:21:27.8533384Z keys bytes 268435456 sha256 2007bcf9e5afa3ba688d00d952b105d9975c6068063a66ab016443f9ece52237
+2026-12-16T16:21:39.2451295Z latent bytes 1207959552 sha256 8458d1a4d44bc2fcb09d1c93f931df5647ca0f80c6a24abdaa5ca34756288413
+2026-12-16T16:21:41.0191242Z /tmp/pea043/q8.bin c2be0093224adfe15d1a8da275ccc0b5b86d8279cdd08710cf2df47620736006
+2026-12-16T16:21:41.0203924Z /tmp/pea043/scale.bin 0599c423746896ceff184d9b5b33e9ee275b2f090a783edf2347eb129128e183
+2026-12-16T16:21:41.0223948Z /tmp/pea043/radius.bin 9853b196f2ea7c3dce7d2bf6518268be6a8449c74f1dba211d27142253f0cb05
+2026-12-16T16:21:41.0422341Z /tmp/pea043/norm.bin d6a26c871b0c9b1b8a95f9e608589a59a3b827540e4abb8e63535f6b3094a29c
+2026-12-16T16:21:41.0750393Z Running as unit: run-p2480-i4704.service
+2026-12-16T16:21:41.2095940Z six independent interval and top-k fixtures passed
+2026-12-16T16:21:43.8567290Z {"query": 0, "method": "q8", "group": 16, "gap": 1, "workers": 8, "candidates": 11362, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.44406417199999737, "read_seconds": 0.6337382330000025, "index_seconds": 1.0841832659999966, "total_seconds": 1.411516971999987, "index_requested_bytes": 48869376, "index_physical_bytes": 48869376, "index_read_calls": 7409, "latent_physical_bytes": 16674816, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "452153344", "memory.peak": "651522048", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:21:44.9877420Z {"query": 0, "method": "q8", "group": 128, "gap": 1, "workers": 8, "candidates": 11362, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.42838976100000536, "read_seconds": 0.30064122100000645, "index_seconds": 0.734727362000001, "total_seconds": 1.1174922900000013, "index_requested_bytes": 240877568, "index_physical_bytes": 247234560, "index_read_calls": 352, "latent_physical_bytes": 16674816, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "677122048", "memory.peak": "677122048", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:21:46.1776521Z {"query": 0, "method": "q8", "group": 1024, "gap": 0, "workers": 4, "candidates": 11362, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.42157784399998377, "read_seconds": 0.37865164900000536, "index_seconds": 0.8056420519999961, "total_seconds": 1.150894496999996, "index_requested_bytes": 268435456, "index_physical_bytes": 268435456, "index_read_calls": 1, "latent_physical_bytes": 16674816, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "702038016", "memory.peak": "953196544", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:21:48.3264974Z {"query": 0, "method": "q8", "group": 16, "gap": 1, "workers": 1, "candidates": 11362, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.41437683399999514, "read_seconds": 1.3913996219999945, "index_seconds": 1.8121916899999917, "total_seconds": 2.1420425869999917, "index_requested_bytes": 48869376, "index_physical_bytes": 48869376, "index_read_calls": 7409, "latent_physical_bytes": 16674816, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "483217408", "memory.peak": "953196544", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:21:49.4770045Z {"query": 0, "method": "q8", "group": 4096, "gap": 0, "workers": 2, "candidates": 11362, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.4213997810000194, "read_seconds": 0.3696267599999885, "index_seconds": 0.7975529020000067, "total_seconds": 1.1376834730000098, "index_requested_bytes": 268435456, "index_physical_bytes": 268435456, "index_read_calls": 1, "latent_physical_bytes": 16674816, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "702304256", "memory.peak": "953724928", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:21:51.4765365Z {"query": 1, "method": "q8", "group": 1024, "gap": 0, "workers": 4, "candidates": 12242, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.42926838299999304, "read_seconds": 0.34671203299998865, "index_seconds": 0.7819207210000059, "total_seconds": 1.1177052459999857, "index_requested_bytes": 268435456, "index_physical_bytes": 268435456, "index_read_calls": 1, "latent_physical_bytes": 16674816, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "702431232", "memory.peak": "953851904", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:21:53.7155285Z {"query": 1, "method": "q8", "group": 16, "gap": 1, "workers": 1, "candidates": 12242, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.41248933899998974, "read_seconds": 1.4781824940000092, "index_seconds": 1.897676725999986, "total_seconds": 2.232385112999964, "index_requested_bytes": 52776960, "index_physical_bytes": 52789248, "index_read_calls": 7683, "latent_physical_bytes": 16674816, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "490676224", "memory.peak": "953851904", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:21:54.8806040Z {"query": 1, "method": "q8", "group": 4096, "gap": 0, "workers": 2, "candidates": 12242, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.43630671299999335, "read_seconds": 0.35833866000001535, "index_seconds": 0.8008563810000169, "total_seconds": 1.1512978930000202, "index_requested_bytes": 268435456, "index_physical_bytes": 268435456, "index_read_calls": 1, "latent_physical_bytes": 16674816, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "705839104", "memory.peak": "956997632", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:21:56.2843709Z {"query": 1, "method": "q8", "group": 16, "gap": 1, "workers": 8, "candidates": 12242, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.41771606199998246, "read_seconds": 0.6456448769999952, "index_seconds": 1.0692549229999884, "total_seconds": 1.3966803849999962, "index_requested_bytes": 52776960, "index_physical_bytes": 52789248, "index_read_calls": 7683, "latent_physical_bytes": 16674816, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "490729472", "memory.peak": "956997632", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:21:57.5696690Z {"query": 1, "method": "q8", "group": 128, "gap": 1, "workers": 8, "candidates": 12242, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.41894564199998285, "read_seconds": 0.38428810400000657, "index_seconds": 0.8092079299999853, "total_seconds": 1.2711676559999887, "index_requested_bytes": 245465088, "index_physical_bytes": 253853696, "index_read_calls": 308, "latent_physical_bytes": 16674816, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "697765888", "memory.peak": "956997632", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:21:59.5917974Z {"query": 2, "method": "q8", "group": 128, "gap": 1, "workers": 8, "candidates": 11330, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.45819296199999826, "read_seconds": 0.2704669330000229, "index_seconds": 0.7343377660000101, "total_seconds": 1.1173890910000068, "index_requested_bytes": 240025600, "index_physical_bytes": 248119296, "index_read_calls": 362, "latent_physical_bytes": 16723968, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "702976000", "memory.peak": "956997632", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:22:01.8505248Z {"query": 2, "method": "q8", "group": 16, "gap": 1, "workers": 1, "candidates": 11330, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.42222238200000106, "read_seconds": 1.4492939360000037, "index_seconds": 1.877964588999987, "total_seconds": 2.2216148709999857, "index_requested_bytes": 48263168, "index_physical_bytes": 48263168, "index_read_calls": 7440, "latent_physical_bytes": 16723968, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "496926720", "memory.peak": "956997632", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:22:03.2607262Z {"query": 2, "method": "q8", "group": 16, "gap": 1, "workers": 8, "candidates": 11330, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.42515174199999706, "read_seconds": 0.6270924369999875, "index_seconds": 1.0578096389999985, "total_seconds": 1.3970905049999942, "index_requested_bytes": 48263168, "index_physical_bytes": 48263168, "index_read_calls": 7440, "latent_physical_bytes": 16723968, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "500879360", "memory.peak": "956997632", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:22:04.4299730Z {"query": 2, "method": "q8", "group": 1024, "gap": 0, "workers": 4, "candidates": 11330, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.4255547559999968, "read_seconds": 0.39037146699999425, "index_seconds": 0.8212813389999951, "total_seconds": 1.155346662999989, "index_requested_bytes": 268435456, "index_physical_bytes": 268435456, "index_read_calls": 1, "latent_physical_bytes": 16723968, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "724758528", "memory.peak": "975863808", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:22:05.6022109Z {"query": 2, "method": "q8", "group": 4096, "gap": 0, "workers": 2, "candidates": 11330, "match": true, "max_score_delta": 0.0, "max_output_delta": 0.0, "coarse_seconds": 0.4126303400000211, "read_seconds": 0.37386735399999793, "index_seconds": 0.7921363100000178, "total_seconds": 1.1653569940000068, "index_requested_bytes": 268435456, "index_physical_bytes": 268435456, "index_read_calls": 1, "latent_physical_bytes": 16723968, "cgroup": {"memory.max": "1999998976", "memory.swap.max": "0", "memory.current": "724742144", "memory.peak": "975900672", "memory.swap.current": "0", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}}
+2026-12-16T16:22:05.6112609Z {"summary": [{"schedule": null, "n": 3, "matches": 3, "median_index_seconds": 0.5377559039999937, "median_total_seconds": 0.8671695280000051, "mean_physical_index_bytes": 268435456.0, "mean_index_calls": 64.0}, {"schedule": [16, 1, 1], "n": 3, "matches": 3, "median_index_seconds": 1.877964588999987, "median_total_seconds": 2.2216148709999857, "mean_physical_index_bytes": 49973930.666666664, "mean_index_calls": 7510.666666666667}, {"schedule": [16, 1, 8], "n": 3, "matches": 3, "median_index_seconds": 1.0692549229999884, "median_total_seconds": 1.3970905049999942, "mean_physical_index_bytes": 49973930.666666664, "mean_index_calls": 7510.666666666667}, {"schedule": [128, 1, 8], "n": 3, "matches": 3, "median_index_seconds": 0.734727362000001, "median_total_seconds": 1.1174922900000013, "mean_physical_index_bytes": 249735850.66666666, "mean_index_calls": 340.6666666666667}, {"schedule": [1024, 0, 4], "n": 3, "matches": 3, "median_index_seconds": 0.8056420519999961, "median_total_seconds": 1.150894496999996, "mean_physical_index_bytes": 268435456.0, "mean_index_calls": 1.0}, {"schedule": [4096, 0, 2], "n": 3, "matches": 3, "median_index_seconds": 0.7975529020000067, "median_total_seconds": 1.1512978930000202, "mean_physical_index_bytes": 268435456.0, "mean_index_calls": 1.0}], "peak": "975900672"}
+2026-12-16T16:22:05.6374481Z           Finished with result: success
+2026-12-16T16:22:05.6375385Z Main processes terminated with: code=exited, status=0/SUCCESS
+2026-12-16T16:22:05.6376304Z                Service runtime: 24.557s
+2026-12-16T16:22:05.6376865Z              CPU time consumed: 28.922s
+2026-12-16T16:22:05.6377396Z                    Memory peak: 930.6M (swap: 0B)
+2026-12-16T16:22:05.6463434Z ##[group]Run actions/upload-artifact@v4
+2026-12-16T16:22:05.6463746Z with:
+2026-12-16T16:22:05.6463951Z   name: context-schedule
+2026-12-16T16:22:05.6464182Z   path: output/
+2026-12-16T16:22:05.6464400Z   if-no-files-found: warn
+2026-12-16T16:22:05.6464649Z   compression-level: 6
+2026-12-16T16:22:05.6464888Z   overwrite: false
+2026-12-16T16:22:05.6465119Z   include-hidden-files: false
+2026-12-16T16:22:05.6465359Z env:
+2026-12-16T16:22:05.6465617Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:22:05.6466060Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-16T16:22:05.6466493Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:22:05.6466882Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:22:05.6467271Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-16T16:22:05.6467672Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-16T16:22:05.6468325Z ##[endgroup]
+2026-12-16T16:22:05.8117008Z (node:2548) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T16:22:05.8117747Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T16:22:05.8201175Z With the provided path, there will be 5 files uploaded
+2026-12-16T16:22:05.8202227Z Artifact name is valid!
+2026-12-16T16:22:05.8202719Z Root directory input is valid!
+2026-12-16T16:22:06.1705534Z Beginning upload of artifact content to blob storage
+2026-12-16T16:22:06.2001289Z (node:2548) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-16T16:22:06.4206589Z Uploaded bytes 5973
+2026-12-16T16:22:06.4798738Z Finished uploading artifact content to blob storage!
+2026-12-16T16:22:06.4800071Z SHA256 digest of uploaded artifact zip is 5f4151e6a57ad68d421fd6dca06e703225e16a66d680148014be9d568c1ef28a
+2026-12-16T16:22:06.4809181Z Finalizing artifact upload
+2026-12-16T16:22:06.8678898Z Artifact context-schedule.zip successfully finalized. Artifact ID 17022596595
+2026-12-16T16:22:06.8679636Z Artifact context-schedule has been successfully uploaded! Final size is 5973 bytes. Artifact ID is 17022596595
+2026-12-16T16:22:06.8680542Z Artifact download URL: https://github.com/TateLyman/pea/actions/runs/49844843312/artifacts/17022596595
+2026-12-16T16:22:06.8866313Z Post job cleanup.
+2026-12-16T16:22:07.0071269Z (node:2560) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T16:22:07.0072676Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T16:22:07.0239667Z Post job cleanup.
+2026-12-16T16:22:07.1235971Z [command]/usr/bin/git version
+2026-12-16T16:22:07.1319038Z git version 2.56.1
+2026-12-16T16:22:07.1349334Z Temporarily overriding HOME='/home/runner/work/_temp/18ba5f20-32af-4c4e-8e3d-48959b1aaddc' before making global git config changes
+2026-12-16T16:22:07.1351185Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T16:22:07.1352657Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pea/pea
+2026-12-16T16:22:07.1403502Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T16:22:07.1447157Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T16:22:07.1822194Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T16:22:07.1862872Z http.https://github.com/.extraheader
+2026-12-16T16:22:07.1879526Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T16:22:07.1924306Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T16:22:07.2319829Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T16:22:07.2353455Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T16:22:07.2794895Z Cleaning up orphan processes
+2026-12-16T16:22:07.3164787Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
