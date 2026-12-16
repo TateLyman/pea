@@ -1,0 +1,26 @@
+name: PEA-039 reference workload offline verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-039.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m py_compile experiments/v39/reference_workload.py
+          python experiments/v39/reference_workload.py --self-test
+          python experiments/v39/reference_workload.py --seed 3907 --out output/smoke
+          ls -l output/smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reference-smoke-not-holdout
+          path: output/
