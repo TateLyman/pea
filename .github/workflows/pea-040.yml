@@ -32,6 +32,9 @@ jobs:
           cmake -S /tmp/pea040/llama -B /tmp/pea040/build -DCMAKE_BUILD_TYPE=Release -DGGML_METAL=OFF -DGGML_CUDA=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF
           cmake --build /tmp/pea040/build -j 2 --target llama-server
           /tmp/pea040/build/bin/llama-server --version > output/server_version.txt 2>&1
+          /tmp/pea040/build/bin/llama-server --help > output/server_help.txt 2>&1
+          grep -q -- "--load-mode" output/server_help.txt
+          grep -q -- "--override-kv" output/server_help.txt
       - run: |
           set -euo pipefail
           python -m pip install huggingface_hub==0.33.0
