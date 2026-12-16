@@ -1,0 +1,26 @@
+# PEA research idea registry — append-only
+
+Read AGENTS.md and GOALS.md first. The target remains the latest Kimi at highest reasoning, 1:1 capabilities, <=2 GB peak RAM, unrestricted local inference and official-service-equivalent speed. This file records hypotheses, not claims that they work. Preserve negative results, and re-open an idea only when new evidence warrants it.
+
+| ID | Hypothesis | Status / next discriminating test |
+|---|---|---|
+| I01 | Extremely low-bit scalar or vector codebooks | Tested v02–04; quality failed. Reopen with materially different activation-aware training, not just smaller bit width. |
+| I02 | Lossless byte entropy coding | v06 real slices: ~5.19% packed expert savings, inadequate. Study scale/zero patterns only if new evidence. |
+| I03 | Shared cross-expert linear subspace | v07 real samples near isotropic, rank64 retained ~1.97% energy. Rejected as standalone. |
+| I04 | Shared nonlinear functions, recurrent reuse, input-conditioned gates (FUSE) | v08/v10 failed quality despite parameter reductions. Reopen with real activation-based distillation, adaptive depth, matched compute. |
+| I05 | Residual-guided neuron selection (PURSUIT) | v11 modest gains over baselines, quality failed. Could use as initialization for adaptive structured student, not claim equivalence. |
+| I06 | Exact speculative verification and KV rollback (DELTA) | v09/v12 worked on small real models; no Kimi or hard total memory claim. Need official sampler and actual router-aware cost. |
+| I07 | Prefix-tree verification (BRANCH) | v13 corrected: 24/24 seeded outputs exact, incremental loads worse. Explore reuse-aware tree only with measured route prediction and acceptance. |
+| I08 | Learned executable programs (ALGORITHM) | v14 synthetic success with supplied library; v15 real naive retrieval failed (26/1319). Semantic program synthesis with independent heldout tasks, count interpreter/runtime. |
+| I09 | Direct-packed SIMD, expert batching | v16–17 positive kernel evidence; not official Kimi arithmetic. v18 correct SiTU/MXFP8 test. Compare mature optimized reference. |
+| I10 | Dynamic generated weights / hypernetwork (GENESIS) | Untested. Train on actual pretrained expert function outputs, evaluate heldout activations and all encoded generator+codes; require advantage at matched total bytes/compute. |
+| I11 | Learned recurrent latent reasoner | Untested beyond v08 tied MLP. Adaptive recurrence with full-model teacher supervision, robust depth generalization and latency budget. |
+| I12 | Certified approximate computation with exact fallback | Untested. Bound errors through logits, router top-k margins, and sampler decision; track fallback cost. Worst-case bounds may be loose and kill speed. |
+| I13 | Exact routing / asynchronous prefetch / hot expert cache | Untested at full Kimi scale. Measure real traces, compare LRU vs oracle upper bound and predictor including memory/IO overhead. Never assume local reuse. |
+| I14 | Direct disk layer-wise loading under total hard memory cap | Partial subsystem tests; need cgroup incl page cache and cold physical reads, KV, all buffers, exact generation. External storage explicitly separate. |
+| I15 | Context state compression / hybrid attention and sparse index | Untested. Implement pinned model's KDA/MLA/DSA path, measure long-context cache size and reference equivalence; never silently shorten max context. |
+| I16 | Full-model semantic distillation and tool/program controller | Untested at representative capability scale. Compare direct student vs tool-augmented student using independent coding/reasoning/instruction tasks, include external dependencies and total memory. |
+| I17 | Official native precision kernel via integer block dot | v18 local fixture exact against own scalar reference; real cases pending. Must independently verify scale policy, BF16 intermediate and official runtime. |
+| I18 | Specialized hardware / parallel I/O | Untested; disclose hardware cost and RAM/VRAM. This is a conditional external-storage route, not evidence for commodity resident checkpoint. |
+
+Priority: first complete v18 correct precision and an independent reference; then route/cache trace and memory cap. Compact branch: run a trained semantic program generator/direct baseline on real heldout data, or an activation-aware full-model student experiment. Require quantitative gates, not merely new names. No unbounded resource consumption, no hidden API dependence, no fabricated results. New ideas must include falsifiable tests and costs.
