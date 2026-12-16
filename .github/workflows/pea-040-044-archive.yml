@@ -1,0 +1,56 @@
+name: Archive and audit PEA-040 and PEA-044
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-040-044-archive.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Preserve originals and expose raw answer evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v40 experiments/v44
+          curl -fsSL --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17021113814/zip" -o experiments/v40/third_run_original.zip
+          echo '869db29dda3253c58555665bde9d43f01b7843d285c7aa072d66c876c87d95c0  experiments/v40/third_run_original.zip' | sha256sum -c
+          unzip -t experiments/v40/third_run_original.zip
+          curl -fsSL --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17024425706/zip" -o experiments/v44/compute_original.zip
+          echo '18cbb89697351309a69b9e4a9395af41216abc5d9d251cb243f51910b81cca7f  experiments/v44/compute_original.zip' | sha256sum -c
+          unzip -t experiments/v44/compute_original.zip
+          python - <<'PY'
+          import json,zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("experiments/v40/third_run_original.zip") as z:
+              for n in z.namelist():
+                  if n.endswith("server.log") or n.endswith("report.json") or n.endswith("model.json"):
+                      data=z.read(n).decode("utf-8",errors="replace")
+                      Path("experiments/v40/third_"+n.replace("/","_")).write_text(data)
+                      if n.endswith("server.log"):
+                          print(n,"LAST 5000 CHARS",data[-5000:])
+                      elif n.endswith("report.json"):
+                          r=json.loads(data)
+                          print(n,"final memory",r.get("last_cgroup"),"rows",len(r.get("rows",[])))
+          with zipfile.ZipFile("experiments/v44/compute_original.zip") as z:
+              n=next(n for n in z.namelist() if n.endswith("compute.json"))
+              r=json.loads(z.read(n))
+              Path("experiments/v44/raw_report.json").write_text(json.dumps(r,indent=2))
+              print("PEA044 final memory",r.get("last_cgroup"))
+          PY
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v40/third_* experiments/v44/compute_original.zip experiments/v44/raw_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve original PEA-040 third run and PEA-044 results with raw diagnostic evidence'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
