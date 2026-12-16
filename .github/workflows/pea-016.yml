@@ -1,0 +1,56 @@
+name: PEA-016 reproduce and archive
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-016.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce native kernel
+        run: |
+          mkdir -p output
+          lscpu > output/cpu.txt
+          g++ --version > output/compiler.txt
+          if ! grep -qw avx2 /proc/cpuinfo || ! grep -qw fma /proc/cpuinfo; then
+            echo 'AVX2/FMA unavailable' | tee output/unsupported.txt
+            exit 0
+          fi
+          g++ -O3 -std=c++17 -mavx2 -mfma -ffp-contract=off experiments/v16/kernel.cpp -o /tmp/pea-kernel
+          { /tmp/pea-kernel 3072 3584 15; /tmp/pea-kernel 3584 3072 15; /tmp/pea-kernel 1024 4096 15; } | tee output/results.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-kernel
+          path: output/
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Preserve exact prior run archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v13 experiments/v15
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/16953307847/zip" -o experiments/v13/branch_real_corrected.zip
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/16953792822/zip" -o experiments/v15/gsm8k_results.zip
+          echo '64b2ad2122ab635746940b43388e4dd41d8df5ce521a284715646c25b4c3c04a  experiments/v13/branch_real_corrected.zip' | sha256sum -c
+          echo '25481ebf5652df9e39c17637d45116ec069dc6a66e1e3c2bb6a2ce894345f7a9  experiments/v15/gsm8k_results.zip' | sha256sum -c
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v13/branch_real_corrected.zip experiments/v15/gsm8k_results.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive verified PEA-013 and PEA-015 raw results'
+            git push origin HEAD:main
+          fi
