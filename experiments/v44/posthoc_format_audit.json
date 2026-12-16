@@ -1,0 +1,457 @@
+{
+  "scope": "Post hoc audit of archived outputs; accepts explicit boxed numeric answers and markdown math final-answer markers; rejects truncated responses and think mode without closing tag. No arbitrary last number. Not preregistered or independent new test. Original results retained.",
+  "summary": {
+    "direct": {
+      "n": 12,
+      "correct": 10,
+      "parsed": 12,
+      "any_correct": 10
+    },
+    "think": {
+      "n": 12,
+      "correct": 6,
+      "parsed": 6,
+      "any_correct": 6
+    },
+    "vote4": {
+      "n": 12,
+      "correct": 9,
+      "parsed": 12,
+      "any_correct": 9
+    }
+  },
+  "rows": [
+    {
+      "index": 1071,
+      "method": "think",
+      "original": null,
+      "predictions": [
+        null
+      ],
+      "prediction": null,
+      "correct": false,
+      "gold": "251"
+    },
+    {
+      "index": 1071,
+      "method": "vote4",
+      "original": null,
+      "predictions": [
+        "395",
+        null,
+        null,
+        null
+      ],
+      "prediction": "395",
+      "correct": false,
+      "gold": "251"
+    },
+    {
+      "index": 1071,
+      "method": "direct",
+      "original": "251",
+      "predictions": [
+        "251"
+      ],
+      "prediction": "251",
+      "correct": true,
+      "gold": "251"
+    },
+    {
+      "index": 1070,
+      "method": "vote4",
+      "original": "12",
+      "predictions": [
+        "12",
+        "12",
+        "12",
+        "12"
+      ],
+      "prediction": "12",
+      "correct": false,
+      "gold": "18"
+    },
+    {
+      "index": 1070,
+      "method": "think",
+      "original": null,
+      "predictions": [
+        null
+      ],
+      "prediction": null,
+      "correct": false,
+      "gold": "18"
+    },
+    {
+      "index": 1070,
+      "method": "direct",
+      "original": "12",
+      "predictions": [
+        "12"
+      ],
+      "prediction": "12",
+      "correct": false,
+      "gold": "18"
+    },
+    {
+      "index": 577,
+      "method": "vote4",
+      "original": "40",
+      "predictions": [
+        "40",
+        "40",
+        "40",
+        "40"
+      ],
+      "prediction": "40",
+      "correct": true,
+      "gold": "40"
+    },
+    {
+      "index": 577,
+      "method": "direct",
+      "original": null,
+      "predictions": [
+        "40"
+      ],
+      "prediction": "40",
+      "correct": true,
+      "gold": "40"
+    },
+    {
+      "index": 577,
+      "method": "think",
+      "original": null,
+      "predictions": [
+        null
+      ],
+      "prediction": null,
+      "correct": false,
+      "gold": "40"
+    },
+    {
+      "index": 1202,
+      "method": "think",
+      "original": null,
+      "predictions": [
+        null
+      ],
+      "prediction": null,
+      "correct": false,
+      "gold": "19"
+    },
+    {
+      "index": 1202,
+      "method": "vote4",
+      "original": null,
+      "predictions": [
+        null,
+        null,
+        "9",
+        null
+      ],
+      "prediction": "9",
+      "correct": false,
+      "gold": "19"
+    },
+    {
+      "index": 1202,
+      "method": "direct",
+      "original": null,
+      "predictions": [
+        "7"
+      ],
+      "prediction": "7",
+      "correct": false,
+      "gold": "19"
+    },
+    {
+      "index": 983,
+      "method": "vote4",
+      "original": null,
+      "predictions": [
+        "15",
+        "15",
+        "15",
+        "15"
+      ],
+      "prediction": "15",
+      "correct": true,
+      "gold": "15"
+    },
+    {
+      "index": 983,
+      "method": "direct",
+      "original": null,
+      "predictions": [
+        "15"
+      ],
+      "prediction": "15",
+      "correct": true,
+      "gold": "15"
+    },
+    {
+      "index": 983,
+      "method": "think",
+      "original": null,
+      "predictions": [
+        null
+      ],
+      "prediction": null,
+      "correct": false,
+      "gold": "15"
+    },
+    {
+      "index": 1282,
+      "method": "vote4",
+      "original": null,
+      "predictions": [
+        null,
+        null,
+        "12",
+        "12"
+      ],
+      "prediction": "12",
+      "correct": true,
+      "gold": "12"
+    },
+    {
+      "index": 1282,
+      "method": "direct",
+      "original": null,
+      "predictions": [
+        "12"
+      ],
+      "prediction": "12",
+      "correct": true,
+      "gold": "12"
+    },
+    {
+      "index": 1282,
+      "method": "think",
+      "original": "12",
+      "predictions": [
+        "12"
+      ],
+      "prediction": "12",
+      "correct": true,
+      "gold": "12"
+    },
+    {
+      "index": 553,
+      "method": "direct",
+      "original": null,
+      "predictions": [
+        "92"
+      ],
+      "prediction": "92",
+      "correct": true,
+      "gold": "92"
+    },
+    {
+      "index": 553,
+      "method": "think",
+      "original": null,
+      "predictions": [
+        "92"
+      ],
+      "prediction": "92",
+      "correct": true,
+      "gold": "92"
+    },
+    {
+      "index": 553,
+      "method": "vote4",
+      "original": null,
+      "predictions": [
+        "92",
+        "92",
+        "92",
+        "92"
+      ],
+      "prediction": "92",
+      "correct": true,
+      "gold": "92"
+    },
+    {
+      "index": 902,
+      "method": "think",
+      "original": "8",
+      "predictions": [
+        "8"
+      ],
+      "prediction": "8",
+      "correct": true,
+      "gold": "8"
+    },
+    {
+      "index": 902,
+      "method": "direct",
+      "original": null,
+      "predictions": [
+        "8"
+      ],
+      "prediction": "8",
+      "correct": true,
+      "gold": "8"
+    },
+    {
+      "index": 902,
+      "method": "vote4",
+      "original": null,
+      "predictions": [
+        "8",
+        "8",
+        "8",
+        "8"
+      ],
+      "prediction": "8",
+      "correct": true,
+      "gold": "8"
+    },
+    {
+      "index": 944,
+      "method": "vote4",
+      "original": "34",
+      "predictions": [
+        "34",
+        "34",
+        "34",
+        "34"
+      ],
+      "prediction": "34",
+      "correct": true,
+      "gold": "34"
+    },
+    {
+      "index": 944,
+      "method": "direct",
+      "original": "34",
+      "predictions": [
+        "34"
+      ],
+      "prediction": "34",
+      "correct": true,
+      "gold": "34"
+    },
+    {
+      "index": 944,
+      "method": "think",
+      "original": null,
+      "predictions": [
+        null
+      ],
+      "prediction": null,
+      "correct": false,
+      "gold": "34"
+    },
+    {
+      "index": 391,
+      "method": "think",
+      "original": null,
+      "predictions": [
+        "15"
+      ],
+      "prediction": "15",
+      "correct": true,
+      "gold": "15"
+    },
+    {
+      "index": 391,
+      "method": "direct",
+      "original": null,
+      "predictions": [
+        "15"
+      ],
+      "prediction": "15",
+      "correct": true,
+      "gold": "15"
+    },
+    {
+      "index": 391,
+      "method": "vote4",
+      "original": null,
+      "predictions": [
+        "15",
+        "15",
+        "15",
+        "15"
+      ],
+      "prediction": "15",
+      "correct": true,
+      "gold": "15"
+    },
+    {
+      "index": 1290,
+      "method": "direct",
+      "original": null,
+      "predictions": [
+        "90"
+      ],
+      "prediction": "90",
+      "correct": true,
+      "gold": "90"
+    },
+    {
+      "index": 1290,
+      "method": "vote4",
+      "original": null,
+      "predictions": [
+        "90",
+        "90",
+        "90",
+        "90"
+      ],
+      "prediction": "90",
+      "correct": true,
+      "gold": "90"
+    },
+    {
+      "index": 1290,
+      "method": "think",
+      "original": null,
+      "predictions": [
+        "90"
+      ],
+      "prediction": "90",
+      "correct": true,
+      "gold": "90"
+    },
+    {
+      "index": 1020,
+      "method": "vote4",
+      "original": null,
+      "predictions": [
+        "22",
+        "22",
+        "22",
+        "22"
+      ],
+      "prediction": "22",
+      "correct": true,
+      "gold": "22"
+    },
+    {
+      "index": 1020,
+      "method": "think",
+      "original": "22",
+      "predictions": [
+        "22"
+      ],
+      "prediction": "22",
+      "correct": true,
+      "gold": "22"
+    },
+    {
+      "index": 1020,
+      "method": "direct",
+      "original": null,
+      "predictions": [
+        "22"
+      ],
+      "prediction": "22",
+      "correct": true,
+      "gold": "22"
+    }
+  ]
+}
