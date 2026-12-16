@@ -1,0 +1,36 @@
+name: PEA-032 progressive certified file-backed projection
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-032.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==2.2.6
+      - run: |
+          set -euo pipefail
+          mkdir -p output /tmp/pea032
+          lscpu > output/cpu.txt
+          python -m pip freeze > output/packages.txt
+          python -m py_compile experiments/v32/progressive_head.py
+          python experiments/v32/progressive_head.py --self-test
+          echo '158bd47b76ab0b7671499da0087b690410beb51d2aad50827565b51c9c5f29ba  experiments/v27/state_results.zip' | sha256sum -c
+          unzip -j experiments/v27/state_results.zip '*/student_aux_*.npz' '*/reference_aux_*.npz' -d /tmp/pea032 || true
+          if [ ! -f /tmp/pea032/student_aux_0.npz ]; then
+            unzip -jo experiments/v27/state_results.zip 'student_aux_*.npz' 'reference_aux_*.npz' -d /tmp/pea032
+          fi
+          python experiments/v32/progressive_head.py --directory /tmp/pea032 --out output/progressive.json 2>&1 | tee output/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: progressive-head
+          path: output/
