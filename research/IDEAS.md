@@ -48,3 +48,7 @@ I22: full-model student with depth-conditioned shared recurrent transformer, tea
 
 ## PEA-025 update
 I21: activation-aware/joint rank64 factors outperform weight SVD greatly but fail quality (IID PPL 19.63 vs 11.39; shifted 511.91 vs 51.22). I22: recurrent core sharing saves 75% of core parameters but only 3.44% of whole student, weak quality under short training. I23: single learned vocabulary-code matrix with separate read/write transforms, rank32/64/96 vs separate embeddings/head, identical recurrent core and mixed-domain supervision; PEA-025 running. Measure all weights and full-vocab probabilities. I24: independent end-to-end acceptance protocol in research/ACCEPTANCE.md, including actual reference latency, strict combined memory cap and all-capability tests. No finite suite proves universal equality.
+
+
+## PEA-026 update
+I23: shared rank32 vocabulary student 5.60x smaller weight archive than separate student, modest additional loss versus weak student but all fail teacher quality. I25: standalone recurrent cached decoder with shared token-code representation and separate depth KV state; random-weight independent torch tests passed, trained checkpoint verification pending. Use actual trained checkpoints, clean memory measurement and realistic quality gates before further claims. No extrapolation to Kimi.
