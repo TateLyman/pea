@@ -1,4 +1,4 @@
-name: PEA-023 activation-aware full MoE factorization
+name: PEA-023 activation-aware full MoE factorization (corrected split)
 on:
   workflow_dispatch:
   push:
@@ -21,7 +21,8 @@ jobs:
           mkdir -p output
           lscpu > output/cpu.txt
           python experiments/v23/activation_factor.py --self-test
-          python experiments/v23/activation_factor.py --out output/v23.json
+          set -o pipefail
+          python experiments/v23/activation_factor.py --out output/v23.json 2>&1 | tee output/run.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
