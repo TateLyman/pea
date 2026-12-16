@@ -1,0 +1,35 @@
+name: Archive PEA-033 exact original artifacts
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pea-033-archive.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download, hash, test, and preserve original ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v33
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17017562104/zip" -o experiments/v33/kimi_screen_original.zip
+          echo '582f344b3dfb686ac6d8b2759591c1050392e319ed71a0100050c45f0f6cb5da  experiments/v33/kimi_screen_original.zip' | sha256sum -c
+          unzip -t experiments/v33/kimi_screen_original.zip
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v33/kimi_screen_original.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve SHA256-verified PEA-033 original archives'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
