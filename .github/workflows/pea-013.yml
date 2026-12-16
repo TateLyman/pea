@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/pea-013.yml'
+      - 'experiments/v13/branch_real.py'
 permissions:
   contents: read
 jobs:
