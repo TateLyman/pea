@@ -1,0 +1,33 @@
+name: Archive PEA-027 verified checkpoints
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/archive-027.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Preserve both trained checkpoints and raw evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/v27
+          curl --fail --silent --show-error --location --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/16957935532/zip" -o experiments/v27/state_results.zip
+          echo '158bd47b76ab0b7671499da0087b690410beb51d2aad50827565b51c9c5f29ba  experiments/v27/state_results.zip' | sha256sum -c
+          git config user.name 'PEA research archive'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/v27/state_results.zip
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive PEA-027 raw results and both trained checkpoints'
+            git push origin HEAD:main
+          fi
