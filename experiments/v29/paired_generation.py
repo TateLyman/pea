@@ -109,10 +109,11 @@ ws ::= [ ]*
             raw=r["choices"][0]["message"]["content"] or ""
             finish=r["choices"][0].get("finish_reason")
             explicit=bool(re.search(r"(?i)(?:####|final answer\s*:|answer\s*:)\s*\$?\s*-?[\d,]+(?:\.\d+)?",raw))
-            pred=arithmetic(raw) if method.startswith("execute") else (answer(raw) if explicit and finish!="length" else None)
+            parsed_expression=arithmetic(raw) if method.startswith("execute") else None
+            pred=(parsed_expression if finish!="length" else None) if method.startswith("execute") else (answer(raw) if explicit and finish!="length" else None)
             heuristic=answer(raw) if method.startswith("reason") else None
             usage=r.get("usage",{})
-            row=dict(method=method,index=case["index"],budget=budget,constrained=constrained,explicit_final=explicit,heuristic_prediction=None if heuristic is None else str(heuristic),raw=raw,prediction=None if pred is None else str(pred),correct=pred is not None and str(pred)==case["gold"],seconds=sec,prompt_tokens=usage.get("prompt_tokens"),completion_tokens=usage.get("completion_tokens"),finish_reason=r["choices"][0].get("finish_reason"),peak_process_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+            row=dict(method=method,index=case["index"],budget=budget,constrained=constrained,explicit_final=explicit,expression_parse=None if parsed_expression is None else str(parsed_expression),heuristic_prediction=None if heuristic is None else str(heuristic),raw=raw,prediction=None if pred is None else str(pred),correct=pred is not None and str(pred)==case["gold"],seconds=sec,prompt_tokens=usage.get("prompt_tokens"),completion_tokens=usage.get("completion_tokens"),finish_reason=r["choices"][0].get("finish_reason"),peak_process_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
             report["rows"].append(row);save();print(row,flush=True)
     report["summary"]={}
     for method in instructions:
