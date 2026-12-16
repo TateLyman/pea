@@ -1,0 +1,3 @@
+{"D":256,"H":256,"activation_scale":0.1,"integer_reference_rel_l2":0,"swiglu_vs_situ_rel_l2":0,"scale_policy_rel_l2":0.0491504684,"simd_seconds":7.47013333e-05,"scalar_reference_seconds":0.001724341,"rss_kib":1664,"sink":0.00125562958}
+{"D":256,"H":256,"activation_scale":1,"integer_reference_rel_l2":0,"swiglu_vs_situ_rel_l2":0.0639053246,"scale_policy_rel_l2":0,"simd_seconds":5.54093333e-05,"scalar_reference_seconds":0.001650311,"rss_kib":1664,"sink":-1.14891648}
+{"D":256,"H":256,"activation_scale":4,"integer_reference_rel_l2":0,"swiglu_vs_situ_rel_l2":0.635342733,"scale_policy_rel_l2":0.0336194904,"simd_seconds":6.5067e-05,"scalar_reference_seconds":0.001325276,"rss_kib":1664,"sink":-3.43946743}
